@@ -1,22 +1,29 @@
-/* Christmas theme - delete this file and its link in index.html to remove. */
+/* Christmas theme - delete these files and the two lines in index.html to remove it */
 
 :root {
   --xmas-red: #b3262e;
-  --xmas-red-dark: #8c1b22;
+  --xmas-red-deep: #86181f;
   --xmas-green: #1f5c3a;
-  --xmas-green-dark: #143f27;
+  --xmas-green-deep: #133c25;
   --xmas-gold: #d4a537;
+  --xmas-gold-light: #f2d57e;
   --xmas-snow: #ffffff;
+}
+
+html,
+body {
+  overflow-x: hidden;
 }
 
 body {
   background:
-    radial-gradient(circle at 10% 8%, rgba(179, 38, 46, 0.14), transparent 32%),
-    radial-gradient(circle at 90% 14%, rgba(31, 92, 58, 0.14), transparent 34%),
-    radial-gradient(circle at 50% 60%, rgba(212, 165, 55, 0.08), transparent 45%),
+    radial-gradient(circle at 8% 6%, rgba(179, 38, 46, 0.11), transparent 30%),
+    radial-gradient(circle at 92% 14%, rgba(31, 92, 58, 0.11), transparent 32%),
+    radial-gradient(circle at 50% 55%, rgba(212, 165, 55, 0.08), transparent 45%),
     #fffaf7;
 }
 
+/* Snowfall canvas: behind content cards, over background, non-blocking */
 .christmas-snow-canvas {
   position: fixed;
   inset: 0;
@@ -26,6 +33,7 @@ body {
   pointer-events: none;
 }
 
+/* Keep content cards and interactive elements above snow & sleigh */
 .hero-copy,
 .hero-visual,
 .stats-strip,
@@ -45,66 +53,96 @@ body {
   z-index: 2;
 }
 
+/* 2. Announcement bar: deep red with gold shimmer line */
 .announcement {
   position: relative;
   z-index: 25;
-  background: linear-gradient(90deg, var(--xmas-green-dark), var(--xmas-red), var(--xmas-green-dark));
+  background: linear-gradient(90deg, var(--xmas-red-deep), var(--xmas-red), var(--xmas-red-deep));
   color: var(--xmas-snow);
   border-bottom: 2px solid var(--xmas-gold);
-  letter-spacing: 0.01em;
+  overflow: hidden;
 }
 
+.announcement::after {
+  content: "";
+  position: absolute;
+  left: -40%;
+  bottom: 0;
+  width: 40%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--xmas-gold-light), var(--xmas-snow), transparent);
+  animation: xmas-shimmer 4.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes xmas-shimmer {
+  0% { left: -40%; }
+  100% { left: 110%; }
+}
+
+/* 8. Frosted-glass sticky nav */
 .nav {
-  background: rgba(255, 250, 247, 0.94);
+  background: rgba(255, 250, 247, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border-bottom: 1px solid rgba(212, 165, 55, 0.45);
+  box-shadow: 0 6px 24px rgba(31, 92, 58, 0.06);
 }
 
 .brand-mark {
   border-color: var(--xmas-red);
 }
 
-.hero-visual:before {
-  background: radial-gradient(circle, rgba(212, 165, 55, 0.25), rgba(179, 38, 46, 0.16) 55%, rgba(31, 92, 58, 0.12));
-}
-
-.float-card {
-  border-color: rgba(212, 165, 55, 0.55);
-}
-
-.float-card b {
+.desktop-nav a:hover,
+.footer-links a:hover,
+.footer-social a:hover {
   color: var(--xmas-red);
 }
 
+/* 7. Headings: gold sparkle accent & gold gradient on main hero word */
 .eyebrow {
   color: var(--xmas-green);
 }
 
-.eyebrow::before {
-  content: "❄ ";
-  color: var(--xmas-gold);
+.hero h1 em {
+  color: var(--xmas-red);
+  background: linear-gradient(135deg, var(--xmas-red) 0%, var(--xmas-gold) 55%, var(--xmas-red-deep) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-.hero h1 em,
 h2 em {
   color: var(--xmas-red);
 }
 
-.section-head h2::after {
-  content: " ❄";
-  font-size: 0.42em;
-  vertical-align: super;
-  color: var(--xmas-gold);
+.section-head h2 {
+  position: relative;
+  display: inline-block;
 }
 
+.section-head h2::after {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-left: 8px;
+  vertical-align: super;
+  background: linear-gradient(135deg, var(--xmas-gold-light), var(--xmas-gold));
+  clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
+}
+
+/* 8. Buttons & cards */
 .btn {
-  background: linear-gradient(135deg, var(--xmas-red), #9b1d24);
+  background: linear-gradient(135deg, var(--xmas-red), var(--xmas-red-deep));
   color: var(--xmas-snow);
-  border: 1px solid rgba(212, 165, 55, 0.45);
-  box-shadow: 0 12px 26px rgba(179, 38, 46, 0.25);
+  border: 1px solid rgba(212, 165, 55, 0.5);
+  box-shadow: 0 12px 24px rgba(179, 38, 46, 0.22);
 }
 
 .btn:hover {
-  background: linear-gradient(135deg, var(--xmas-red-dark), #731319);
+  background: linear-gradient(135deg, var(--xmas-green), var(--xmas-green-deep));
+  border-color: var(--xmas-gold);
 }
 
 .btn-ghost {
@@ -115,34 +153,21 @@ h2 em {
 }
 
 .btn-ghost:hover {
-  background: #f2f8f4;
+  background: var(--xmas-green);
+  color: var(--xmas-snow);
   border-color: var(--xmas-green);
 }
 
-.stats-strip,
-.price-card,
-.service-card,
-.work-item,
-.instagram-cta,
-.order-form,
-.faq-grid details {
-  border-color: rgba(212, 165, 55, 0.38);
-  box-shadow: 0 14px 34px rgba(31, 92, 58, 0.07);
-}
-
-.stats-strip strong,
-.process-grid b,
-.service-card > span {
-  color: var(--xmas-red);
-}
-
-.price-card.popular {
-  border: 2px solid var(--xmas-red);
-  background: linear-gradient(145deg, #ffffff, #fff4f4);
+.price-card.popular,
+.service-card.featured,
+.work-item.featured-set,
+.order-form {
+  border-color: rgba(212, 165, 55, 0.72);
+  box-shadow: 0 16px 38px rgba(179, 38, 46, 0.08), 0 0 0 1px rgba(212, 165, 55, 0.22);
 }
 
 .price-badge {
-  background: #fff4e6;
+  background: #fff6e5;
   border-color: var(--xmas-gold);
   color: var(--xmas-red);
 }
@@ -151,23 +176,8 @@ h2 em {
   color: var(--xmas-green);
 }
 
-.work-section {
-  background:
-    radial-gradient(circle at 15% 15%, rgba(179, 38, 46, 0.07), transparent 35%),
-    radial-gradient(circle at 85% 80%, rgba(31, 92, 58, 0.08), transparent 35%),
-    #fff4f6;
-}
-
-.sheet-rate-pill {
-  border-color: rgba(212, 165, 55, 0.55);
-}
-
-.sheet-rate-pill small {
-  color: var(--xmas-red);
-}
-
 .colour-tab {
-  border-color: rgba(212, 165, 55, 0.5);
+  border-color: rgba(212, 165, 55, 0.45);
 }
 
 .colour-tab:hover {
@@ -178,7 +188,6 @@ h2 em {
   background: var(--xmas-red);
   border-color: var(--xmas-red);
   color: var(--xmas-snow);
-  box-shadow: 0 10px 22px rgba(179, 38, 46, 0.24);
 }
 
 .work-caption a {
@@ -189,11 +198,125 @@ h2 em {
   color: var(--xmas-green);
 }
 
+/* 3. Hero Tree & Peeking Santa */
+.hero-visual:before {
+  background: radial-gradient(circle, rgba(212, 165, 55, 0.32), rgba(251, 214, 226, 0.65) 60%, transparent 75%);
+}
+
+.xmas-tree {
+  position: absolute;
+  right: -12px;
+  bottom: 10px;
+  width: 170px;
+  height: auto;
+  z-index: 1;
+  pointer-events: none;
+  filter: drop-shadow(0 0 22px rgba(212, 165, 55, 0.55));
+  animation: xmas-float 5.5s ease-in-out infinite;
+}
+
+.xmas-santa {
+  position: absolute;
+  left: -14px;
+  bottom: -6px;
+  width: 120px;
+  height: auto;
+  z-index: 4;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 18px rgba(74, 48, 64, 0.18));
+  animation: xmas-float 6.5s ease-in-out infinite reverse;
+}
+
+@keyframes xmas-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* 4. Garland dividers */
+.xmas-garland {
+  display: block;
+  width: 100%;
+  max-height: 76px;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+  position: relative;
+  z-index: 3;
+}
+
+.xmas-garland-work {
+  margin: -56px auto 28px;
+}
+
+.xmas-garland-footer {
+  margin: 0 auto -10px;
+}
+
+/* 5. Flying Sleigh & Reindeer near #work heading */
+.xmas-sleigh {
+  position: fixed;
+  top: 76px;
+  left: -260px;
+  width: 190px;
+  height: auto;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.9;
+  animation: xmas-sleigh-fly 40s linear infinite;
+}
+
+@keyframes xmas-sleigh-fly {
+  0% { transform: translateX(0) translateY(0); }
+  12% { transform: translateX(calc(25vw + 60px)) translateY(-8px); }
+  25% { transform: translateX(calc(55vw + 120px)) translateY(5px); }
+  38% { transform: translateX(calc(85vw + 180px)) translateY(-6px); }
+  48%, 100% { transform: translateX(calc(115vw + 280px)) translateY(0); }
+}
+
+.xmas-reindeer {
+  display: inline-block;
+  width: 58px;
+  height: auto;
+  vertical-align: middle;
+  margin-left: 10px;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 12px rgba(212, 165, 55, 0.25));
+}
+
+/* 6. Corner ornaments & subtle scattered snowflake backgrounds */
+.xmas-corner-decor {
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  width: 44px;
+  height: auto;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.work-section,
+.process,
+.faq {
+  background-image: url("/xmas-snowflakes.png");
+  background-size: 360px auto;
+  background-repeat: repeat;
+}
+
+.work-section {
+  background-color: #fff3f6;
+}
+
+.process,
+.faq {
+  background-color: #ffffff;
+}
+
+/* 9. Footer: snowy rounded top edge, deep green, gold accents */
 footer {
   position: relative;
   z-index: 2;
-  margin-top: 28px;
-  background: linear-gradient(180deg, var(--xmas-green), var(--xmas-green-dark));
+  margin-top: 26px;
+  background: linear-gradient(180deg, var(--xmas-green), var(--xmas-green-deep));
   color: var(--xmas-snow);
   border-top: 4px solid var(--xmas-gold);
 }
@@ -206,8 +329,8 @@ footer::before {
   top: -18px;
   height: 18px;
   pointer-events: none;
-  background-image: radial-gradient(circle at 12px 18px, var(--xmas-snow) 13px, transparent 14px);
-  background-size: 24px 18px;
+  background-image: radial-gradient(circle at 14px 18px, var(--xmas-snow) 14px, transparent 15px);
+  background-size: 28px 18px;
   background-repeat: repeat-x;
 }
 
@@ -219,7 +342,7 @@ footer .footer-social a {
 
 footer .footer-links a:hover,
 footer .footer-social a:hover {
-  color: var(--xmas-gold);
+  color: var(--xmas-gold-light);
 }
 
 footer .footer-main p,
@@ -228,9 +351,22 @@ footer .footer-bottom {
 }
 
 footer .footer-bottom {
-  border-top-color: rgba(255, 255, 255, 0.22);
+  border-top-color: rgba(212, 165, 55, 0.35);
 }
 
+.xmas-footer-wish {
+  text-align: center;
+  margin: 22px 0 0;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(212, 165, 55, 0.45);
+  color: var(--xmas-gold-light);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* 10. Small round Snow On/Off toggle at bottom-left */
 .snow-toggle {
   position: fixed;
   left: 14px;
@@ -248,7 +384,7 @@ footer .footer-bottom {
   font-size: 11px;
   font-weight: 800;
   cursor: pointer;
-  box-shadow: 0 8px 22px rgba(31, 92, 58, 0.18);
+  box-shadow: 0 8px 20px rgba(31, 92, 58, 0.18);
   transition: transform 0.2s, background 0.2s;
 }
 
@@ -262,8 +398,55 @@ footer .footer-bottom {
   border-color: #e7c5d1;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .christmas-snow-canvas {
+/* 12. Mobile-first responsive rules (360px, 768px, desktop) */
+@media (max-width: 900px) {
+  .xmas-sleigh {
     display: none;
+  }
+
+  .xmas-tree {
+    width: 135px;
+    right: -6px;
+  }
+}
+
+@media (max-width: 768px) {
+  .xmas-santa {
+    display: none;
+  }
+
+  .xmas-garland-work {
+    margin: -36px auto 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .xmas-tree {
+    width: 105px;
+    right: 0;
+    bottom: 0;
+  }
+
+  .xmas-reindeer {
+    width: 42px;
+  }
+
+  .xmas-corner-decor {
+    width: 34px;
+    top: -8px;
+    left: -8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .christmas-snow-canvas,
+  .xmas-sleigh {
+    display: none;
+  }
+
+  .xmas-tree,
+  .xmas-santa,
+  .announcement::after {
+    animation: none;
   }
 }
