@@ -4,11 +4,19 @@
   --xmas-red: #b3262e;
   --xmas-red-dark: #8c1b22;
   --xmas-green: #1f5c3a;
+  --xmas-green-dark: #143f27;
   --xmas-gold: #d4a537;
   --xmas-snow: #ffffff;
 }
 
-/* Snowfall canvas: over backgrounds, behind content cards */
+body {
+  background:
+    radial-gradient(circle at 10% 8%, rgba(179, 38, 46, 0.14), transparent 32%),
+    radial-gradient(circle at 90% 14%, rgba(31, 92, 58, 0.14), transparent 34%),
+    radial-gradient(circle at 50% 60%, rgba(212, 165, 55, 0.08), transparent 45%),
+    #fffaf7;
+}
+
 .christmas-snow-canvas {
   position: fixed;
   inset: 0;
@@ -18,7 +26,6 @@
   pointer-events: none;
 }
 
-/* Keep content cards and interactive sections above the snow */
 .hero-copy,
 .hero-visual,
 .stats-strip,
@@ -32,21 +39,42 @@
 .faq-grid details,
 .colour-tabs,
 .colour-head,
-.sheet-rates {
+.sheet-rates,
+.sheet-note {
   position: relative;
   z-index: 2;
 }
 
-/* Announcement bar */
 .announcement {
   position: relative;
   z-index: 25;
-  background: linear-gradient(90deg, var(--xmas-green), var(--xmas-red), var(--xmas-green));
+  background: linear-gradient(90deg, var(--xmas-green-dark), var(--xmas-red), var(--xmas-green-dark));
   color: var(--xmas-snow);
   border-bottom: 2px solid var(--xmas-gold);
+  letter-spacing: 0.01em;
 }
 
-/* Headings & tiny CSS-only snowflake/star accents */
+.nav {
+  background: rgba(255, 250, 247, 0.94);
+  border-bottom: 1px solid rgba(212, 165, 55, 0.45);
+}
+
+.brand-mark {
+  border-color: var(--xmas-red);
+}
+
+.hero-visual:before {
+  background: radial-gradient(circle, rgba(212, 165, 55, 0.25), rgba(179, 38, 46, 0.16) 55%, rgba(31, 92, 58, 0.12));
+}
+
+.float-card {
+  border-color: rgba(212, 165, 55, 0.55);
+}
+
+.float-card b {
+  color: var(--xmas-red);
+}
+
 .eyebrow {
   color: var(--xmas-green);
 }
@@ -62,38 +90,84 @@ h2 em {
 }
 
 .section-head h2::after {
-  content: " ✦";
-  font-size: 0.45em;
+  content: " ❄";
+  font-size: 0.42em;
   vertical-align: super;
   color: var(--xmas-gold);
 }
 
-/* Buttons */
 .btn {
-  background: var(--xmas-red);
+  background: linear-gradient(135deg, var(--xmas-red), #9b1d24);
   color: var(--xmas-snow);
-  box-shadow: 0 12px 24px rgba(179, 38, 46, 0.22);
+  border: 1px solid rgba(212, 165, 55, 0.45);
+  box-shadow: 0 12px 26px rgba(179, 38, 46, 0.25);
 }
 
 .btn:hover {
-  background: var(--xmas-red-dark);
+  background: linear-gradient(135deg, var(--xmas-red-dark), #731319);
 }
 
 .btn-ghost {
   background: var(--xmas-snow);
   color: var(--xmas-green);
-  border-color: rgba(31, 92, 58, 0.28);
-  box-shadow: none;
+  border: 1px solid rgba(31, 92, 58, 0.35);
+  box-shadow: 0 6px 16px rgba(31, 92, 58, 0.08);
 }
 
 .btn-ghost:hover {
-  background: #f3f9f5;
+  background: #f2f8f4;
   border-color: var(--xmas-green);
 }
 
-/* Colour filter tabs */
+.stats-strip,
+.price-card,
+.service-card,
+.work-item,
+.instagram-cta,
+.order-form,
+.faq-grid details {
+  border-color: rgba(212, 165, 55, 0.38);
+  box-shadow: 0 14px 34px rgba(31, 92, 58, 0.07);
+}
+
+.stats-strip strong,
+.process-grid b,
+.service-card > span {
+  color: var(--xmas-red);
+}
+
+.price-card.popular {
+  border: 2px solid var(--xmas-red);
+  background: linear-gradient(145deg, #ffffff, #fff4f4);
+}
+
+.price-badge {
+  background: #fff4e6;
+  border-color: var(--xmas-gold);
+  color: var(--xmas-red);
+}
+
+.price-card li:before {
+  color: var(--xmas-green);
+}
+
+.work-section {
+  background:
+    radial-gradient(circle at 15% 15%, rgba(179, 38, 46, 0.07), transparent 35%),
+    radial-gradient(circle at 85% 80%, rgba(31, 92, 58, 0.08), transparent 35%),
+    #fff4f6;
+}
+
+.sheet-rate-pill {
+  border-color: rgba(212, 165, 55, 0.55);
+}
+
+.sheet-rate-pill small {
+  color: var(--xmas-red);
+}
+
 .colour-tab {
-  border-color: rgba(212, 165, 55, 0.45);
+  border-color: rgba(212, 165, 55, 0.5);
 }
 
 .colour-tab:hover {
@@ -107,22 +181,19 @@ h2 em {
   box-shadow: 0 10px 22px rgba(179, 38, 46, 0.24);
 }
 
-/* Subtle gold/festive accents on featured cards */
-.price-card.popular {
-  border-color: var(--xmas-red);
-}
-
-.price-badge {
-  border-color: rgba(212, 165, 55, 0.55);
+.work-caption a {
   color: var(--xmas-red);
 }
 
-/* Footer with CSS-only snowy top edge */
+.work-caption a:hover {
+  color: var(--xmas-green);
+}
+
 footer {
   position: relative;
   z-index: 2;
-  margin-top: 24px;
-  background: var(--xmas-green);
+  margin-top: 28px;
+  background: linear-gradient(180deg, var(--xmas-green), var(--xmas-green-dark));
   color: var(--xmas-snow);
   border-top: 4px solid var(--xmas-gold);
 }
@@ -132,11 +203,11 @@ footer::before {
   position: absolute;
   left: 0;
   right: 0;
-  top: -16px;
-  height: 16px;
+  top: -18px;
+  height: 18px;
   pointer-events: none;
-  background-image: radial-gradient(circle at 12px 16px, var(--xmas-snow) 12px, transparent 13px);
-  background-size: 24px 16px;
+  background-image: radial-gradient(circle at 12px 18px, var(--xmas-snow) 13px, transparent 14px);
+  background-size: 24px 18px;
   background-repeat: repeat-x;
 }
 
@@ -153,32 +224,31 @@ footer .footer-social a:hover {
 
 footer .footer-main p,
 footer .footer-bottom {
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(255, 255, 255, 0.88);
 }
 
 footer .footer-bottom {
   border-top-color: rgba(255, 255, 255, 0.22);
 }
 
-/* Bottom-left Snow On/Off toggle button */
 .snow-toggle {
   position: fixed;
-  left: 20px;
-  bottom: 24px;
+  left: 14px;
+  bottom: 14px;
   z-index: 50;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 10px 15px;
+  gap: 6px;
+  padding: 8px 13px;
   border-radius: 999px;
-  border: 1px solid rgba(212, 165, 55, 0.65);
+  border: 1px solid var(--xmas-gold);
   background: rgba(255, 250, 247, 0.96);
   color: var(--xmas-green);
   font: inherit;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 800;
   cursor: pointer;
-  box-shadow: 0 10px 26px rgba(31, 92, 58, 0.16);
+  box-shadow: 0 8px 22px rgba(31, 92, 58, 0.18);
   transition: transform 0.2s, background 0.2s;
 }
 
@@ -190,15 +260,6 @@ footer .footer-bottom {
 .snow-toggle[aria-pressed="false"] {
   color: #705b67;
   border-color: #e7c5d1;
-}
-
-@media (max-width: 620px) {
-  .snow-toggle {
-    left: 14px;
-    bottom: 16px;
-    padding: 9px 13px;
-    font-size: 11px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
