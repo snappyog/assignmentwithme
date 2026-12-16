@@ -81,18 +81,13 @@ body {
   color: var(--xmas-red);
 }
 
-/* Headings & CSS-only snowflake/star accents */
+/* Headings & CSS-only snowflake accents (using font-safe symbols) */
 .eyebrow {
   color: var(--xmas-green);
 }
 
 .eyebrow::before {
   content: "❄ ";
-  color: var(--xmas-gold);
-}
-
-.eyebrow::after {
-  content: " ✦";
   color: var(--xmas-gold);
 }
 
@@ -248,25 +243,25 @@ footer .footer-bottom {
   border-top-color: rgba(255, 255, 255, 0.22);
 }
 
-/* Bottom-left Snow On/Off toggle button */
+/* Bottom-left Snow On/Off toggle button (compact so it stays clear of hero cards) */
 .snow-toggle {
   position: fixed;
-  left: 20px;
-  bottom: 24px;
+  left: 14px;
+  bottom: 14px;
   z-index: 50;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 10px 15px;
+  gap: 6px;
+  padding: 8px 13px;
   border-radius: 999px;
   border: 1px solid var(--xmas-gold);
   background: rgba(255, 250, 247, 0.96);
   color: var(--xmas-green);
   font: inherit;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 800;
   cursor: pointer;
-  box-shadow: 0 10px 26px rgba(31, 92, 58, 0.18);
+  box-shadow: 0 8px 22px rgba(31, 92, 58, 0.18);
   transition: transform 0.2s, background 0.2s;
 }
 
@@ -278,15 +273,6 @@ footer .footer-bottom {
 .snow-toggle[aria-pressed="false"] {
   color: #705b67;
   border-color: #e7c5d1;
-}
-
-@media (max-width: 620px) {
-  .snow-toggle {
-    left: 14px;
-    bottom: 16px;
-    padding: 9px 13px;
-    font-size: 11px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
