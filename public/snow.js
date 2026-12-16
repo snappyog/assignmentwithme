@@ -4,14 +4,12 @@
   const STORAGE_KEY = "awm_christmas_snow";
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  // Update announcement bar text without editing index.html
   const announcement = document.querySelector(".announcement");
   if (announcement) {
     announcement.textContent =
       "🎄 Merry Christmas from Assignment With Me! Hand-decorated sheets ready for your festive assignments ✨";
   }
 
-  // Create snowfall canvas
   const canvas = document.createElement("canvas");
   canvas.className = "christmas-snow-canvas";
   canvas.setAttribute("aria-hidden", "true");
@@ -20,13 +18,11 @@
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
 
-  // Determine initial snow state (respects prefers-reduced-motion and localStorage)
   const savedPref = localStorage.getItem(STORAGE_KEY);
   let snowEnabled = savedPref
     ? savedPref === "on"
     : !reducedMotion.matches;
 
-  // Create bottom-left Snow On/Off toggle button
   const toggleBtn = document.createElement("button");
   toggleBtn.type = "button";
   toggleBtn.className = "snow-toggle";
@@ -43,18 +39,19 @@
   let rafId = null;
 
   function targetFlakeCount() {
-    return window.innerWidth >= 768 ? 60 : 30;
+    return window.innerWidth >= 768 ? 120 : 55;
   }
 
   function createFlake(randomY = true) {
+    const big = Math.random() < 0.25;
     return {
       x: Math.random() * width,
-      y: randomY ? Math.random() * height : -10,
-      r: 1.5 + Math.random() * 3.2,
-      vy: 0.45 + Math.random() * 0.95,
-      vx: (Math.random() - 0.5) * 0.45,
+      y: randomY ? Math.random() * height : -12,
+      r: big ? 3.2 + Math.random() * 2.4 : 1.4 + Math.random() * 2.2,
+      vy: big ? 1.15 + Math.random() * 1.1 : 0.75 + Math.random() * 1.1,
+      vx: (Math.random() - 0.5) * 0.65,
       driftPhase: Math.random() * Math.PI * 2,
-      alpha: 0.45 + Math.random() * 0.45
+      alpha: big ? 0.65 + Math.random() * 0.3 : 0.45 + Math.random() * 0.45
     };
   }
 
@@ -82,16 +79,16 @@
 
     for (let i = 0; i < flakes.length; i++) {
       const f = flakes[i];
-      f.driftPhase += 0.012;
-      f.x += f.vx + Math.sin(f.driftPhase) * 0.35;
+      f.driftPhase += 0.016;
+      f.x += f.vx + Math.sin(f.driftPhase) * 0.48;
       f.y += f.vy;
 
-      if (f.y > height + 8) {
-        f.y = -8;
+      if (f.y > height + 10) {
+        f.y = -10;
         f.x = Math.random() * width;
       }
-      if (f.x > width + 8) f.x = -8;
-      if (f.x < -8) f.x = width + 8;
+      if (f.x > width + 10) f.x = -10;
+      if (f.x < -10) f.x = width + 10;
 
       ctx.beginPath();
       ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
