@@ -1,0 +1,208 @@
+/* Christmas theme - delete this file and its link in index.html to remove. */
+
+:root {
+  --xmas-red: #b3262e;
+  --xmas-red-dark: #8c1b22;
+  --xmas-green: #1f5c3a;
+  --xmas-gold: #d4a537;
+  --xmas-snow: #ffffff;
+}
+
+/* Snowfall canvas: over backgrounds, behind content cards */
+.christmas-snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Keep content cards and interactive sections above the snow */
+.hero-copy,
+.hero-visual,
+.stats-strip,
+.price-card,
+.service-card,
+.work-item,
+.instagram-cta,
+.process-grid > div,
+.order-copy,
+.order-form,
+.faq-grid details,
+.colour-tabs,
+.colour-head,
+.sheet-rates {
+  position: relative;
+  z-index: 2;
+}
+
+/* Announcement bar */
+.announcement {
+  position: relative;
+  z-index: 25;
+  background: linear-gradient(90deg, var(--xmas-green), var(--xmas-red), var(--xmas-green));
+  color: var(--xmas-snow);
+  border-bottom: 2px solid var(--xmas-gold);
+}
+
+/* Headings & tiny CSS-only snowflake/star accents */
+.eyebrow {
+  color: var(--xmas-green);
+}
+
+.eyebrow::before {
+  content: "❄ ";
+  color: var(--xmas-gold);
+}
+
+.hero h1 em,
+h2 em {
+  color: var(--xmas-red);
+}
+
+.section-head h2::after {
+  content: " ✦";
+  font-size: 0.45em;
+  vertical-align: super;
+  color: var(--xmas-gold);
+}
+
+/* Buttons */
+.btn {
+  background: var(--xmas-red);
+  color: var(--xmas-snow);
+  box-shadow: 0 12px 24px rgba(179, 38, 46, 0.22);
+}
+
+.btn:hover {
+  background: var(--xmas-red-dark);
+}
+
+.btn-ghost {
+  background: var(--xmas-snow);
+  color: var(--xmas-green);
+  border-color: rgba(31, 92, 58, 0.28);
+  box-shadow: none;
+}
+
+.btn-ghost:hover {
+  background: #f3f9f5;
+  border-color: var(--xmas-green);
+}
+
+/* Colour filter tabs */
+.colour-tab {
+  border-color: rgba(212, 165, 55, 0.45);
+}
+
+.colour-tab:hover {
+  border-color: var(--xmas-gold);
+}
+
+.colour-tab.active {
+  background: var(--xmas-red);
+  border-color: var(--xmas-red);
+  color: var(--xmas-snow);
+  box-shadow: 0 10px 22px rgba(179, 38, 46, 0.24);
+}
+
+/* Subtle gold/festive accents on featured cards */
+.price-card.popular {
+  border-color: var(--xmas-red);
+}
+
+.price-badge {
+  border-color: rgba(212, 165, 55, 0.55);
+  color: var(--xmas-red);
+}
+
+/* Footer with CSS-only snowy top edge */
+footer {
+  position: relative;
+  z-index: 2;
+  margin-top: 24px;
+  background: var(--xmas-green);
+  color: var(--xmas-snow);
+  border-top: 4px solid var(--xmas-gold);
+}
+
+footer::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -16px;
+  height: 16px;
+  pointer-events: none;
+  background-image: radial-gradient(circle at 12px 16px, var(--xmas-snow) 12px, transparent 13px);
+  background-size: 24px 16px;
+  background-repeat: repeat-x;
+}
+
+footer .brand,
+footer .footer-links a,
+footer .footer-social a {
+  color: var(--xmas-snow);
+}
+
+footer .footer-links a:hover,
+footer .footer-social a:hover {
+  color: var(--xmas-gold);
+}
+
+footer .footer-main p,
+footer .footer-bottom {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+footer .footer-bottom {
+  border-top-color: rgba(255, 255, 255, 0.22);
+}
+
+/* Bottom-left Snow On/Off toggle button */
+.snow-toggle {
+  position: fixed;
+  left: 20px;
+  bottom: 24px;
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 165, 55, 0.65);
+  background: rgba(255, 250, 247, 0.96);
+  color: var(--xmas-green);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(31, 92, 58, 0.16);
+  transition: transform 0.2s, background 0.2s;
+}
+
+.snow-toggle:hover {
+  transform: translateY(-2px);
+  background: var(--xmas-snow);
+}
+
+.snow-toggle[aria-pressed="false"] {
+  color: #705b67;
+  border-color: #e7c5d1;
+}
+
+@media (max-width: 620px) {
+  .snow-toggle {
+    left: 14px;
+    bottom: 16px;
+    padding: 9px 13px;
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .christmas-snow-canvas {
+    display: none;
+  }
+}
