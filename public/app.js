@@ -3,6 +3,11 @@ let config = {
   whatsappNumber: "918103900543"
 };
 
+const SHEET_PRICES = {
+  "100 GSM": { "Single Sheet": 18, "Pack of 20": 320 },
+  "180 GSM": { "Single Sheet": 28, "Pack of 20": 510 }
+};
+
 function waUrl(message = "Hi Assignment With Me! ✨ I want to discuss a project.") {
   return `https://wa.me/${config.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
@@ -50,6 +55,68 @@ document.querySelectorAll("[data-service]").forEach(link => {
   });
 });
 
+// Colour filter tabs above the 3 sections
+const colourTabs = document.querySelectorAll(".colour-tab[data-filter]");
+const colourSections = document.querySelectorAll(".colour-section[data-colour-section]");
+
+colourTabs.forEach(tab => {
+  tab.addEventListener("click", () => {
+    const filter = tab.dataset.filter;
+    colourTabs.forEach(t => {
+      const isActive = t === tab;
+      t.classList.toggle("active", isActive);
+      t.setAttribute("aria-selected", String(isActive));
+    });
+    colourSections.forEach(section => {
+      const show = filter === "all" || section.dataset.colourSection === filter;
+      section.classList.toggle("is-hidden", !show);
+    });
+  });
+});
+
+// Auto-update sheet price & total price from GSM + Pack + Quantity
+const gsmSelect = document.querySelector('[name="gsm"]');
+const packSelect = document.querySelector('[name="pack"]');
+const sheetQtyInput = document.querySelector('[name="sheetQuantity"]');
+const priceInput = document.querySelector('[name="price"]');
+const totalPriceInput = document.querySelector('[name="totalPrice"]');
+
+function updateSheetPrice() {
+  if (!gsmSelect || !packSelect || !priceInput || !totalPriceInput) return;
+  const unitPrice = SHEET_PRICES[gsmSelect.value]?.[packSelect.value];
+  if (!unitPrice) {
+    priceInput.value = "";
+    totalPriceInput.value = "";
+    return;
+  }
+  const qty = Math.max(1, parseInt(sheetQtyInput?.value, 10) || 1);
+  priceInput.value = `₹${unitPrice}`;
+  totalPriceInput.value = `₹${unitPrice * qty}`;
+}
+
+gsmSelect?.addEventListener("change", updateSheetPrice);
+packSelect?.addEventListener("change", updateSheetPrice);
+sheetQtyInput?.addEventListener("input", updateSheetPrice);
+sheetQtyInput?.addEventListener("change", updateSheetPrice);
+
+// Pre-fill Colour, Service, and Style when "Use Style" is clicked
+document.querySelectorAll("[data-border-style]").forEach(link => {
+  link.addEventListener("click", () => {
+    const serviceSelect = document.querySelector('[name="service"]');
+    if (serviceSelect) serviceSelect.value = "Decorative Border Sheets";
+
+    const colourSelect = document.querySelector('[name="colour"]');
+    if (colourSelect && link.dataset.colour) {
+      colourSelect.value = link.dataset.colour;
+    }
+
+    const styleInput = document.querySelector('[name="style"]');
+    if (styleInput && link.dataset.borderStyle) {
+      styleInput.value = link.dataset.borderStyle;
+    }
+  });
+});
+
 const fileInput = document.querySelector('input[name="attachment"]');
 const fileName = document.getElementById("fileName");
 if (fileInput && fileName) {
@@ -74,10 +141,16 @@ form?.addEventListener("submit", (e) => {
     ["Email", data.email],
     ["For", data.audience],
     ["Service", data.service],
+    ["Colour", data.colour],
+    ["Style", data.style],
+    ["GSM", data.gsm],
+    ["Pack", data.pack],
+    ["Sheets / packs", data.price ? data.sheetQuantity : ""],
+    ["Sheet price", data.price],
+    ["Total price", data.totalPrice],
     ["Pages/Slides", data.quantity],
     ["Deadline", data.deadline],
-    ["Budget", data.budget],
-    ["Reference", data.reference]
+    ["Budget", data.budget]
   ].filter(([, value]) => value && String(value).trim());
 
   const lines = ["Hi Assignment With Me! ✨", "", "*Project Enquiry*"];
