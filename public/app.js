@@ -559,3 +559,54 @@
   renderPortfolio("all");
   renderCart();
 })();
+
+// Hero 3-Slide Crossfade Slideshow (3.5s interval, pause on hover, respects reduced motion)
+(function initHeroSlideshow() {
+  const container = document.getElementById("heroSlideshow");
+  if (!container) return;
+  const slides = Array.from(container.querySelectorAll(".hero-slide"));
+  const dots = Array.from(container.querySelectorAll(".hero-slide-dot"));
+  if (slides.length < 2) return;
+
+  let current = 0;
+  let timer = null;
+  const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function showSlide(index) {
+    current = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => slide.classList.toggle("is-active", i === current));
+    dots.forEach((dot, i) => {
+      const active = i === current;
+      dot.classList.toggle("is-active", active);
+      dot.setAttribute("aria-selected", active ? "true" : "false");
+    });
+  }
+
+  function startAuto() {
+    if (reduceMotion || timer) return;
+    timer = window.setInterval(() => showSlide(current + 1), 3500);
+  }
+
+  function stopAuto() {
+    if (timer) {
+      window.clearInterval(timer);
+      timer = null;
+    }
+  }
+
+  dots.forEach((dot) => {
+    dot.addEventListener("click", () => {
+      const idx = Number(dot.dataset.slide || 0);
+      showSlide(idx);
+      stopAuto();
+      startAuto();
+    });
+  });
+
+  container.addEventListener("mouseenter", stopAuto);
+  container.addEventListener("mouseleave", startAuto);
+  container.addEventListener("touchstart", stopAuto, { passive: true });
+  container.addEventListener("touchend", startAuto, { passive: true });
+
+  startAuto();
+})();
