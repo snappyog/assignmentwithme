@@ -2,121 +2,6 @@
   let WHATSAPP_NUMBER = "918103900543";
   let INSTAGRAM_URL = "https://www.instagram.com/assignmentwithmee/";
 
-  const COLLECTIONS = [
-    {
-      id: "garnet-wisteria",
-      index: "01 / 07",
-      name: "Garnet & Wisteria",
-      bgWord: "GARNET",
-      featured: true,
-      desc: "A bold yet playful stationery palette combining deep Dark Garnet headings, airy Wisteria Blue frames, and warm Vanilla Custard highlights.",
-      primary: "#62180B",
-      secondary: "#9CADF2",
-      canvas: "#FDF9EE",
-      text: "#2B1814",
-      accent: "#62180B",
-      swatches: [["Dark Garnet", "#62180B"], ["Wisteria Blue", "#9CADF2"], ["Vanilla Custard", "#FCE6AA"]],
-      headLabel: "Dark Garnet serif",
-      paperLabel: "Vanilla tint + Wisteria border"
-    },
-    {
-      id: "botanical",
-      index: "02 / 07",
-      name: "Botanical Elegance",
-      bgWord: "BOTANICAL",
-      featured: false,
-      desc: "Calm, organic aesthetic combining olive green typography, beige framing, and breathable off-white pages.",
-      primary: "#68745A",
-      secondary: "#D8C8AA",
-      canvas: "#F7F5EF",
-      text: "#292B27",
-      accent: "#B99A68",
-      swatches: [["Olive Green", "#68745A"], ["Beige", "#D8C8AA"], ["Off-White", "#F7F5EF"]],
-      headLabel: "Olive Green serif",
-      paperLabel: "Off-White + Beige border"
-    },
-    {
-      id: "royal",
-      index: "03 / 07",
-      name: "Royal Elegance",
-      bgWord: "ROYAL",
-      featured: false,
-      desc: "Rich burgundy headings balanced with soft dusty pink highlights and crisp black ink.",
-      primary: "#6D2337",
-      secondary: "#D8AEB7",
-      canvas: "#FAF5F6",
-      text: "#1F1E1E",
-      accent: "#6D2337",
-      swatches: [["Burgundy", "#6D2337"], ["Dusty Pink", "#D8AEB7"], ["Black", "#1F1E1E"]],
-      headLabel: "Burgundy serif",
-      paperLabel: "Soft cream + Dusty Pink accent"
-    },
-    {
-      id: "ocean",
-      index: "04 / 07",
-      name: "Ocean Blue",
-      bgWord: "OCEAN",
-      featured: false,
-      desc: "Structured navy headings with airy sky blue diagrams and clear black body text.",
-      primary: "#1E3557",
-      secondary: "#8FB6D9",
-      canvas: "#F4F8FB",
-      text: "#1D2228",
-      accent: "#1E3557",
-      swatches: [["Navy Blue", "#1E3557"], ["Sky Blue", "#8FB6D9"], ["Black", "#1D2228"]],
-      headLabel: "Navy Blue serif",
-      paperLabel: "Cool white + Sky Blue rules"
-    },
-    {
-      id: "lavender",
-      index: "05 / 07",
-      name: "Lavender Dreams",
-      bgWord: "LAVENDER",
-      featured: false,
-      desc: "Poised deep purple headings paired with gentle lavender borders and clean black text.",
-      primary: "#4F3869",
-      secondary: "#C6B7DD",
-      canvas: "#F8F5FB",
-      text: "#211E24",
-      accent: "#4F3869",
-      swatches: [["Deep Purple", "#4F3869"], ["Lavender", "#C6B7DD"], ["Black", "#211E24"]],
-      headLabel: "Deep Purple serif",
-      paperLabel: "Mist white + Lavender border"
-    },
-    {
-      id: "earthy",
-      index: "06 / 07",
-      name: "Earthy Tones",
-      bgWord: "EARTHY",
-      featured: false,
-      desc: "Warm terracotta titles, soft peach highlights, and dark brown outlines for cozy handmade work.",
-      primary: "#A95C42",
-      secondary: "#E6BFA5",
-      canvas: "#FAF4EE",
-      text: "#3C2B23",
-      accent: "#A95C42",
-      swatches: [["Terracotta", "#A95C42"], ["Peach", "#E6BFA5"], ["Dark Brown", "#3C2B23"]],
-      headLabel: "Terracotta serif",
-      paperLabel: "Warm cream + Peach frame"
-    },
-    {
-      id: "classic",
-      index: "07 / 07",
-      name: "Classic Luxe",
-      bgWord: "CLASSIC",
-      featured: false,
-      desc: "Timeless black typography accented with champagne gold borders over warm cream paper.",
-      primary: "#1E1D1B",
-      secondary: "#C5A56A",
-      canvas: "#F5EFE4",
-      text: "#1E1D1B",
-      accent: "#C5A56A",
-      swatches: [["Black", "#1E1D1B"], ["Champagne Gold", "#C5A56A"], ["Cream", "#F5EFE4"]],
-      headLabel: "Black serif",
-      paperLabel: "Cream + Champagne Gold rule"
-    }
-  ];
-
   const SHIPPING_FEE = 99;
   const GSM_OPTIONS = [
     { id: "100gsm", label: "100 GSM · 20 Sheets", price: 299 },
@@ -160,27 +45,7 @@
     ["Ready-to-Write Sheets", "Pre-decorated blank-center A4 sheets shipped directly to you.", "From ₹299 / 20 sheets"]
   ];
 
-  const PORTFOLIO = [
-    { title: "Blue Border 01", cat: "blue", label: "Blue & Teal", img: "/blue-01.png" },
-    { title: "Blue Border 02", cat: "blue", label: "Blue & Teal", img: "/blue-02.png" },
-    { title: "Blue Border 03", cat: "blue", label: "Blue & Teal", img: "/blue-03.png" },
-    { title: "Blue Border 04", cat: "blue", label: "Blue & Teal", img: "/blue-04.png" },
-    { title: "Blue Border 05", cat: "blue", label: "Blue & Teal", img: "/blue-05.png" },
-    { title: "Green Border 01", cat: "green", label: "Green", img: "/green-01.png" },
-    { title: "Green Border 02", cat: "green", label: "Green", img: "/green-02.png" },
-    { title: "Green Border 03", cat: "green", label: "Green", img: "/green-03.png" },
-    { title: "Green Border 04", cat: "green", label: "Green", img: "/green-04.png" },
-    { title: "Yellow Border 01", cat: "yellow", label: "Yellow", img: "/yellow-01.png" },
-    { title: "Yellow Border 02", cat: "yellow", label: "Yellow", img: "/yellow-02.png" },
-    { title: "Yellow Border 03", cat: "yellow", label: "Yellow", img: "/yellow-03.png" },
-    { title: "Yellow Border 04", cat: "yellow", label: "Yellow", img: "/yellow-04.png" },
-    { title: "Yellow Border 05", cat: "yellow", label: "Yellow", img: "/yellow-05.png" },
-    { title: "Yellow Border 06", cat: "yellow", label: "Yellow", img: "/yellow-06.png" }
-  ];
-
-  let activeCollection = COLLECTIONS[0];
   let cart = [];
-  let currentLightboxTitle = "";
 
   // Load config from Express backend (/api/config) when available
   async function loadConfig() {
@@ -222,80 +87,6 @@
     toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
   }
 
-  // Render 7 Aesthetic Collections
-  const colPills = document.getElementById("collectionPills");
-  function renderCollection(col) {
-    activeCollection = col;
-    const showcase = document.getElementById("collectionShowcase");
-    showcase.style.background = `linear-gradient(135deg, ${col.canvas} 0%, ${col.secondary}35 100%)`;
-    showcase.style.borderColor = `${col.primary}38`;
-
-    const bgWord = document.getElementById("colBgWord");
-    bgWord.textContent = col.bgWord;
-    bgWord.style.color = col.primary;
-
-    document.getElementById("colIndex").textContent = col.index;
-    document.getElementById("colIndexWrap").style.color = col.primary;
-    const badge = document.getElementById("colBadge");
-    badge.style.display = col.featured ? "inline-block" : "none";
-    badge.style.background = col.primary;
-    badge.style.color = "#FFFFFF";
-
-    document.getElementById("colTitle").textContent = col.name;
-    document.getElementById("colDesc").textContent = col.desc;
-
-    document.getElementById("colSwatches").innerHTML = col.swatches.map(([label, hex]) =>
-      `<span class="swatch-chip"><span class="swatch-dot" style="background:${hex}"></span>${label}</span>`
-    ).join("");
-
-    const preview = document.getElementById("sheetPreview");
-    preview.style.background = col.canvas;
-    const inner = document.getElementById("sheetInner");
-    inner.style.border = `1.5px solid ${col.secondary}`;
-    inner.style.color = col.text;
-    inner.querySelectorAll(".sheet-corner").forEach((c) => { c.style.borderColor = col.primary; });
-    document.getElementById("sheetKicker").style.color = col.accent;
-    document.getElementById("sheetHeading").style.color = col.primary;
-    const sub = document.getElementById("sheetSub");
-    sub.style.color = col.primary;
-    sub.style.borderColor = col.secondary;
-    const hi = document.getElementById("sheetHighlight");
-    hi.style.borderColor = col.primary;
-    hi.style.background = `${col.secondary}38`;
-    inner.querySelectorAll(".sheet-flow-node").forEach((n) => {
-      n.style.borderColor = col.primary;
-      n.style.color = col.primary;
-      n.style.background = `${col.secondary}26`;
-    });
-    inner.querySelectorAll("#sheetTable th").forEach((th) => {
-      th.style.background = `${col.primary}18`;
-      th.style.color = col.primary;
-    });
-    document.getElementById("tblHead").textContent = col.headLabel;
-    document.getElementById("tblPaper").textContent = col.paperLabel;
-
-    colPills.innerHTML = COLLECTIONS.map((item) => `
-      <button type="button" class="collection-pill ${item.id === col.id ? "active" : ""}"
-        data-col-id="${item.id}"
-        style="${item.id === col.id ? `background:${item.primary};` : ""}">
-        <span class="swatch-dot" style="background:${item.primary};width:10px;height:10px;"></span>
-        ${item.name}
-      </button>
-    `).join("");
-
-    colPills.querySelectorAll(".collection-pill").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const found = COLLECTIONS.find((x) => x.id === btn.dataset.colId);
-        if (found) renderCollection(found);
-      });
-    });
-  }
-
-  document.getElementById("useAestheticBtn").addEventListener("click", () => {
-    document.getElementById("custAesthetic").value = activeCollection.name;
-    document.getElementById("order").scrollIntoView({ behavior: "smooth" });
-    showToast(`Selected "${activeCollection.name}" for your enquiry`);
-  });
 
   // Render Products (Blue & Teal, Green, Yellow — 100 GSM ₹299 / 180 GSM ₹399)
   const productGrid = document.getElementById("productGrid");
@@ -479,49 +270,6 @@
     </div>
   `).join("");
 
-  // Portfolio (15 Real Sheets)
-  const portfolioGrid = document.getElementById("portfolioGrid");
-  const lightbox = document.getElementById("lightboxModal");
-  function renderPortfolio(filter = "all") {
-    const list = filter === "all" ? PORTFOLIO : PORTFOLIO.filter((i) => i.cat === filter);
-    portfolioGrid.innerHTML = list.map((item) => `
-      <div class="portfolio-item" data-title="${item.title}" data-img="${item.img}">
-        <img src="${item.img}" alt="${item.title}" loading="lazy" />
-        <div class="portfolio-caption">
-          <strong>${item.title}</strong>
-          <span>${item.label}</span>
-        </div>
-      </div>
-    `).join("");
-
-    portfolioGrid.querySelectorAll(".portfolio-item").forEach((card) => {
-      card.addEventListener("click", () => {
-        currentLightboxTitle = card.dataset.title;
-        document.getElementById("lightboxImg").src = card.dataset.img;
-        document.getElementById("lightboxImg").alt = card.dataset.title;
-        document.getElementById("lightboxTitle").textContent = card.dataset.title;
-        lightbox.classList.add("open");
-      });
-    });
-  }
-
-  document.querySelectorAll("#portfolioFilters .filter-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll("#portfolioFilters .filter-btn").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderPortfolio(btn.dataset.filter);
-    });
-  });
-
-  document.getElementById("closeLightbox").addEventListener("click", () => lightbox.classList.remove("open"));
-  lightbox.addEventListener("click", (e) => { if (e.target === lightbox) lightbox.classList.remove("open"); });
-  document.getElementById("lightboxUseStyle").addEventListener("click", () => {
-    document.getElementById("custStyle").value = currentLightboxTitle;
-    document.getElementById("custService").value = "Ready-to-Write Decorated Sheets";
-    lightbox.classList.remove("open");
-    document.getElementById("order").scrollIntoView({ behavior: "smooth" });
-    showToast(`Selected "${currentLightboxTitle}"`);
-  });
 
   // Custom Enquiry Form
   document.getElementById("enquiryForm").addEventListener("submit", (e) => {
@@ -555,8 +303,6 @@
   });
 
   loadConfig();
-  renderCollection(COLLECTIONS[0]);
-  renderPortfolio("all");
   renderCart();
 })();
 

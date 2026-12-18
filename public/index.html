@@ -46,10 +46,8 @@
 
       <nav class="desktop-nav" aria-label="Main navigation">
         <a href="#home">Home</a>
-        <a href="#collections">Collections</a>
         <a href="#services">Services</a>
         <a href="#shop">Shop</a>
-        <a href="#work">Our Work</a>
         <a href="#about">About Us</a>
         <a href="#order">Contact</a>
       </nav>
@@ -65,10 +63,8 @@
 
     <div class="mobile-menu" id="mobileMenu">
       <a href="#home">Home</a>
-      <a href="#collections">Collections</a>
       <a href="#services">Services</a>
       <a href="#shop">Shop</a>
-      <a href="#work">Our Work</a>
       <a href="#about">About Us</a>
       <a href="#order">Place an Order</a>
     </div>
@@ -156,69 +152,6 @@
       </div>
     </div>
 
-    <!-- 7 Assignment Aesthetic Collections -->
-    <section id="collections" class="section">
-      <div class="container">
-        <div class="section-head centered">
-          <span class="eyebrow">Assignment Aesthetic Collections</span>
-          <h2>Seven curated palettes for <em>your pages.</em></h2>
-          <p>Preview how headings, subheadings, borders, highlights, flowcharts, and tables look together before selecting your assignment aesthetic.</p>
-        </div>
-
-        <div class="collection-showcase" id="collectionShowcase">
-          <div class="collection-bg-word" id="colBgWord">GARNET</div>
-          <div class="collection-grid">
-            <div>
-              <div class="collection-index" id="colIndexWrap">
-                <span id="colIndex">01 / 07</span>
-                <span class="collection-badge" id="colBadge">FEATURED</span>
-              </div>
-              <h3 class="collection-title" id="colTitle">Garnet &amp; Wisteria</h3>
-              <p class="collection-desc" id="colDesc"></p>
-              <div class="swatch-row" id="colSwatches"></div>
-              <div class="hero-cta-row">
-                <button type="button" class="btn" id="useAestheticBtn">Use This Aesthetic</button>
-                <a href="#shop" class="btn btn-outline">Shop Ready-to-Write</a>
-              </div>
-            </div>
-
-            <div class="sheet-preview" id="sheetPreview">
-              <div class="sheet-inner" id="sheetInner">
-                <span class="sheet-corner tl"></span>
-                <span class="sheet-corner tr"></span>
-                <span class="sheet-corner bl"></span>
-                <span class="sheet-corner br"></span>
-                <div class="sheet-kicker" id="sheetKicker">Handwritten Page Preview</div>
-                <h4 class="sheet-h1" id="sheetHeading">Introduction to Cell Biology</h4>
-                <div><span class="sheet-sub" id="sheetSub">1.1 Structural Overview</span></div>
-                <div class="sheet-highlight" id="sheetHighlight">
-                  Key Note: Coordinated borders, margins, and subtle highlights keep academic pages readable and refined.
-                </div>
-                <div class="sheet-flow" id="sheetFlow">
-                  <span class="sheet-flow-node">Topic</span>
-                  <span>→</span>
-                  <span class="sheet-flow-node">Research</span>
-                  <span>→</span>
-                  <span class="sheet-flow-node">Diagram</span>
-                </div>
-                <table class="sheet-table" id="sheetTable">
-                  <thead>
-                    <tr><th>Element</th><th>Style</th></tr>
-                  </thead>
-                  <tbody>
-                    <tr><td>Main Heading</td><td id="tblHead">Dark Garnet serif</td></tr>
-                    <tr><td>Paper &amp; Margin</td><td id="tblPaper">Vanilla tint + Wisteria border</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-
-          <div class="collection-pills" id="collectionPills"></div>
-        </div>
-      </div>
-    </section>
-
     <!-- Shop by Category -->
     <section class="section section-soft">
       <div class="container">
@@ -304,26 +237,6 @@
         </div>
 
         <div class="services-grid" id="servicesGrid"></div>
-      </div>
-    </section>
-
-    <!-- Our Work / Real 15 Border Sheets Gallery -->
-    <section id="work" class="section section-soft">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Our Work · Real Sheet Designs</span>
-          <h2>Decorative <em>border sheets.</em></h2>
-          <p>Browse our 15 real handmade A4 border-sheet designs across Blue, Green, and Yellow collections. Click any sheet to inspect it closely or use that style in your order.</p>
-        </div>
-
-        <div class="filter-bar" id="portfolioFilters">
-          <button type="button" class="filter-btn active" data-filter="all">All (15)</button>
-          <button type="button" class="filter-btn" data-filter="blue">Blue &amp; Teal (5)</button>
-          <button type="button" class="filter-btn" data-filter="green">Green (4)</button>
-          <button type="button" class="filter-btn" data-filter="yellow">Yellow (6)</button>
-        </div>
-
-        <div class="portfolio-grid" id="portfolioGrid"></div>
       </div>
     </section>
 
@@ -446,7 +359,7 @@
               </div>
               <div class="field full">
                 <label for="custStyle">Selected Border Style / Reference</label>
-                <input id="custStyle" name="style" type="text" placeholder="Click 'Use Style' on any sheet above or paste a link" />
+                <input id="custStyle" name="style" type="text" placeholder="Describe your preferred style or paste a reference link" />
               </div>
               <div class="field full">
                 <label for="custNotes">Additional Instructions</label>
@@ -474,9 +387,7 @@
       <div>
         <h4>Explore</h4>
         <a href="#home">Home</a>
-        <a href="#collections">Aesthetic Collections</a>
         <a href="#shop">Shop Sheets</a>
-        <a href="#work">Our Work</a>
       </div>
       <div>
         <h4>Services</h4>
@@ -527,19 +438,6 @@
       </div>
     </div>
   </div>
-
-  <!-- Lightbox Modal -->
-  <div class="modal-backdrop" id="lightboxModal">
-    <div class="modal-box">
-      <img id="lightboxImg" src="" alt="" />
-      <div class="lightbox-foot">
-        <strong id="lightboxTitle"></strong>
-        <div class="lightbox-actions">
-          <button type="button" class="btn btn-sm" id="lightboxUseStyle">Use Style</button>
-          <button type="button" class="btn btn-outline btn-sm" id="closeLightbox">Close</button>
-        </div>
-      </div>
-    </div>
   </div>
 
   <div class="toast" id="toast"></div>
