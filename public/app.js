@@ -330,7 +330,60 @@
     });
   });
 
-  productGrid.querySelectorAll("[data-add-id]").forEach((btn) => {
+  // Mobile product carousel pagination & arrows
+  const prodDotsEl = document.getElementById("prodDots");
+  const prodPrevBtn = document.getElementById("prodPrevBtn");
+  const prodNextBtn = document.getElementById("prodNextBtn");
+  const productCards = Array.from(productGrid.querySelectorAll(".product-card"));
+
+  if (prodDotsEl && productCards.length) {
+    prodDotsEl.innerHTML = productCards.map((_, idx) =>
+      `<button type="button" class="carousel-dot ${idx === 0 ? "active" : ""}" data-slide="${idx}" aria-label="Go to product ${idx + 1}"></button>`
+    ).join("");
+
+    const dotBtns = Array.from(prodDotsEl.querySelectorAll(".carousel-dot"));
+    let activeSlide = 0;
+
+    function setActiveDot(idx) {
+      activeSlide = Math.max(0, Math.min(productCards.length - 1, idx));
+      dotBtns.forEach((d, i) => d.classList.toggle("active", i === activeSlide));
+    }
+
+    function scrollToSlide(idx) {
+      const clamped = Math.max(0, Math.min(productCards.length - 1, idx));
+      const card = productCards[clamped];
+      if (card) {
+        productGrid.scrollTo({ left: card.offsetLeft - productGrid.offsetLeft, behavior: "smooth" });
+        setActiveDot(clamped);
+      }
+    }
+
+    dotBtns.forEach((btn) => {
+      btn.addEventListener("click", () => scrollToSlide(Number(btn.dataset.slide)));
+    });
+    if (prodPrevBtn) prodPrevBtn.addEventListener("click", () => scrollToSlide(activeSlide - 1));
+    if (prodNextBtn) prodNextBtn.addEventListener("click", () => scrollToSlide(activeSlide + 1));
+
+    let scrollTimer;
+    productGrid.addEventListener("scroll", () => {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => {
+        const currentLeft = productGrid.scrollLeft;
+        let closest = 0;
+        let bestDist = Infinity;
+        productCards.forEach((card, i) => {
+          const dist = Math.abs((card.offsetLeft - productGrid.offsetLeft) - currentLeft);
+          if (dist < bestDist) {
+            bestDist = dist;
+            closest = i;
+          }
+        });
+        setActiveDot(closest);
+      }, 60);
+    }, { passive: true });
+  }
+
+    productGrid.querySelectorAll("[data-add-id]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const prod = PRODUCTS.find((x) => x.id === btn.dataset.addId);
       const sel = document.getElementById(`gsm-${prod.id}`);
