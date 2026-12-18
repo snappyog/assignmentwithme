@@ -118,7 +118,7 @@
   const extraCardsHtml = `
     <article class="product-card">
       <div class="product-img-wrap">
-        <img src="/featured-black-sheets.jpg" alt="Front page with 12 decorated A4 sheets" loading="lazy" />
+        <img src="/thumb-frontpage-12.jpg" alt="Front page with 12 decorated A4 sheets" loading="lazy" />
         <span class="product-tag">Front Page + 12 Sheets</span>
       </div>
       <div class="product-body">
@@ -377,16 +377,52 @@
 
   const cartShippingEl = document.getElementById("cartShipping");
   const cartTotalEl = document.getElementById("cartTotal");
+  const cartDiscountRowEl = document.getElementById("cartDiscountRow");
+  const cartDiscountLabelEl = document.getElementById("cartDiscountLabel");
+  const cartDiscountEl = document.getElementById("cartDiscount");
+  const cartXmasNoteEl = document.getElementById("cartXmasNote");
+
+  function getXmasDiscount(subtotal) {
+    if (subtotal > 1199) return { pct: 10, amount: Math.round(subtotal * 0.10) };
+    if (subtotal > 599) return { pct: 5, amount: Math.round(subtotal * 0.05) };
+    return { pct: 0, amount: 0 };
+  }
 
   function renderCart() {
     const totalQty = cart.reduce((s, i) => s + i.qty, 0);
     const subtotal = cart.reduce((s, i) => s + (i.price ? i.price * i.qty : 0), 0);
     const hasUnpriced = cart.some((i) => !i.price);
+    const disc = getXmasDiscount(subtotal);
+    const afterDisc = Math.max(0, subtotal - disc.amount);
+
     cartCountEl.textContent = String(totalQty);
     cartSubtotalEl.textContent = hasUnpriced ? (subtotal > 0 ? `₹${subtotal} + quote` : "To be confirmed") : `₹${subtotal}`;
+
+    if (cartDiscountRowEl && cartDiscountEl && cartDiscountLabelEl) {
+      if (disc.pct > 0) {
+        cartDiscountRowEl.style.display = "flex";
+        cartDiscountLabelEl.textContent = `Christmas Offer (${disc.pct}% OFF)`;
+        cartDiscountEl.textContent = `-₹${disc.amount}`;
+      } else {
+        cartDiscountRowEl.style.display = "none";
+      }
+    }
+
+    if (cartXmasNoteEl) {
+      if (!cart.length) {
+        cartXmasNoteEl.textContent = "🎁 5% off ₹599+ · 10% off ₹1,199+ · Freebies in every parcel!";
+      } else if (disc.pct === 10) {
+        cartXmasNoteEl.textContent = "🎉 10% Christmas Discount unlocked + Freebies in your parcel!";
+      } else if (disc.pct === 5) {
+        cartXmasNoteEl.textContent = `🎄 5% OFF unlocked! Add ₹${1200 - subtotal} more for 10% OFF + Freebies!`;
+      } else {
+        cartXmasNoteEl.textContent = `🎁 Freebies included! Add ₹${600 - subtotal} more to unlock 5% OFF.`;
+      }
+    }
+
     if (cartShippingEl) cartShippingEl.textContent = cart.length ? "Confirmed on WhatsApp" : "—";
     if (cartTotalEl) cartTotalEl.textContent = cart.length
-      ? (hasUnpriced ? (subtotal > 0 ? `₹${subtotal} + quote & shipping` : "Confirmed on WhatsApp") : `₹${subtotal} + shipping`)
+      ? (hasUnpriced ? (afterDisc > 0 ? `₹${afterDisc} + quote & shipping` : "Confirmed on WhatsApp") : `₹${afterDisc} + shipping`)
       : "₹0";
 
     if (!cart.length) {
@@ -441,7 +477,10 @@
     const subtotal = cart.reduce((s, i) => s + (i.price ? i.price * i.qty : 0), 0);
     const hasUnpriced = cart.some((i) => !i.price);
     const subtotalText = hasUnpriced ? (subtotal > 0 ? `₹${subtotal} + Writing Order quote` : "To be confirmed on WhatsApp") : `₹${subtotal}`;
-    const msg = `Hello Assignment With Me! I'd like to order:\n${lines.join("\n")}\nEstimated Subtotal: ${subtotalText}\nShipping: Please confirm shipping charges`;
+    const disc = getXmasDiscount(subtotal);
+    const afterDisc = Math.max(0, subtotal - disc.amount);
+    const discLine = disc.pct > 0 ? `\nChristmas Discount (${disc.pct}% OFF): -₹${disc.amount}\nTotal After Discount: ₹${afterDisc}${hasUnpriced ? " + Writing Order quote" : ""}` : "";
+    const msg = `Hello Assignment With Me! I'd like to order:\n${lines.join("\n")}\nEstimated Subtotal: ${subtotalText}${discLine}\nChristmas Freebies: Included in parcel\nShipping: Please confirm shipping charges`;
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
   });
 

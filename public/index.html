@@ -18,6 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/xmas-gift.css" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -32,9 +33,10 @@
   </script>
 </head>
 <body>
+  <canvas id="xmasPageSnow" aria-hidden="true"></canvas>
 
   <div class="announcement">
-    Assignment With Me <span>•</span> Handmade Assignments &amp; Ready-to-Write Sheets <span>•</span> Pan-India Delivery
+    🎄 Christmas Offer <span>•</span> 5% Off ₹599+ <span>•</span> 10% Off ₹1,199+ <span>•</span> Freebies in Every Parcel
   </div>
 
   <header class="site-header" id="siteHeader">
@@ -70,7 +72,32 @@
 
   <main>
     <!-- Hero -->
-    <section id="home" class="hero">
+    <section id="home" class="hero hero-xmas">
+      <div class="xmas-hangings" aria-hidden="true">
+        <div class="xmas-hanging"><div class="xmas-thread" style="height:42px;"></div><div class="xmas-bauble gold"></div></div>
+        <div class="xmas-hanging"><div class="xmas-thread" style="height:60px;"></div><div class="xmas-bauble pine"></div></div>
+        <div class="xmas-hanging"><div class="xmas-thread" style="height:36px;"></div><div class="xmas-bauble gold"></div></div>
+      </div>
+      <div class="xmas-santa-track" aria-hidden="true">
+        <img src="/santa-sleigh-transparent.png" alt="" class="xmas-santa-flyer" />
+      </div>
+      <div class="xmas-horizon-trees" aria-hidden="true">
+        <svg viewBox="0 0 1200 100" preserveAspectRatio="xMidYMax slice">
+          <g transform="translate(65,12)">
+            <polygon points="24,0 0,56 48,56" fill="#0E2B1E"/>
+            <polygon points="24,22 -6,78 54,78" fill="#164430"/>
+            <circle class="xmas-tree-light" cx="15" cy="48" r="2.6" fill="#FFE082"/>
+            <circle class="xmas-tree-light l2" cx="34" cy="60" r="2.6" fill="#FF7B7B"/>
+          </g>
+          <g transform="translate(1070,10)">
+            <polygon points="26,0 0,58 52,58" fill="#0E2B1E"/>
+            <polygon points="26,24 -6,82 58,82" fill="#164430"/>
+            <circle class="xmas-tree-light l2" cx="16" cy="50" r="2.6" fill="#FFE082"/>
+            <circle class="xmas-tree-light l3" cx="36" cy="62" r="2.6" fill="#FFF1CC"/>
+          </g>
+          <path d="M0,78 Q300,52 600,76 T1200,66 L1200,100 L0,100 Z" fill="#FCF9F6"/>
+        </svg>
+      </div>
       <div class="hero-watermark" aria-hidden="true">GARNET</div>
       <div class="container hero-grid">
         <div class="hero-copy">
@@ -108,6 +135,40 @@
             <h2 class="hero-promo-heading">Make every page beautiful.</h2>
             <p class="hero-promo-desc">Hand-decorated A4 sheets, thoughtfully designed for your assignments and projects.</p>
             <a href="#shop" class="hero-promo-cta">Explore Collection →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+        <!-- Big Santa Christmas Offer Section -->
+    <section class="xmas-offer-section" id="christmas-offer">
+      <div class="container">
+        <div class="xmas-offer-grid">
+          <div class="xmas-santa-photo">
+            <img src="/big-santa-gifts.jpg" alt="Santa Claus holding a festive red velvet gift bag for Assignment With Me Christmas offers" loading="lazy" />
+          </div>
+          <div class="xmas-offer-copy">
+            <span class="eyebrow">Holiday Treats · Limited Time</span>
+            <h2>Santa's Christmas Gift Bag</h2>
+            <p>Celebrate the season with automatic discounts on your cart and a festive freebie tucked into every parcel — click anywhere on the page for a crystal &amp; gold snow burst!</p>
+            <div class="xmas-mini-cards">
+              <div class="xmas-mini-card">
+                <strong>5% OFF</strong>
+                <span>Orders above ₹599</span>
+              </div>
+              <div class="xmas-mini-card">
+                <strong>10% OFF</strong>
+                <span>Orders above ₹1,199</span>
+              </div>
+              <div class="xmas-mini-card pine-card">
+                <strong>FREEBIES</strong>
+                <span>Inside every parcel</span>
+              </div>
+            </div>
+            <div class="xmas-offer-btn-row">
+              <button type="button" class="btn" id="bannerReplaySantaBtn">Unwrap Santa's Gift 🎁</button>
+              <a href="#shop" class="btn btn-outline">Shop Collection →</a>
+            </div>
           </div>
         </div>
       </div>
@@ -415,6 +476,10 @@
           <span>Subtotal</span>
           <span id="cartSubtotal">₹0</span>
         </div>
+        <div class="cart-subtotal-row cart-line cart-discount-row" id="cartDiscountRow" style="display:none;">
+          <span id="cartDiscountLabel">Christmas Discount</span>
+          <span id="cartDiscount">-₹0</span>
+        </div>
         <div class="cart-subtotal-row cart-line">
           <span>Shipping</span>
           <span id="cartShipping">₹0</span>
@@ -423,6 +488,7 @@
           <span>Total</span>
           <span id="cartTotal">₹0</span>
         </div>
+        <p class="cart-xmas-note" id="cartXmasNote">🎁 Freebies included in every Christmas parcel!</p>
         <p class="cart-policy-note">All orders are custom/handmade — no returns, exchanges, or refunds once confirmed. <button type="button" class="inline-policy-link" id="openPolicyFromCart">Read policy</button></p>
         <button type="button" class="btn full-btn" id="cartWhatsappBtn">Order Cart on WhatsApp ↗</button>
       </div>
@@ -449,6 +515,244 @@
   <div class="toast" id="toast"></div>
 
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+  <!-- Floating Replay Gift Trigger -->
+  <button type="button" class="xmas-fab" id="xmasFab" aria-label="Open Santa Christmas Gift Experience">
+    <span class="fab-gift">🎁</span> Santa's Gift
+  </button>
+
+  <!-- Interactive 5-Stage Santa Gift-Reveal Experience -->
+  <div class="xmas-root" id="xmasRoot" data-stage="closed" role="dialog" aria-modal="true" aria-label="Santa's Christmas Gift Experience">
+    <div class="xmas-entry-backdrop" id="xmasEntryBackdrop">
+      <div class="xmas-entry-card">
+        <button type="button" class="xmas-skip-x" id="entryCloseBtn" aria-label="Skip Christmas offer">✕</button>
+        <div class="entry-gift-preview" aria-hidden="true">
+          <span class="entry-sparkle s1">✦</span>
+          <span class="entry-sparkle s2">✦</span>
+          <span class="entry-sparkle s3">✧</span>
+          <svg viewBox="0 0 110 110" width="90" height="90">
+            <rect x="18" y="42" width="74" height="54" rx="8" fill="#C42029"/>
+            <rect x="18" y="42" width="74" height="10" fill="rgba(0,0,0,0.14)"/>
+            <rect x="48" y="42" width="14" height="54" fill="#E8C26A"/>
+            <rect x="13" y="28" width="84" height="18" rx="6" fill="#D92B35"/>
+            <rect x="48" y="28" width="14" height="18" fill="#F2D27C"/>
+            <path d="M55 28 C38 8, 22 20, 34 28 Z" fill="#E8C26A"/>
+            <path d="M55 28 C72 8, 88 20, 76 28 Z" fill="#E8C26A"/>
+            <circle cx="55" cy="28" r="6" fill="#FFF0B8"/>
+          </svg>
+        </div>
+        <div class="xmas-entry-eyebrow">🎄 Festive Surprise · Assignment With Me</div>
+        <h2>Santa has a Christmas gift for you!</h2>
+        <p>He's stopped by with his overflowing gift bag to personally hand you a special holiday surprise.</p>
+        <button type="button" class="xmas-cta-primary" id="startSantaBtn">UNWRAP YOUR CHRISTMAS GIFT 🎁</button>
+        <div class="xmas-entry-foot">
+          <span>🔊 Best with sound on</span>
+          <button type="button" class="xmas-skip-link" id="entrySkipLink">Skip to website</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="xmas-stage" id="xmasStage">
+      <div class="stage-stars" id="stageStars" aria-hidden="true"></div>
+      <canvas id="xmasCanvas" aria-hidden="true"></canvas>
+
+      <div class="stage-topbar">
+        <button type="button" class="stage-btn" id="soundToggleBtn" aria-label="Mute or unmute sound">
+          <span id="soundIcon">🔊</span> <span id="soundLabel">Sound On</span>
+        </button>
+        <div class="stage-progress" aria-hidden="true">
+          <span class="stage-dot" data-dot="1"></span>
+          <span class="stage-dot" data-dot="2"></span>
+          <span class="stage-dot" data-dot="3"></span>
+          <span class="stage-dot" data-dot="4"></span>
+        </div>
+        <button type="button" class="stage-btn" id="stageCloseBtn" aria-label="Close Christmas experience">Skip ✕</button>
+      </div>
+
+      <div class="santa-speech" id="santaSpeech" aria-live="polite">
+        <p id="speechText">Ho Ho Ho! 🎅 Merry Christmas! I've got a special gift for you!</p>
+        <small id="speechSub"></small>
+      </div>
+
+      <div class="santa-aura" aria-hidden="true"></div>
+
+      <div class="stage-scenery" aria-hidden="true">
+        <svg viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice">
+          <g transform="translate(90, 46)">
+            <polygon points="48,0 0,108 96,108" fill="#103825"/>
+            <polygon points="48,38 -8,145 104,145" fill="#14422D"/>
+            <polygon points="48,78 -16,188 112,188" fill="#0F3322"/>
+            <path d="M48,0 L30,42 L48,36 L66,42 Z" fill="rgba(255,255,255,0.75)"/>
+            <circle class="xmas-tree-light" cx="28" cy="96" r="4" fill="#FFE082"/>
+            <circle class="xmas-tree-light l2" cx="68" cy="112" r="4" fill="#FF7B7B"/>
+            <circle class="xmas-tree-light l3" cx="38" cy="150" r="4" fill="#FFF2B8"/>
+          </g>
+          <g transform="translate(1010, 38)">
+            <polygon points="52,0 0,114 104,114" fill="#103825"/>
+            <polygon points="52,40 -10,152 114,152" fill="#14422D"/>
+            <polygon points="52,82 -18,196 122,196" fill="#0F3322"/>
+            <path d="M52,0 L34,44 L52,38 L70,44 Z" fill="rgba(255,255,255,0.75)"/>
+            <circle class="xmas-tree-light l2" cx="32" cy="98" r="4" fill="#FFE082"/>
+            <circle class="xmas-tree-light l3" cx="72" cy="116" r="4" fill="#FF7B7B"/>
+            <circle class="xmas-tree-light" cx="40" cy="156" r="4" fill="#FFF2B8"/>
+          </g>
+          <path d="M0,196 Q280,148 580,190 T1200,174 L1200,260 L0,260 Z" fill="#EFE8DF" opacity="0.22"/>
+          <path d="M0,214 Q260,176 580,206 T1200,192 L1200,260 L0,260 Z" fill="#FFFDF8"/>
+        </svg>
+      </div>
+
+      <div class="santa-actor-wrap" id="santaActorWrap">
+        <svg id="santaSvg" viewBox="0 0 430 460" xmlns="http://www.w3.org/2000/svg" aria-label="Animated Santa Claus waving and delivering a Christmas gift">
+          <defs>
+            <linearGradient id="suitRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E32C36"/><stop offset="65%" stop-color="#BC1B24"/><stop offset="100%" stop-color="#8A0E16"/></linearGradient>
+            <linearGradient id="bagVelvet" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#B91C24"/><stop offset="60%" stop-color="#7D0E16"/><stop offset="100%" stop-color="#4B070C"/></linearGradient>
+            <linearGradient id="goldBelt" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFF0B8"/><stop offset="50%" stop-color="#E8C26A"/><stop offset="100%" stop-color="#B88B2E"/></linearGradient>
+            <linearGradient id="skinTone" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFE0CC"/><stop offset="100%" stop-color="#F5BFA0"/></linearGradient>
+            <radialGradient id="bagMagicGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFF4C2" stop-opacity="0.95"/><stop offset="55%" stop-color="#E8C26A" stop-opacity="0.45"/><stop offset="100%" stop-color="#E8C26A" stop-opacity="0"/></radialGradient>
+            <linearGradient id="furWhite" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#EAE3DC"/></linearGradient>
+          </defs>
+          <ellipse cx="185" cy="436" rx="92" ry="13" fill="rgba(43, 14, 14, 0.25)"/>
+          <ellipse cx="332" cy="434" rx="64" ry="11" fill="rgba(43, 14, 14, 0.24)"/>
+          <g id="santaBagBack">
+            <ellipse cx="334" cy="378" rx="62" ry="60" fill="#630910"/>
+            <ellipse cx="332" cy="316" rx="34" ry="14" fill="#3B0509"/>
+            <ellipse id="bagGlow" cx="332" cy="306" rx="52" ry="40" fill="url(#bagMagicGlow)"/>
+          </g>
+          <g id="santaBodyGroup">
+            <rect x="132" y="388" width="44" height="36" rx="14" fill="#231816"/>
+            <ellipse cx="146" cy="422" rx="30" ry="13" fill="#1A1110"/>
+            <rect x="196" y="388" width="44" height="36" rx="14" fill="#231816"/>
+            <ellipse cx="226" cy="422" rx="30" ry="13" fill="#1A1110"/>
+            <rect x="128" y="352" width="52" height="46" rx="18" fill="#A3141C"/>
+            <rect x="192" y="352" width="52" height="46" rx="18" fill="#A3141C"/>
+            <g id="santaLeftArm">
+              <path d="M126 248 C96 232, 68 206, 62 172" stroke="url(#suitRed)" stroke-width="34" stroke-linecap="round" fill="none"/>
+              <ellipse cx="64" cy="176" rx="18" ry="10" transform="rotate(-14 64 176)" fill="url(#furWhite)"/>
+              <circle cx="58" cy="154" r="16" fill="#184C35"/>
+              <ellipse cx="72" cy="158" rx="7" ry="10" transform="rotate(30 72 158)" fill="#1D5C40"/>
+            </g>
+            <ellipse cx="186" cy="306" rx="88" ry="82" fill="url(#suitRed)"/>
+            <rect x="174" y="226" width="24" height="156" rx="12" fill="url(#furWhite)"/>
+            <path d="M104 358 Q186 382 268 358 Q274 374 260 382 Q186 402 112 382 Q98 374 104 358 Z" fill="url(#furWhite)"/>
+            <path d="M98 318 Q186 340 274 318 L272 340 Q186 362 100 340 Z" fill="#231816"/>
+            <rect x="164" y="317" width="44" height="32" rx="7" fill="url(#goldBelt)"/>
+            <rect x="174" y="324" width="24" height="18" rx="3" fill="#231816"/>
+            <g id="santaRightArm">
+              <path d="M246 248 C276 266, 298 294, 312 324" stroke="url(#suitRed)" stroke-width="34" stroke-linecap="round" fill="none"/>
+              <ellipse cx="308" cy="316" rx="18" ry="10" transform="rotate(42 308 316)" fill="url(#furWhite)"/>
+              <circle cx="318" cy="336" r="16" fill="#184C35"/>
+            </g>
+            <g id="santaHeadGroup">
+              <ellipse cx="186" cy="222" rx="64" ry="18" fill="url(#furWhite)"/>
+              <circle cx="186" cy="162" r="52" fill="url(#skinTone)"/>
+              <circle cx="133" cy="166" r="10" fill="#F2B998"/>
+              <circle cx="239" cy="166" r="10" fill="#F2B998"/>
+              <path d="M134 176 C126 226, 154 256, 186 258 C218 256, 246 226, 238 176 C224 196, 206 196, 186 194 C166 196, 148 196, 134 176 Z" fill="url(#furWhite)"/>
+              <path d="M156 142 Q166 135 176 142" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" fill="none"/>
+              <path d="M196 142 Q206 135 216 142" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" fill="none"/>
+              <g id="santaEyesOpen">
+                <circle cx="166" cy="156" r="5.5" fill="#231816"/><circle cx="168" cy="154" r="2" fill="#FFFFFF"/>
+                <circle cx="206" cy="156" r="5.5" fill="#231816"/><circle cx="208" cy="154" r="2" fill="#FFFFFF"/>
+              </g>
+              <g id="santaEyesHappy">
+                <path d="M158 158 Q166 148 174 158" stroke="#231816" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+                <path d="M198 158 Q206 148 214 158" stroke="#231816" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+              </g>
+              <ellipse cx="148" cy="172" rx="11" ry="7" fill="#F27E85" opacity="0.58"/>
+              <ellipse cx="224" cy="172" rx="11" ry="7" fill="#F27E85" opacity="0.58"/>
+              <ellipse id="santaMouthOpen" cx="186" cy="189" rx="11" ry="7" fill="#8A121C"/>
+              <ellipse cx="186" cy="168" rx="9" ry="7.5" fill="#E98679"/>
+              <circle cx="183" cy="165" r="2.2" fill="#FFD3CC"/>
+              <path d="M186 176 C172 170, 152 172, 146 186 C158 190, 174 188, 186 180 Z" fill="#FFFFFF"/>
+              <path d="M186 176 C200 170, 220 172, 226 186 C214 190, 198 188, 186 180 Z" fill="#FFFFFF"/>
+              <circle cx="166" cy="156" r="13" fill="none" stroke="#D8AC4E" stroke-width="2.2"/>
+              <circle cx="206" cy="156" r="13" fill="none" stroke="#D8AC4E" stroke-width="2.2"/>
+              <line x1="179" y1="156" x2="193" y2="156" stroke="#D8AC4E" stroke-width="2.2"/>
+              <path d="M132 132 C136 74, 212 58, 240 128 Z" fill="url(#suitRed)"/>
+              <g id="santaHatTip">
+                <path d="M210 88 C242 84, 270 106, 266 138 C248 134, 232 124, 224 114 Z" fill="url(#suitRed)"/>
+                <circle cx="266" cy="144" r="15" fill="url(#furWhite)"/>
+              </g>
+              <rect x="124" y="122" width="124" height="22" rx="11" fill="url(#furWhite)"/>
+            </g>
+          </g>
+          <g id="bagGiftGroup">
+            <rect x="-36" y="-22" width="72" height="58" rx="7" fill="#D4232E"/>
+            <rect x="-8" y="-22" width="16" height="58" fill="#E8C26A"/>
+            <rect x="-41" y="-36" width="82" height="18" rx="5" fill="#E8333E"/>
+            <rect x="-8" y="-36" width="16" height="18" fill="#FFF0B8"/>
+            <path d="M0 -36 C-18 -56, -34 -44, -22 -36 Z" fill="#E8C26A"/>
+            <path d="M0 -36 C18 -56, 34 -44, 22 -36 Z" fill="#E8C26A"/>
+            <circle cx="0" cy="-36" r="5" fill="#FFF0B8"/>
+          </g>
+          <g id="santaBagGroup">
+            <path d="M294 316 Q332 332 370 316 L388 342 Q398 394 368 424 Q332 438 292 424 Q266 392 278 342 Z" fill="url(#bagVelvet)"/>
+            <path d="M290 312 Q332 328 374 312 Q378 324 368 328 Q332 340 296 328 Q286 324 290 312 Z" fill="#E8C26A"/>
+            <polygon points="332,356 338,370 353,372 342,382 345,397 332,390 319,397 322,382 311,372 326,370" fill="#E8C26A" opacity="0.9"/>
+            <path d="M286 356 Q282 384 298 408" stroke="rgba(255,255,255,0.18)" stroke-width="6" stroke-linecap="round" fill="none"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="stage-action-dock" id="stageActionDock">
+        <button type="button" class="xmas-cta-primary" id="seeInsideBtn">Click here to see what's inside! 🎁</button>
+      </div>
+
+      <div class="hero-gift-overlay" aria-hidden="true">
+        <div class="hero-gift-rays"></div>
+        <div class="hero-gift-box" id="heroGiftBox">
+          <svg viewBox="0 0 200 200" width="100%" height="100%" overflow="visible">
+            <defs>
+              <linearGradient id="heroBoxBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E32C36"/><stop offset="100%" stop-color="#8C0F17"/></linearGradient>
+              <linearGradient id="heroRibbon" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF2BC"/><stop offset="50%" stop-color="#E8C26A"/><stop offset="100%" stop-color="#B88725"/></linearGradient>
+              <radialGradient id="boxInnerLight" cx="50%" cy="60%" r="55%"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/><stop offset="45%" stop-color="#FFE699" stop-opacity="0.9"/><stop offset="100%" stop-color="#FFE699" stop-opacity="0"/></radialGradient>
+            </defs>
+            <circle class="hero-gift-inner-glow" cx="100" cy="86" r="78" fill="url(#boxInnerLight)"/>
+            <rect x="30" y="76" width="140" height="102" rx="14" fill="url(#heroBoxBody)"/>
+            <rect x="30" y="76" width="140" height="16" fill="rgba(0,0,0,0.16)"/>
+            <rect x="86" y="76" width="28" height="102" fill="url(#heroRibbon)"/>
+            <g class="hero-gift-lid">
+              <rect x="20" y="48" width="160" height="34" rx="10" fill="#DE2B35"/>
+              <rect x="86" y="48" width="28" height="34" fill="url(#heroRibbon)"/>
+              <path d="M100 48 C68 8, 36 28, 60 48 Z" fill="url(#heroRibbon)"/>
+              <path d="M100 48 C132 8, 164 28, 140 48 Z" fill="url(#heroRibbon)"/>
+              <circle cx="100" cy="46" r="11" fill="#FFF4C8"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="xmas-offer-wrap" id="xmasOfferWrap">
+        <div class="xmas-offer-card">
+          <div class="offer-badge">🎁 Unwrapped Just For You</div>
+          <h2>Merry Christmas!</h2>
+          <p class="offer-sub">Santa delivered your special <strong>Assignment With Me</strong> holiday treats:</p>
+          <div class="offer-tier-list">
+            <div class="offer-tier highlight">
+              <div class="offer-tier-icon">10%</div>
+              <div class="offer-tier-text"><strong>10% OFF Your Order</strong><span>Automatically unlocked on orders above ₹1,199</span></div>
+            </div>
+            <div class="offer-tier">
+              <div class="offer-tier-icon">5%</div>
+              <div class="offer-tier-text"><strong>5% OFF Your Order</strong><span>Automatically unlocked on orders above ₹599</span></div>
+            </div>
+            <div class="offer-tier pine">
+              <div class="offer-tier-icon">🎀</div>
+              <div class="offer-tier-text"><strong>Freebies in Every Parcel</strong><span>A festive surprise tucked inside every Christmas order</span></div>
+            </div>
+          </div>
+          <div class="offer-validity">Valid this Christmas season · Discount &amp; freebies applied automatically in Cart &amp; on WhatsApp</div>
+          <div class="offer-actions">
+            <button type="button" class="xmas-cta-primary" id="claimOrderBtn">START YOUR ORDER →</button>
+            <a class="xmas-cta-wa" href="https://wa.me/918103900543?text=Ho%20Ho%20Ho!%20I%20just%20unwrapped%20Santa's%20Christmas%20Gift%20on%20Assignment%20With%20Me%20%F0%9F%8E%81%20I'd%20like%20to%20claim%20my%20festive%20discount%20%26%20freebies!" target="_blank" rel="noopener">Claim Offer on WhatsApp ↗</a>
+          </div>
+          <button type="button" class="replay-link" id="replayOfferBtn">↻ Watch Santa deliver the gift again</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script src="/app.js"></script>
+  <script src="/xmas-gift.js"></script>
 </body>
 </html>
