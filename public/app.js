@@ -117,32 +117,32 @@
     }
   ];
 
+  const SHIPPING_FEE = 99;
+  const GSM_OPTIONS = [
+    { id: "100gsm", label: "100 GSM · 20 Sheets", price: 299 },
+    { id: "180gsm", label: "180 GSM · 20 Sheets", price: 399 }
+  ];
+
   const PRODUCTS = [
     {
-      id: "sheet-80",
-      name: "Ready-to-Write Sheets (80 GSM)",
-      tag: "Standard Paper",
-      desc: "Pre-decorated A4 sheets ready for everyday ballpoint or gel-pen writing.",
-      price: 25,
-      unit: "per sheet",
+      id: "blue-teal",
+      name: "Blue & Teal Designs",
+      tag: "20 Sheets Pack",
+      desc: "Hand-decorated blank-center A4 border sheets in blue and teal themes.",
+      img: "/blue-01.png"
+    },
+    {
+      id: "green-designs",
+      name: "Green Designs",
+      tag: "20 Sheets Pack",
+      desc: "Hand-decorated blank-center A4 border sheets in soft botanical green themes.",
       img: "/green-01.png"
     },
     {
-      id: "sheet-180",
-      name: "Ready-to-Write Sheets (180 GSM)",
-      tag: "Premium Paper",
-      desc: "Thicker cardstock-feel A4 sheets suited for markers, brush pens, and paints.",
-      price: 30,
-      unit: "per sheet",
-      img: "/blue-02.png"
-    },
-    {
-      id: "front-page",
-      name: "Custom Front Page",
-      tag: "Handcrafted Cover",
-      desc: "Bespoke title page framed with your chosen aesthetic collection and subject title.",
-      price: 300,
-      unit: "each",
+      id: "yellow-designs",
+      name: "Yellow Designs",
+      tag: "20 Sheets Pack",
+      desc: "Hand-decorated blank-center A4 border sheets in warm yellow themes.",
       img: "/yellow-01.png"
     }
   ];
@@ -157,7 +157,7 @@
     ["Formatting & Content Prep", "Our content team can prepare topic material if you don't have notes yet.", "Custom Quote"],
     ["Custom Assignment Making", "End-to-end creation based on your deadline, subject, and page count.", "Custom Quote"],
     ["PPTs & Presentations", "Minimal, presentation-ready slide decks matching your assignment theme.", "Custom Quote"],
-    ["Ready-to-Write Sheets", "Pre-decorated blank-center A4 sheets shipped directly to you.", "From ₹25/sheet"]
+    ["Ready-to-Write Sheets", "Pre-decorated blank-center A4 sheets shipped directly to you.", "From ₹299 / 20 sheets"]
   ];
 
   const PORTFOLIO = [
@@ -297,7 +297,7 @@
     showToast(`Selected "${activeCollection.name}" for your enquiry`);
   });
 
-  // Render Products
+  // Render Products (Blue & Teal, Green, Yellow — 100 GSM ₹299 / 180 GSM ₹399)
   const productGrid = document.getElementById("productGrid");
   productGrid.innerHTML = PRODUCTS.map((p) => `
     <article class="product-card">
@@ -309,12 +309,12 @@
         <h3>${p.name}</h3>
         <p>${p.desc}</p>
         <div class="price-row">
-          <span class="price-main">₹${p.price}</span>
-          <span class="price-unit">${p.unit}</span>
+          <span class="price-main" id="price-${p.id}">₹299</span>
+          <span class="price-unit">+ ₹99 shipping</span>
         </div>
         <div class="product-controls">
-          <select class="product-select" id="aes-${p.id}" aria-label="Choose aesthetic for ${p.name}">
-            ${COLLECTIONS.map((c) => `<option value="${c.name}">${c.name}</option>`).join("")}
+          <select class="product-select" id="gsm-${p.id}" data-price-target="price-${p.id}" aria-label="Choose GSM for ${p.name}">
+            ${GSM_OPTIONS.map((g) => `<option value="${g.id}" data-price="${g.price}">${g.label} — ₹${g.price}</option>`).join("")}
           </select>
           <button type="button" class="btn btn-sm" data-add-id="${p.id}">Add to Cart</button>
         </div>
@@ -322,16 +322,25 @@
     </article>
   `).join("");
 
+  productGrid.querySelectorAll("select[data-price-target]").forEach((sel) => {
+    sel.addEventListener("change", () => {
+      const opt = sel.options[sel.selectedIndex];
+      const target = document.getElementById(sel.dataset.priceTarget);
+      if (target && opt) target.textContent = `₹${opt.dataset.price}`;
+    });
+  });
+
   productGrid.querySelectorAll("[data-add-id]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const prod = PRODUCTS.find((x) => x.id === btn.dataset.addId);
-      const aesthetic = document.getElementById(`aes-${prod.id}`).value;
-      const key = `${prod.id}__${aesthetic}`;
+      const sel = document.getElementById(`gsm-${prod.id}`);
+      const gsmObj = GSM_OPTIONS.find((g) => g.id === sel.value) || GSM_OPTIONS[0];
+      const key = `${prod.id}__${gsmObj.id}`;
       const existing = cart.find((item) => item.key === key);
       if (existing) existing.qty += 1;
-      else cart.push({ key, name: prod.name, aesthetic, price: prod.price, qty: 1 });
+      else cart.push({ key, name: prod.name, aesthetic: gsmObj.label, price: gsmObj.price, qty: 1 });
       renderCart();
-      showToast(`Added ${prod.name}`);
+      showToast(`Added ${prod.name} (${gsmObj.label})`);
     });
   });
 
@@ -341,11 +350,18 @@
   const cartCountEl = document.getElementById("cartCount");
   const cartSubtotalEl = document.getElementById("cartSubtotal");
 
+  const cartShippingEl = document.getElementById("cartShipping");
+  const cartTotalEl = document.getElementById("cartTotal");
+
   function renderCart() {
     const totalQty = cart.reduce((s, i) => s + i.qty, 0);
     const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    const shipping = cart.length ? SHIPPING_FEE : 0;
+    const total = subtotal + shipping;
     cartCountEl.textContent = String(totalQty);
     cartSubtotalEl.textContent = `₹${subtotal}`;
+    if (cartShippingEl) cartShippingEl.textContent = `₹${shipping}`;
+    if (cartTotalEl) cartTotalEl.textContent = `₹${total}`;
 
     if (!cart.length) {
       cartItemsEl.innerHTML = `<p class="muted-text" style="text-align:center;margin-top:40px;">Your cart is empty.</p>`;
@@ -394,7 +410,8 @@
     }
     const lines = cart.map((i) => `- ${i.name} (${i.aesthetic}) × ${i.qty} = ₹${i.price * i.qty}`);
     const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
-    const msg = `Hello Assignment With Me! I'd like to order:\n${lines.join("\n")}\nEstimated Subtotal: ₹${subtotal}`;
+    const total = subtotal + SHIPPING_FEE;
+    const msg = `Hello Assignment With Me! I'd like to order:\n${lines.join("\n")}\nSubtotal: ₹${subtotal}\nShipping: ₹${SHIPPING_FEE}\nTotal: ₹${total}`;
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
   });
 
