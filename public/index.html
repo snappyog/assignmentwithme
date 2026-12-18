@@ -84,7 +84,7 @@
           <div class="hero-meta">
             <span><strong>100 GSM (20 sheets)</strong> ₹299</span>
             <span><strong>180 GSM (20 sheets)</strong> ₹399</span>
-            <span><strong>Shipping</strong> ₹99 flat</span>
+            <span><strong>Shipping</strong> Confirmed on WhatsApp</span>
           </div>
         </div>
 
@@ -119,7 +119,7 @@
         <div class="section-head shop-head">
           <span class="eyebrow">Ready-to-Write Shop</span>
           <h2>Featured <em>stationery &amp; sheets.</em></h2>
-          <p>Choose your design and GSM (20 sheets per pack). Flat ₹99 shipping on all orders.</p>
+          <p>Choose your design and GSM (20 sheets per pack). Shipping confirmed on WhatsApp on all orders.</p>
         </div>
 
         <div class="product-grid" id="productGrid"></div>
@@ -136,7 +136,85 @@
           </div>
           <div>
             <strong>180 GSM · 20 Sheets — ₹399</strong>
-            Thicker, sturdy paper designed for markers, brush pens, and project files. <strong>Flat shipping: ₹99 on all orders.</strong>
+            Thicker, sturdy paper designed for markers, brush pens, and project files. <strong>Shipping is confirmed on WhatsApp for all orders.</strong>
+          </div>
+        </div>
+
+        <div class="custom-listings-wrap" id="customListings">
+          <div class="custom-listings-head">
+            <span class="eyebrow">Custom Sets &amp; Writing Orders</span>
+            <h3>Front pages, binders &amp; <em>writing orders.</em></h3>
+            <p>Add directly to your cart — shipping for all orders is confirmed on WhatsApp.</p>
+          </div>
+
+          <div class="product-grid custom-listings-grid" id="customListingsGrid">
+            <article class="product-card">
+              <div class="product-img-wrap">
+                <img src="/featured-black-sheets.jpg" alt="Front page with 12 decorated A4 sheets" loading="lazy" />
+                <span class="product-tag">Front Page + 12 Sheets</span>
+              </div>
+              <div class="product-body">
+                <h3>Front Page with 12 Sheets</h3>
+                <p>Handcrafted custom front page paired with 12 matching A4 sheets for a complete submission.</p>
+                <div class="price-row">
+                  <span class="price-main">₹699</span>
+                  <span class="price-unit">+ Shipping confirmed on WhatsApp</span>
+                </div>
+                <div class="product-controls">
+                  <button type="button" class="btn btn-sm full-btn" data-custom-add="fp-12">Add to Cart</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="product-card">
+              <div class="product-img-wrap">
+                <img src="/featured-frontpages.jpg" alt="Customised front page with 2-ring binder" loading="lazy" />
+                <span class="product-tag">With 2-Ring Binder</span>
+              </div>
+              <div class="product-body">
+                <h3>Customised Front Page with 2-Ring Binder</h3>
+                <p>Personalised front page cover prepared and fitted neatly with a sturdy 2-ring binder.</p>
+                <div class="price-row">
+                  <span class="price-main">₹299</span>
+                  <span class="price-unit">+ Shipping confirmed on WhatsApp</span>
+                </div>
+                <div class="product-controls">
+                  <button type="button" class="btn btn-sm full-btn" data-custom-add="fp-binder">Add to Cart</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="product-card">
+              <div class="product-img-wrap">
+                <img src="/featured-written-colors.jpg" alt="Handwritten assignment, project file, practical file, diagrams and charts" loading="lazy" />
+                <span class="product-tag">Per-Page Writing</span>
+              </div>
+              <div class="product-body">
+                <h3>Writing Order</h3>
+                <p>Assignments, project &amp; practical files, diagrams, charts, fine arts &amp; more. Writing charges include sheets.</p>
+                <div class="price-row">
+                  <span class="price-main" id="writingPricePreview">₹30 / page</span>
+                  <span class="price-unit" id="writingPriceUnit">+ Shipping confirmed on WhatsApp</span>
+                </div>
+                <div class="product-controls">
+                  <select class="product-select" id="writingCategory" aria-label="Writing order category">
+                    <option value="Assignment">Category: Assignment</option>
+                    <option value="Project File">Category: Project File</option>
+                    <option value="Practical File">Category: Practical File</option>
+                    <option value="Diagram">Category: Diagram</option>
+                    <option value="Charts">Category: Charts</option>
+                    <option value="Fine Arts">Category: Fine Arts</option>
+                    <option value="Other">Category: Other</option>
+                  </select>
+                  <select class="product-select" id="writingGsm" aria-label="Sheet GSM and rate per page">
+                    <option value="30" data-label="100 GSM included (₹30/page)">100 GSM Sheets Included — ₹30 / page</option>
+                    <option value="40" data-label="180 GSM included (₹40/page)">180 GSM Sheets Included — ₹40 / page</option>
+                  </select>
+                  <input type="number" class="product-select optional-pages-input" id="writingPages" min="1" placeholder="Optional: Enter page count" aria-label="Optional page count" />
+                  <button type="button" class="btn btn-sm full-btn" id="addWritingOrderBtn">Add to Cart</button>
+                </div>
+              </div>
+            </article>
           </div>
         </div>
       </div>
@@ -306,7 +384,9 @@
                   <option value="College & School Projects">College &amp; School Projects</option>
                   <option value="Practical Files">Practical Files</option>
                   <option value="Project Reports">Project Reports</option>
-                  <option value="Creative Front Pages (₹300 each)">Creative Front Pages (₹300 each)</option>
+                  <option value="Front Page with 12 Sheets (₹699 + shipping)">Front Page with 12 Sheets (₹699 + shipping)</option>
+                  <option value="Customised Front Page with 2-Ring Binder (₹299 + shipping)">Customised Front Page with 2-Ring Binder (₹299 + shipping)</option>
+                  <option value="Writing Order (₹30/₹40 per page)">Writing Order (₹30/page 100 GSM · ₹40/page 180 GSM)</option>
                   <option value="Charts, Diagrams & Flowcharts">Charts, Diagrams &amp; Flowcharts</option>
                   <option value="Ready-to-Write Decorated Sheets">Ready-to-Write Decorated Sheets</option>
                   <option value="PPTs & Project Presentations">PPTs &amp; Project Presentations</option>

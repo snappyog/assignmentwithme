@@ -747,3 +747,55 @@ footer a:hover { color: var(--wisteria); }
     box-shadow: 0 8px 20px rgba(43, 24, 20, 0.24);
   }
 }
+
+/* Second Layer inside #shop: Custom Front Pages, Binder & Writing Orders */
+.custom-listings-wrap {
+  margin-top: 32px;
+  padding-top: 28px;
+  border-top: 1px dashed rgba(98, 24, 11, 0.22);
+}
+.custom-listings-head {
+  max-width: 680px;
+  margin-bottom: 18px;
+}
+.custom-listings-head h3 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.65rem, 2.8vw, 2.15rem);
+  font-weight: 600;
+  margin-top: 6px;
+}
+.custom-listings-head h3 em {
+  color: var(--garnet);
+  font-style: italic;
+}
+.custom-listings-head p {
+  color: var(--muted);
+  font-size: 13.5px;
+  margin: 6px 0 0;
+}
+.optional-pages-input::placeholder {
+  color: var(--muted);
+  opacity: 0.85;
+}
+@media (max-width: 767px) {
+  .custom-listings-wrap {
+    margin-top: 24px;
+    padding-top: 22px;
+  }
+  .custom-listings-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 4px 4px 12px;
+    margin-inline: -4px;
+  }
+  .custom-listings-grid::-webkit-scrollbar { display: none; }
+  .custom-listings-grid .product-card {
+    flex: 0 0 84%;
+    scroll-snap-align: start;
+  }
+}

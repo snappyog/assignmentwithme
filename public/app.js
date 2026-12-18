@@ -37,7 +37,7 @@
     ["College & School Projects", "Complete academic project files with structured content and layout.", "Custom Quote"],
     ["Practical Files", "Cleanly organised lab/practical records with crisp margins and indexing.", "Custom Quote"],
     ["Project Reports", "Formatted academic or business reports built for readability.", "Custom Quote"],
-    ["Creative Front Pages", "Individually designed cover pages with borders and lettering.", "₹300 each"],
+    ["Customised Front Page with 2-Ring Binder", "Personalised front page cover fitted with a 2-ring binder.", "₹299 + shipping"],
     ["Charts, Diagrams & Tables", "Flowcharts, labelled diagrams, and tidy reference tables.", "Custom Quote"],
     ["Formatting & Content Prep", "Our content team can prepare topic material if you don't have notes yet.", "Custom Quote"],
     ["Custom Assignment Making", "End-to-end creation based on your deadline, subject, and page count.", "Custom Quote"],
@@ -101,7 +101,7 @@
         <p>${p.desc}</p>
         <div class="price-row">
           <span class="price-main" id="price-${p.id}">₹299</span>
-          <span class="price-unit">+ ₹99 shipping</span>
+          <span class="price-unit">+ Shipping confirmed on WhatsApp</span>
         </div>
         <div class="product-controls">
           <select class="product-select" id="gsm-${p.id}" data-price-target="price-${p.id}" aria-label="Choose GSM for ${p.name}">
@@ -306,13 +306,14 @@
 
   function renderCart() {
     const totalQty = cart.reduce((s, i) => s + i.qty, 0);
-    const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
-    const shipping = cart.length ? SHIPPING_FEE : 0;
-    const total = subtotal + shipping;
+    const subtotal = cart.reduce((s, i) => s + (i.price ? i.price * i.qty : 0), 0);
+    const hasUnpriced = cart.some((i) => !i.price);
     cartCountEl.textContent = String(totalQty);
-    cartSubtotalEl.textContent = `₹${subtotal}`;
-    if (cartShippingEl) cartShippingEl.textContent = `₹${shipping}`;
-    if (cartTotalEl) cartTotalEl.textContent = `₹${total}`;
+    cartSubtotalEl.textContent = hasUnpriced ? (subtotal > 0 ? `₹${subtotal} + quote` : "To be confirmed") : `₹${subtotal}`;
+    if (cartShippingEl) cartShippingEl.textContent = cart.length ? "Confirmed on WhatsApp" : "—";
+    if (cartTotalEl) cartTotalEl.textContent = cart.length
+      ? (hasUnpriced ? (subtotal > 0 ? `₹${subtotal} + quote & shipping` : "Confirmed on WhatsApp") : `₹${subtotal} + shipping`)
+      : "₹0";
 
     if (!cart.length) {
       cartItemsEl.innerHTML = `<p class="muted-text" style="text-align:center;margin-top:40px;">Your cart is empty.</p>`;
@@ -323,7 +324,7 @@
       <div class="cart-item">
         <div>
           <strong style="display:block;">${item.name}</strong>
-          <span class="muted-text" style="font-size:12px;">${item.aesthetic} · ₹${item.price} × ${item.qty}</span>
+          <span class="muted-text" style="font-size:12px;">${item.aesthetic} · ${item.price ? `₹${item.price} × ${item.qty}` : `Qty ${item.qty} (Confirm pages on WhatsApp)`}</span>
         </div>
         <div style="display:flex;gap:6px;">
           <button type="button" class="icon-btn" data-dec="${item.key}" style="padding:4px 9px;">−</button>
@@ -359,10 +360,14 @@
       showToast("Add an item first");
       return;
     }
-    const lines = cart.map((i) => `- ${i.name} (${i.aesthetic}) × ${i.qty} = ₹${i.price * i.qty}`);
-    const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
-    const total = subtotal + SHIPPING_FEE;
-    const msg = `Hello Assignment With Me! I'd like to order:\n${lines.join("\n")}\nSubtotal: ₹${subtotal}\nShipping: ₹${SHIPPING_FEE}\nTotal: ₹${total}`;
+    const lines = cart.map((i) => i.price
+      ? `- ${i.name} (${i.aesthetic}) × ${i.qty} = ₹${i.price * i.qty}`
+      : `- ${i.name} (${i.aesthetic}) × ${i.qty} — Page count & total to confirm on WhatsApp`
+    );
+    const subtotal = cart.reduce((s, i) => s + (i.price ? i.price * i.qty : 0), 0);
+    const hasUnpriced = cart.some((i) => !i.price);
+    const subtotalText = hasUnpriced ? (subtotal > 0 ? `₹${subtotal} + Writing Order quote` : "To be confirmed on WhatsApp") : `₹${subtotal}`;
+    const msg = `Hello Assignment With Me! I'd like to order:\n${lines.join("\n")}\nEstimated Subtotal: ${subtotalText}\nShipping: Please confirm shipping charges`;
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
   });
 
@@ -409,6 +414,76 @@
     status.classList.add("show");
     showToast(`Enquiry ref ${ref} ready`);
   });
+
+
+  // Second Layer: Front Page + 12 Sheets, Front Page + 2-Ring Binder, Writing Order
+  const CUSTOM_FIXED_PRODUCTS = {
+    "fp-12": { name: "Front Page with 12 Sheets", aesthetic: "Custom Front Page + 12 A4 Sheets", price: 699 },
+    "fp-binder": { name: "Customised Front Page with 2-Ring Binder", aesthetic: "Personalised Cover + 2-Ring Binder", price: 299 }
+  };
+
+  document.querySelectorAll("[data-custom-add]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const p = CUSTOM_FIXED_PRODUCTS[btn.dataset.customAdd];
+      if (!p) return;
+      const key = btn.dataset.customAdd;
+      const existing = cart.find((item) => item.key === key);
+      if (existing) existing.qty += 1;
+      else cart.push({ key, name: p.name, aesthetic: p.aesthetic, price: p.price, qty: 1 });
+      renderCart();
+      showToast(`Added ${p.name}`);
+    });
+  });
+
+  const writingCatEl = document.getElementById("writingCategory");
+  const writingGsmEl = document.getElementById("writingGsm");
+  const writingPagesEl = document.getElementById("writingPages");
+  const writingPriceEl = document.getElementById("writingPricePreview");
+  const writingUnitEl = document.getElementById("writingPriceUnit");
+  const addWritingBtn = document.getElementById("addWritingOrderBtn");
+
+  function updateWritingPreview() {
+    if (!writingGsmEl || !writingPriceEl) return;
+    const rate = Number(writingGsmEl.value || 30);
+    const pages = parseInt(writingPagesEl && writingPagesEl.value ? writingPagesEl.value : "", 10);
+    if (pages > 0) {
+      writingPriceEl.textContent = `₹${pages * rate}`;
+      if (writingUnitEl) writingUnitEl.textContent = `(${pages} pages × ₹${rate}) + Shipping on WhatsApp`;
+    } else {
+      writingPriceEl.textContent = `₹${rate} / page`;
+      if (writingUnitEl) writingUnitEl.textContent = "+ Shipping confirmed on WhatsApp";
+    }
+  }
+
+  if (writingGsmEl) writingGsmEl.addEventListener("change", updateWritingPreview);
+  if (writingPagesEl) writingPagesEl.addEventListener("input", updateWritingPreview);
+  if (addWritingBtn) {
+    addWritingBtn.addEventListener("click", () => {
+      const cat = writingCatEl ? writingCatEl.value : "Assignment";
+      const rate = Number(writingGsmEl ? writingGsmEl.value : 30);
+      const gsmOpt = writingGsmEl ? writingGsmEl.options[writingGsmEl.selectedIndex] : null;
+      const gsmLabel = gsmOpt && gsmOpt.dataset.label ? gsmOpt.dataset.label : `₹${rate}/page`;
+      const pages = parseInt(writingPagesEl && writingPagesEl.value ? writingPagesEl.value : "", 10);
+
+      if (pages > 0) {
+        const key = `writing__${cat}__${rate}__${pages}`;
+        const label = `${cat} · ${pages} pages · ${gsmLabel}`;
+        const existing = cart.find((item) => item.key === key);
+        if (existing) existing.qty += 1;
+        else cart.push({ key, name: "Writing Order", aesthetic: label, price: pages * rate, qty: 1 });
+        renderCart();
+        showToast(`Added Writing Order (${pages} pages — ₹${pages * rate})`);
+      } else {
+        const key = `writing__${cat}__${rate}__open`;
+        const label = `${cat} · ${gsmLabel} · Page count optional`;
+        const existing = cart.find((item) => item.key === key);
+        if (existing) existing.qty += 1;
+        else cart.push({ key, name: "Writing Order", aesthetic: label, price: 0, qty: 1 });
+        renderCart();
+        showToast(`Added Writing Order (${cat})`);
+      }
+    });
+  }
 
   loadConfig();
   renderCart();
