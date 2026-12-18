@@ -2,121 +2,6 @@
   let WHATSAPP_NUMBER = "918103900543";
   let INSTAGRAM_URL = "https://www.instagram.com/assignmentwithmee/";
 
-  const COLLECTIONS = [
-    {
-      id: "garnet-wisteria",
-      index: "01 / 07",
-      name: "Garnet & Wisteria",
-      bgWord: "GARNET",
-      featured: true,
-      desc: "A bold yet playful stationery palette combining deep Dark Garnet headings, airy Wisteria Blue frames, and warm Vanilla Custard highlights.",
-      primary: "#62180B",
-      secondary: "#9CADF2",
-      canvas: "#FDF9EE",
-      text: "#2B1814",
-      accent: "#62180B",
-      swatches: [["Dark Garnet", "#62180B"], ["Wisteria Blue", "#9CADF2"], ["Vanilla Custard", "#FCE6AA"]],
-      headLabel: "Dark Garnet serif",
-      paperLabel: "Vanilla tint + Wisteria border"
-    },
-    {
-      id: "botanical",
-      index: "02 / 07",
-      name: "Botanical Elegance",
-      bgWord: "BOTANICAL",
-      featured: false,
-      desc: "Calm, organic aesthetic combining olive green typography, beige framing, and breathable off-white pages.",
-      primary: "#68745A",
-      secondary: "#D8C8AA",
-      canvas: "#F7F5EF",
-      text: "#292B27",
-      accent: "#B99A68",
-      swatches: [["Olive Green", "#68745A"], ["Beige", "#D8C8AA"], ["Off-White", "#F7F5EF"]],
-      headLabel: "Olive Green serif",
-      paperLabel: "Off-White + Beige border"
-    },
-    {
-      id: "royal",
-      index: "03 / 07",
-      name: "Royal Elegance",
-      bgWord: "ROYAL",
-      featured: false,
-      desc: "Rich burgundy headings balanced with soft dusty pink highlights and crisp black ink.",
-      primary: "#6D2337",
-      secondary: "#D8AEB7",
-      canvas: "#FAF5F6",
-      text: "#1F1E1E",
-      accent: "#6D2337",
-      swatches: [["Burgundy", "#6D2337"], ["Dusty Pink", "#D8AEB7"], ["Black", "#1F1E1E"]],
-      headLabel: "Burgundy serif",
-      paperLabel: "Soft cream + Dusty Pink accent"
-    },
-    {
-      id: "ocean",
-      index: "04 / 07",
-      name: "Ocean Blue",
-      bgWord: "OCEAN",
-      featured: false,
-      desc: "Structured navy headings with airy sky blue diagrams and clear black body text.",
-      primary: "#1E3557",
-      secondary: "#8FB6D9",
-      canvas: "#F4F8FB",
-      text: "#1D2228",
-      accent: "#1E3557",
-      swatches: [["Navy Blue", "#1E3557"], ["Sky Blue", "#8FB6D9"], ["Black", "#1D2228"]],
-      headLabel: "Navy Blue serif",
-      paperLabel: "Cool white + Sky Blue rules"
-    },
-    {
-      id: "lavender",
-      index: "05 / 07",
-      name: "Lavender Dreams",
-      bgWord: "LAVENDER",
-      featured: false,
-      desc: "Poised deep purple headings paired with gentle lavender borders and clean black text.",
-      primary: "#4F3869",
-      secondary: "#C6B7DD",
-      canvas: "#F8F5FB",
-      text: "#211E24",
-      accent: "#4F3869",
-      swatches: [["Deep Purple", "#4F3869"], ["Lavender", "#C6B7DD"], ["Black", "#211E24"]],
-      headLabel: "Deep Purple serif",
-      paperLabel: "Mist white + Lavender border"
-    },
-    {
-      id: "earthy",
-      index: "06 / 07",
-      name: "Earthy Tones",
-      bgWord: "EARTHY",
-      featured: false,
-      desc: "Warm terracotta titles, soft peach highlights, and dark brown outlines for cozy handmade work.",
-      primary: "#A95C42",
-      secondary: "#E6BFA5",
-      canvas: "#FAF4EE",
-      text: "#3C2B23",
-      accent: "#A95C42",
-      swatches: [["Terracotta", "#A95C42"], ["Peach", "#E6BFA5"], ["Dark Brown", "#3C2B23"]],
-      headLabel: "Terracotta serif",
-      paperLabel: "Warm cream + Peach frame"
-    },
-    {
-      id: "classic",
-      index: "07 / 07",
-      name: "Classic Luxe",
-      bgWord: "CLASSIC",
-      featured: false,
-      desc: "Timeless black typography accented with champagne gold borders over warm cream paper.",
-      primary: "#1E1D1B",
-      secondary: "#C5A56A",
-      canvas: "#F5EFE4",
-      text: "#1E1D1B",
-      accent: "#C5A56A",
-      swatches: [["Black", "#1E1D1B"], ["Champagne Gold", "#C5A56A"], ["Cream", "#F5EFE4"]],
-      headLabel: "Black serif",
-      paperLabel: "Cream + Champagne Gold rule"
-    }
-  ];
-
   const SHIPPING_FEE = 99;
   const GSM_OPTIONS = [
     { id: "100gsm", label: "100 GSM · 20 Sheets", price: 299 },
@@ -152,7 +37,7 @@
     ["College & School Projects", "Complete academic project files with structured content and layout.", "Custom Quote"],
     ["Practical Files", "Cleanly organised lab/practical records with crisp margins and indexing.", "Custom Quote"],
     ["Project Reports", "Formatted academic or business reports built for readability.", "Custom Quote"],
-    ["Creative Front Pages", "Individually designed cover pages with borders and lettering.", "₹300 each"],
+    ["Customised Front Page with 2-Ring Binder", "Personalised front page cover fitted with a 2-ring binder.", "₹299 + shipping"],
     ["Charts, Diagrams & Tables", "Flowcharts, labelled diagrams, and tidy reference tables.", "Custom Quote"],
     ["Formatting & Content Prep", "Our content team can prepare topic material if you don't have notes yet.", "Custom Quote"],
     ["Custom Assignment Making", "End-to-end creation based on your deadline, subject, and page count.", "Custom Quote"],
@@ -160,27 +45,7 @@
     ["Ready-to-Write Sheets", "Pre-decorated blank-center A4 sheets shipped directly to you.", "From ₹299 / 20 sheets"]
   ];
 
-  const PORTFOLIO = [
-    { title: "Blue Border 01", cat: "blue", label: "Blue & Teal", img: "/blue-01.png" },
-    { title: "Blue Border 02", cat: "blue", label: "Blue & Teal", img: "/blue-02.png" },
-    { title: "Blue Border 03", cat: "blue", label: "Blue & Teal", img: "/blue-03.png" },
-    { title: "Blue Border 04", cat: "blue", label: "Blue & Teal", img: "/blue-04.png" },
-    { title: "Blue Border 05", cat: "blue", label: "Blue & Teal", img: "/blue-05.png" },
-    { title: "Green Border 01", cat: "green", label: "Green", img: "/green-01.png" },
-    { title: "Green Border 02", cat: "green", label: "Green", img: "/green-02.png" },
-    { title: "Green Border 03", cat: "green", label: "Green", img: "/green-03.png" },
-    { title: "Green Border 04", cat: "green", label: "Green", img: "/green-04.png" },
-    { title: "Yellow Border 01", cat: "yellow", label: "Yellow", img: "/yellow-01.png" },
-    { title: "Yellow Border 02", cat: "yellow", label: "Yellow", img: "/yellow-02.png" },
-    { title: "Yellow Border 03", cat: "yellow", label: "Yellow", img: "/yellow-03.png" },
-    { title: "Yellow Border 04", cat: "yellow", label: "Yellow", img: "/yellow-04.png" },
-    { title: "Yellow Border 05", cat: "yellow", label: "Yellow", img: "/yellow-05.png" },
-    { title: "Yellow Border 06", cat: "yellow", label: "Yellow", img: "/yellow-06.png" }
-  ];
-
-  let activeCollection = COLLECTIONS[0];
   let cart = [];
-  let currentLightboxTitle = "";
 
   // Load config from Express backend (/api/config) when available
   async function loadConfig() {
@@ -222,84 +87,12 @@
     toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
   }
 
-  // Render 7 Aesthetic Collections
-  const colPills = document.getElementById("collectionPills");
-  function renderCollection(col) {
-    activeCollection = col;
-    const showcase = document.getElementById("collectionShowcase");
-    showcase.style.background = `linear-gradient(135deg, ${col.canvas} 0%, ${col.secondary}35 100%)`;
-    showcase.style.borderColor = `${col.primary}38`;
 
-    const bgWord = document.getElementById("colBgWord");
-    bgWord.textContent = col.bgWord;
-    bgWord.style.color = col.primary;
-
-    document.getElementById("colIndex").textContent = col.index;
-    document.getElementById("colIndexWrap").style.color = col.primary;
-    const badge = document.getElementById("colBadge");
-    badge.style.display = col.featured ? "inline-block" : "none";
-    badge.style.background = col.primary;
-    badge.style.color = "#FFFFFF";
-
-    document.getElementById("colTitle").textContent = col.name;
-    document.getElementById("colDesc").textContent = col.desc;
-
-    document.getElementById("colSwatches").innerHTML = col.swatches.map(([label, hex]) =>
-      `<span class="swatch-chip"><span class="swatch-dot" style="background:${hex}"></span>${label}</span>`
-    ).join("");
-
-    const preview = document.getElementById("sheetPreview");
-    preview.style.background = col.canvas;
-    const inner = document.getElementById("sheetInner");
-    inner.style.border = `1.5px solid ${col.secondary}`;
-    inner.style.color = col.text;
-    inner.querySelectorAll(".sheet-corner").forEach((c) => { c.style.borderColor = col.primary; });
-    document.getElementById("sheetKicker").style.color = col.accent;
-    document.getElementById("sheetHeading").style.color = col.primary;
-    const sub = document.getElementById("sheetSub");
-    sub.style.color = col.primary;
-    sub.style.borderColor = col.secondary;
-    const hi = document.getElementById("sheetHighlight");
-    hi.style.borderColor = col.primary;
-    hi.style.background = `${col.secondary}38`;
-    inner.querySelectorAll(".sheet-flow-node").forEach((n) => {
-      n.style.borderColor = col.primary;
-      n.style.color = col.primary;
-      n.style.background = `${col.secondary}26`;
-    });
-    inner.querySelectorAll("#sheetTable th").forEach((th) => {
-      th.style.background = `${col.primary}18`;
-      th.style.color = col.primary;
-    });
-    document.getElementById("tblHead").textContent = col.headLabel;
-    document.getElementById("tblPaper").textContent = col.paperLabel;
-
-    colPills.innerHTML = COLLECTIONS.map((item) => `
-      <button type="button" class="collection-pill ${item.id === col.id ? "active" : ""}"
-        data-col-id="${item.id}"
-        style="${item.id === col.id ? `background:${item.primary};` : ""}">
-        <span class="swatch-dot" style="background:${item.primary};width:10px;height:10px;"></span>
-        ${item.name}
-      </button>
-    `).join("");
-
-    colPills.querySelectorAll(".collection-pill").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const found = COLLECTIONS.find((x) => x.id === btn.dataset.colId);
-        if (found) renderCollection(found);
-      });
-    });
-  }
-
-  document.getElementById("useAestheticBtn").addEventListener("click", () => {
-    document.getElementById("custAesthetic").value = activeCollection.name;
-    document.getElementById("order").scrollIntoView({ behavior: "smooth" });
-    showToast(`Selected "${activeCollection.name}" for your enquiry`);
-  });
-
-  // Render Products (Blue & Teal, Green, Yellow — 100 GSM ₹299 / 180 GSM ₹399)
+  // Render ALL 6 Listings in ONE unified grid & mobile infinite-loop carousel
+  // Row 1: Blue & Teal Designs, Green Designs, Yellow Designs
+  // Row 2: Front Page with 12 Sheets, Customised Front Page with 2-Ring Binder, Writing Order
   const productGrid = document.getElementById("productGrid");
-  productGrid.innerHTML = PRODUCTS.map((p) => `
+  const sheetCardsHtml = PRODUCTS.map((p) => `
     <article class="product-card">
       <div class="product-img-wrap">
         <img src="${p.img}" alt="${p.name}" loading="lazy" />
@@ -310,77 +103,256 @@
         <p>${p.desc}</p>
         <div class="price-row">
           <span class="price-main" id="price-${p.id}">₹299</span>
-          <span class="price-unit">+ ₹99 shipping</span>
+          <span class="price-unit">+ Shipping confirmed on WhatsApp</span>
         </div>
         <div class="product-controls">
-          <select class="product-select" id="gsm-${p.id}" data-price-target="price-${p.id}" aria-label="Choose GSM for ${p.name}">
+          <select class="product-select" id="gsm-${p.id}" data-price-target="price-${p.id}" aria-label="Select GSM for ${p.name}">
             ${GSM_OPTIONS.map((g) => `<option value="${g.id}" data-price="${g.price}">${g.label} — ₹${g.price}</option>`).join("")}
           </select>
-          <button type="button" class="btn btn-sm" data-add-id="${p.id}">Add to Cart</button>
+          <button type="button" class="btn btn-sm full-btn" data-add-id="${p.id}">Add to Cart</button>
         </div>
       </div>
     </article>
   `).join("");
 
+  const extraCardsHtml = `
+    <article class="product-card">
+      <div class="product-img-wrap">
+        <img src="/featured-black-sheets.jpg" alt="Front page with 12 decorated A4 sheets" loading="lazy" />
+        <span class="product-tag">Front Page + 12 Sheets</span>
+      </div>
+      <div class="product-body">
+        <h3>Front Page with 12 Sheets</h3>
+        <p>Handcrafted custom front page paired with 12 matching A4 sheets for a complete submission.</p>
+        <div class="price-row">
+          <span class="price-main">₹699</span>
+          <span class="price-unit">+ Shipping confirmed on WhatsApp</span>
+        </div>
+        <div class="product-controls">
+          <button type="button" class="btn btn-sm full-btn" data-custom-add="fp-12">Add to Cart</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="product-card">
+      <div class="product-img-wrap">
+        <img src="/featured-frontpages.jpg" alt="Customised front page with 2-ring binder" loading="lazy" />
+        <span class="product-tag">With 2-Ring Binder</span>
+      </div>
+      <div class="product-body">
+        <h3>Customised Front Page with 2-Ring Binder</h3>
+        <p>Personalised front page cover prepared and fitted neatly with a sturdy 2-ring binder.</p>
+        <div class="price-row">
+          <span class="price-main">₹299</span>
+          <span class="price-unit">+ Shipping confirmed on WhatsApp</span>
+        </div>
+        <div class="product-controls">
+          <button type="button" class="btn btn-sm full-btn" data-custom-add="fp-binder">Add to Cart</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="product-card">
+      <div class="product-img-wrap">
+        <img src="/featured-written-colors.jpg" alt="Handwritten assignment, project file, practical file, diagrams and charts" loading="lazy" />
+        <span class="product-tag">Writing &amp; Custom Work</span>
+      </div>
+      <div class="product-body">
+        <h3>Writing Order</h3>
+        <p>Assignments, project &amp; practical files (₹30/₹40 per page incl. sheets). Diagrams, charts &amp; fine arts charges vary — confirm on WhatsApp.</p>
+        <div class="price-row">
+          <span class="price-main" id="writingPricePreview">₹30 / page</span>
+          <span class="price-unit" id="writingPriceUnit">+ Shipping confirmed on WhatsApp</span>
+        </div>
+        <div class="product-controls">
+          <select class="product-select" id="writingCategory" aria-label="Writing order category">
+            <option value="Assignment">Category: Assignment</option>
+            <option value="Project File">Category: Project File</option>
+            <option value="Practical File">Category: Practical File</option>
+            <option value="Diagram">Category: Diagram (charges vary)</option>
+            <option value="Charts">Category: Charts (charges vary)</option>
+            <option value="Fine Arts">Category: Fine Arts (charges vary)</option>
+            <option value="Other">Category: Other (charges vary)</option>
+          </select>
+          <select class="product-select" id="writingGsm" aria-label="Sheet GSM and rate per page">
+            <option value="30" data-label="100 GSM included (₹30/page)">100 GSM Sheets Included — ₹30 / page</option>
+            <option value="40" data-label="180 GSM included (₹40/page)">180 GSM Sheets Included — ₹40 / page</option>
+          </select>
+          <input type="number" class="product-select optional-pages-input" id="writingPages" min="1" placeholder="Optional: Enter page count" aria-label="Optional page count" />
+          <button type="button" class="btn btn-sm full-btn" id="addWritingOrderBtn">Add to Cart</button>
+        </div>
+      </div>
+    </article>
+  `;
+
+  productGrid.innerHTML = sheetCardsHtml + extraCardsHtml;
+
   productGrid.querySelectorAll("select[data-price-target]").forEach((sel) => {
     sel.addEventListener("change", () => {
-      const opt = sel.options[sel.selectedIndex];
       const target = document.getElementById(sel.dataset.priceTarget);
+      const opt = sel.options[sel.selectedIndex];
       if (target && opt) target.textContent = `₹${opt.dataset.price}`;
     });
   });
 
-  // Mobile product carousel pagination & arrows
+  // Mobile product carousel — seamless infinite loop with cloned edge cards
+  // Desktop (>= 768px) hides clones via CSS and keeps the exact 3-column grid.
   const prodDotsEl = document.getElementById("prodDots");
   const prodPrevBtn = document.getElementById("prodPrevBtn");
   const prodNextBtn = document.getElementById("prodNextBtn");
-  const productCards = Array.from(productGrid.querySelectorAll(".product-card"));
+  const realProductCards = Array.from(productGrid.querySelectorAll(".product-card"));
+  const totalRealProducts = realProductCards.length;
 
-  if (prodDotsEl && productCards.length) {
-    prodDotsEl.innerHTML = productCards.map((_, idx) =>
+  function isMobileCarousel() {
+    return window.matchMedia("(max-width: 767px)").matches;
+  }
+
+  function wrapIndex(i, len) {
+    return ((i % len) + len) % len;
+  }
+
+  if (prodDotsEl && totalRealProducts > 0) {
+    prodDotsEl.innerHTML = realProductCards.map((_, idx) =>
       `<button type="button" class="carousel-dot ${idx === 0 ? "active" : ""}" data-slide="${idx}" aria-label="Go to product ${idx + 1}"></button>`
     ).join("");
 
     const dotBtns = Array.from(prodDotsEl.querySelectorAll(".carousel-dot"));
-    let activeSlide = 0;
+    let activeSlide = 0; // 0 .. totalRealProducts - 1
+    let scrollSettleTimer = null;
+    let isJumping = false;
 
-    function setActiveDot(idx) {
-      activeSlide = Math.max(0, Math.min(productCards.length - 1, idx));
+    // Clone edge cards once for seamless infinite mobile wrap
+    // DOM order on mobile: [lastClone, real0, real1, ..., real(N-1), firstClone]
+    if (totalRealProducts > 1 && !productGrid.querySelector('[data-clone="true"]')) {
+      const firstClone = realProductCards[0].cloneNode(true);
+      const lastClone = realProductCards[totalRealProducts - 1].cloneNode(true);
+      [firstClone, lastClone].forEach((clone) => {
+        clone.setAttribute("data-clone", "true");
+        clone.setAttribute("aria-hidden", "true");
+        clone.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+        clone.querySelectorAll("button, select, a").forEach((el) => el.setAttribute("tabindex", "-1"));
+      });
+      productGrid.insertBefore(lastClone, realProductCards[0]);
+      productGrid.appendChild(firstClone);
+    }
+
+    function allCards() {
+      return Array.from(productGrid.querySelectorAll(".product-card"));
+    }
+
+    function getVisibleCards() {
+      return isMobileCarousel() ? allCards() : realProductCards;
+    }
+
+    function cardLeft(card) {
+      return card.offsetLeft - productGrid.offsetLeft;
+    }
+
+    function updateDots(realIdx) {
+      activeSlide = wrapIndex(realIdx, totalRealProducts);
       dotBtns.forEach((d, i) => d.classList.toggle("active", i === activeSlide));
     }
 
-    function scrollToSlide(idx) {
-      const clamped = Math.max(0, Math.min(productCards.length - 1, idx));
-      const card = productCards[clamped];
-      if (card) {
-        productGrid.scrollTo({ left: card.offsetLeft - productGrid.offsetLeft, behavior: "smooth" });
-        setActiveDot(clamped);
+    function jumpInstantTo(card) {
+      if (!card) return;
+      isJumping = true;
+      const prevBehavior = productGrid.style.scrollBehavior;
+      productGrid.style.scrollBehavior = "auto";
+      productGrid.scrollLeft = cardLeft(card);
+      productGrid.style.scrollBehavior = prevBehavior;
+      window.requestAnimationFrame(() => { isJumping = false; });
+    }
+
+    function alignToFirstRealIfMobile() {
+      if (!isMobileCarousel() || totalRealProducts < 2) return;
+      jumpInstantTo(realProductCards[activeSlide]);
+    }
+
+    function goToRealSlide(targetIdx) {
+      if (!isMobileCarousel()) {
+        updateDots(targetIdx);
+        return;
       }
+      if (totalRealProducts < 2) {
+        updateDots(0);
+        return;
+      }
+      const wrapped = wrapIndex(targetIdx, totalRealProducts);
+      const cards = allCards();
+      // Special wrap: moving forward past last real -> animate to firstClone (last DOM item)
+      if (activeSlide === totalRealProducts - 1 && targetIdx >= totalRealProducts) {
+        productGrid.scrollTo({ left: cardLeft(cards[cards.length - 1]), behavior: "smooth" });
+        updateDots(0);
+        scheduleSettle();
+        return;
+      }
+      // Special wrap: moving backward before first real -> animate to lastClone (index 0 in DOM)
+      if (activeSlide === 0 && targetIdx < 0) {
+        productGrid.scrollTo({ left: cardLeft(cards[0]), behavior: "smooth" });
+        updateDots(totalRealProducts - 1);
+        scheduleSettle();
+        return;
+      }
+      productGrid.scrollTo({ left: cardLeft(realProductCards[wrapped]), behavior: "smooth" });
+      updateDots(wrapped);
+    }
+
+    function handleScrollSettled() {
+      if (isJumping || !isMobileCarousel() || totalRealProducts < 2) return;
+      const cards = getVisibleCards();
+      const currentLeft = productGrid.scrollLeft;
+      let closestIdx = 0;
+      let bestDist = Infinity;
+      cards.forEach((card, i) => {
+        const dist = Math.abs(cardLeft(card) - currentLeft);
+        if (dist < bestDist) {
+          bestDist = dist;
+          closestIdx = i;
+        }
+      });
+
+      // If landed on leading clone (last product), silently jump to real last product
+      if (closestIdx === 0) {
+        updateDots(totalRealProducts - 1);
+        jumpInstantTo(realProductCards[totalRealProducts - 1]);
+        return;
+      }
+      // If landed on trailing clone (first product), silently jump to real first product
+      if (closestIdx === cards.length - 1) {
+        updateDots(0);
+        jumpInstantTo(realProductCards[0]);
+        return;
+      }
+      updateDots(closestIdx - 1);
+    }
+
+    function scheduleSettle() {
+      window.clearTimeout(scrollSettleTimer);
+      scrollSettleTimer = window.setTimeout(handleScrollSettled, 130);
     }
 
     dotBtns.forEach((btn) => {
-      btn.addEventListener("click", () => scrollToSlide(Number(btn.dataset.slide)));
+      btn.addEventListener("click", () => goToRealSlide(Number(btn.dataset.slide)));
     });
-    if (prodPrevBtn) prodPrevBtn.addEventListener("click", () => scrollToSlide(activeSlide - 1));
-    if (prodNextBtn) prodNextBtn.addEventListener("click", () => scrollToSlide(activeSlide + 1));
+    if (prodPrevBtn) prodPrevBtn.addEventListener("click", () => goToRealSlide(activeSlide - 1));
+    if (prodNextBtn) prodNextBtn.addEventListener("click", () => goToRealSlide(activeSlide + 1));
 
-    let scrollTimer;
     productGrid.addEventListener("scroll", () => {
-      clearTimeout(scrollTimer);
-      scrollTimer = setTimeout(() => {
-        const currentLeft = productGrid.scrollLeft;
-        let closest = 0;
-        let bestDist = Infinity;
-        productCards.forEach((card, i) => {
-          const dist = Math.abs((card.offsetLeft - productGrid.offsetLeft) - currentLeft);
-          if (dist < bestDist) {
-            bestDist = dist;
-            closest = i;
-          }
-        });
-        setActiveDot(closest);
-      }, 60);
+      if (isJumping) return;
+      scheduleSettle();
     }, { passive: true });
+    if ("onscrollend" in window) {
+      productGrid.addEventListener("scrollend", handleScrollSettled, { passive: true });
+    }
+
+    let resizeTimer = null;
+    window.addEventListener("resize", () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(alignToFirstRealIfMobile, 120);
+    }, { passive: true });
+
+    // Start cleanly on the first real product (index 0) on mobile
+    window.requestAnimationFrame(alignToFirstRealIfMobile);
   }
 
     productGrid.querySelectorAll("[data-add-id]").forEach((btn) => {
@@ -408,13 +380,14 @@
 
   function renderCart() {
     const totalQty = cart.reduce((s, i) => s + i.qty, 0);
-    const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
-    const shipping = cart.length ? SHIPPING_FEE : 0;
-    const total = subtotal + shipping;
+    const subtotal = cart.reduce((s, i) => s + (i.price ? i.price * i.qty : 0), 0);
+    const hasUnpriced = cart.some((i) => !i.price);
     cartCountEl.textContent = String(totalQty);
-    cartSubtotalEl.textContent = `₹${subtotal}`;
-    if (cartShippingEl) cartShippingEl.textContent = `₹${shipping}`;
-    if (cartTotalEl) cartTotalEl.textContent = `₹${total}`;
+    cartSubtotalEl.textContent = hasUnpriced ? (subtotal > 0 ? `₹${subtotal} + quote` : "To be confirmed") : `₹${subtotal}`;
+    if (cartShippingEl) cartShippingEl.textContent = cart.length ? "Confirmed on WhatsApp" : "—";
+    if (cartTotalEl) cartTotalEl.textContent = cart.length
+      ? (hasUnpriced ? (subtotal > 0 ? `₹${subtotal} + quote & shipping` : "Confirmed on WhatsApp") : `₹${subtotal} + shipping`)
+      : "₹0";
 
     if (!cart.length) {
       cartItemsEl.innerHTML = `<p class="muted-text" style="text-align:center;margin-top:40px;">Your cart is empty.</p>`;
@@ -425,7 +398,7 @@
       <div class="cart-item">
         <div>
           <strong style="display:block;">${item.name}</strong>
-          <span class="muted-text" style="font-size:12px;">${item.aesthetic} · ₹${item.price} × ${item.qty}</span>
+          <span class="muted-text" style="font-size:12px;">${item.aesthetic} · ${item.price ? `₹${item.price} × ${item.qty}` : `Qty ${item.qty} (Confirm pages on WhatsApp)`}</span>
         </div>
         <div style="display:flex;gap:6px;">
           <button type="button" class="icon-btn" data-dec="${item.key}" style="padding:4px 9px;">−</button>
@@ -461,15 +434,20 @@
       showToast("Add an item first");
       return;
     }
-    const lines = cart.map((i) => `- ${i.name} (${i.aesthetic}) × ${i.qty} = ₹${i.price * i.qty}`);
-    const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
-    const total = subtotal + SHIPPING_FEE;
-    const msg = `Hello Assignment With Me! I'd like to order:\n${lines.join("\n")}\nSubtotal: ₹${subtotal}\nShipping: ₹${SHIPPING_FEE}\nTotal: ₹${total}`;
+    const lines = cart.map((i) => i.price
+      ? `- ${i.name} (${i.aesthetic}) × ${i.qty} = ₹${i.price * i.qty}`
+      : `- ${i.name} (${i.aesthetic}) × ${i.qty} — Page count & total to confirm on WhatsApp`
+    );
+    const subtotal = cart.reduce((s, i) => s + (i.price ? i.price * i.qty : 0), 0);
+    const hasUnpriced = cart.some((i) => !i.price);
+    const subtotalText = hasUnpriced ? (subtotal > 0 ? `₹${subtotal} + Writing Order quote` : "To be confirmed on WhatsApp") : `₹${subtotal}`;
+    const msg = `Hello Assignment With Me! I'd like to order:\n${lines.join("\n")}\nEstimated Subtotal: ${subtotalText}\nShipping: Please confirm shipping charges`;
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
   });
 
   // Services
-  document.getElementById("servicesGrid").innerHTML = SERVICES.map(([title, desc, price]) => `
+  const servicesGridEl = document.getElementById("servicesGrid");
+  if (servicesGridEl) servicesGridEl.innerHTML = SERVICES.map(([title, desc, price]) => `
     <div class="service-row">
       <div>
         <h3>${title}</h3>
@@ -479,49 +457,6 @@
     </div>
   `).join("");
 
-  // Portfolio (15 Real Sheets)
-  const portfolioGrid = document.getElementById("portfolioGrid");
-  const lightbox = document.getElementById("lightboxModal");
-  function renderPortfolio(filter = "all") {
-    const list = filter === "all" ? PORTFOLIO : PORTFOLIO.filter((i) => i.cat === filter);
-    portfolioGrid.innerHTML = list.map((item) => `
-      <div class="portfolio-item" data-title="${item.title}" data-img="${item.img}">
-        <img src="${item.img}" alt="${item.title}" loading="lazy" />
-        <div class="portfolio-caption">
-          <strong>${item.title}</strong>
-          <span>${item.label}</span>
-        </div>
-      </div>
-    `).join("");
-
-    portfolioGrid.querySelectorAll(".portfolio-item").forEach((card) => {
-      card.addEventListener("click", () => {
-        currentLightboxTitle = card.dataset.title;
-        document.getElementById("lightboxImg").src = card.dataset.img;
-        document.getElementById("lightboxImg").alt = card.dataset.title;
-        document.getElementById("lightboxTitle").textContent = card.dataset.title;
-        lightbox.classList.add("open");
-      });
-    });
-  }
-
-  document.querySelectorAll("#portfolioFilters .filter-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll("#portfolioFilters .filter-btn").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderPortfolio(btn.dataset.filter);
-    });
-  });
-
-  document.getElementById("closeLightbox").addEventListener("click", () => lightbox.classList.remove("open"));
-  lightbox.addEventListener("click", (e) => { if (e.target === lightbox) lightbox.classList.remove("open"); });
-  document.getElementById("lightboxUseStyle").addEventListener("click", () => {
-    document.getElementById("custStyle").value = currentLightboxTitle;
-    document.getElementById("custService").value = "Ready-to-Write Decorated Sheets";
-    lightbox.classList.remove("open");
-    document.getElementById("order").scrollIntoView({ behavior: "smooth" });
-    showToast(`Selected "${currentLightboxTitle}"`);
-  });
 
   // Custom Enquiry Form
   document.getElementById("enquiryForm").addEventListener("submit", (e) => {
@@ -554,26 +489,154 @@
     showToast(`Enquiry ref ${ref} ready`);
   });
 
+
+  // New listings handlers (Front Page + 12 Sheets, 2-Ring Binder, Writing Order w/ variable-charge categories)
+  const CUSTOM_FIXED_PRODUCTS = {
+    "fp-12": { name: "Front Page with 12 Sheets", aesthetic: "Custom Front Page + 12 A4 Sheets", price: 699 },
+    "fp-binder": { name: "Customised Front Page with 2-Ring Binder", aesthetic: "Personalised Cover + 2-Ring Binder", price: 299 }
+  };
+  const VARIABLE_CATEGORIES = new Set(["Diagram", "Charts", "Fine Arts", "Other"]);
+
+  productGrid.querySelectorAll("[data-custom-add]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const p = CUSTOM_FIXED_PRODUCTS[btn.dataset.customAdd];
+      if (!p) return;
+      const key = btn.dataset.customAdd;
+      const existing = cart.find((item) => item.key === key);
+      if (existing) existing.qty += 1;
+      else cart.push({ key, name: p.name, aesthetic: p.aesthetic, price: p.price, qty: 1 });
+      renderCart();
+      showToast(`Added ${p.name}`);
+    });
+  });
+
+  const writingCatEl = document.getElementById("writingCategory");
+  const writingGsmEl = document.getElementById("writingGsm");
+  const writingPagesEl = document.getElementById("writingPages");
+  const writingPriceEl = document.getElementById("writingPricePreview");
+  const writingUnitEl = document.getElementById("writingPriceUnit");
+  const addWritingBtn = document.getElementById("addWritingOrderBtn");
+
+  function isVariableWritingCategory() {
+    return writingCatEl ? VARIABLE_CATEGORIES.has(writingCatEl.value) : false;
+  }
+
+  function updateWritingPreview() {
+    if (!writingPriceEl) return;
+    if (isVariableWritingCategory()) {
+      writingPriceEl.textContent = "Charges vary";
+      if (writingUnitEl) writingUnitEl.textContent = "Confirm on WhatsApp";
+      if (writingGsmEl) writingGsmEl.style.display = "none";
+      if (writingPagesEl) writingPagesEl.style.display = "none";
+      return;
+    }
+    if (writingGsmEl) writingGsmEl.style.display = "";
+    if (writingPagesEl) writingPagesEl.style.display = "";
+    const rate = Number(writingGsmEl ? writingGsmEl.value : 30);
+    const pages = parseInt(writingPagesEl && writingPagesEl.value ? writingPagesEl.value : "", 10);
+    if (pages > 0) {
+      writingPriceEl.textContent = `₹${pages * rate}`;
+      if (writingUnitEl) writingUnitEl.textContent = `(${pages} pages × ₹${rate}) + Shipping on WhatsApp`;
+    } else {
+      writingPriceEl.textContent = `₹${rate} / page`;
+      if (writingUnitEl) writingUnitEl.textContent = "+ Shipping confirmed on WhatsApp";
+    }
+  }
+
+  if (writingCatEl) writingCatEl.addEventListener("change", updateWritingPreview);
+  if (writingGsmEl) writingGsmEl.addEventListener("change", updateWritingPreview);
+  if (writingPagesEl) writingPagesEl.addEventListener("input", updateWritingPreview);
+  updateWritingPreview();
+
+  if (addWritingBtn) {
+    addWritingBtn.addEventListener("click", () => {
+      const cat = writingCatEl ? writingCatEl.value : "Assignment";
+      if (isVariableWritingCategory()) {
+        const key = `writing__${cat}__variable`;
+        const label = `${cat} · Charges vary — confirm on WhatsApp`;
+        const existing = cart.find((item) => item.key === key);
+        if (existing) existing.qty += 1;
+        else cart.push({ key, name: "Writing / Custom Order", aesthetic: label, price: 0, qty: 1 });
+        renderCart();
+        showToast(`Added ${cat} (confirm charges on WhatsApp)`);
+        return;
+      }
+
+      const rate = Number(writingGsmEl ? writingGsmEl.value : 30);
+      const gsmOpt = writingGsmEl ? writingGsmEl.options[writingGsmEl.selectedIndex] : null;
+      const gsmLabel = gsmOpt && gsmOpt.dataset.label ? gsmOpt.dataset.label : `₹${rate}/page`;
+      const pages = parseInt(writingPagesEl && writingPagesEl.value ? writingPagesEl.value : "", 10);
+
+      if (pages > 0) {
+        const key = `writing__${cat}__${rate}__${pages}`;
+        const label = `${cat} · ${pages} pages · ${gsmLabel}`;
+        const existing = cart.find((item) => item.key === key);
+        if (existing) existing.qty += 1;
+        else cart.push({ key, name: "Writing Order", aesthetic: label, price: pages * rate, qty: 1 });
+        renderCart();
+        showToast(`Added Writing Order (${pages} pages — ₹${pages * rate})`);
+      } else {
+        const key = `writing__${cat}__${rate}__open`;
+        const label = `${cat} · ${gsmLabel} · Page count optional`;
+        const existing = cart.find((item) => item.key === key);
+        if (existing) existing.qty += 1;
+        else cart.push({ key, name: "Writing Order", aesthetic: label, price: 0, qty: 1 });
+        renderCart();
+        showToast(`Added Writing Order (${cat})`);
+      }
+    });
+  }
+
+
+  // Returns & Refund Policy Modal
+  const policyModal = document.getElementById("policyModal");
+  const openPolicyBtn = document.getElementById("openPolicyBtn");
+  const openPolicyFromCart = document.getElementById("openPolicyFromCart");
+  const closePolicyBtn = document.getElementById("closePolicyBtn");
+  function openPolicy() { if (policyModal) policyModal.classList.add("open"); }
+  function closePolicy() { if (policyModal) policyModal.classList.remove("open"); }
+  if (openPolicyBtn) openPolicyBtn.addEventListener("click", openPolicy);
+  if (openPolicyFromCart) openPolicyFromCart.addEventListener("click", openPolicy);
+  if (closePolicyBtn) closePolicyBtn.addEventListener("click", closePolicy);
+  if (policyModal) policyModal.addEventListener("click", (e) => { if (e.target === policyModal) closePolicy(); });
+
   loadConfig();
-  renderCollection(COLLECTIONS[0]);
-  renderPortfolio("all");
   renderCart();
 })();
 
-// Hero 3-Slide Crossfade Slideshow (3.5s interval, pause on hover, respects reduced motion)
+// Hero 4-Slide Infinite Crossfade Slideshow (3.5s interval, swipe, arrows, pause/resume)
 (function initHeroSlideshow() {
   const container = document.getElementById("heroSlideshow");
   if (!container) return;
   const slides = Array.from(container.querySelectorAll(".hero-slide"));
   const dots = Array.from(container.querySelectorAll(".hero-slide-dot"));
-  if (slides.length < 2) return;
+  const prevBtn = document.getElementById("heroPrevBtn");
+  const nextBtn = document.getElementById("heroNextBtn");
+  const total = slides.length;
+  if (total < 2) return;
 
   let current = 0;
   let timer = null;
+  let resumeTimer = null;
+  let isHovered = false;
+  let isTouching = false;
+  let touchStartX = 0;
+  let touchDeltaX = 0;
   const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const INTERVAL_MS = 3500;
+  const RESUME_DELAY_MS = 1800;
+
+  // Pre-decode all slides to prevent blank flicker on first cycle
+  slides.forEach((img) => {
+    if (img.decode) img.decode().catch(() => {});
+  });
+
+  function wrap(idx) {
+    return ((idx % total) + total) % total;
+  }
 
   function showSlide(index) {
-    current = (index + slides.length) % slides.length;
+    current = wrap(index);
     slides.forEach((slide, i) => slide.classList.toggle("is-active", i === current));
     dots.forEach((dot, i) => {
       const active = i === current;
@@ -582,31 +645,86 @@
     });
   }
 
-  function startAuto() {
-    if (reduceMotion || timer) return;
-    timer = window.setInterval(() => showSlide(current + 1), 3500);
-  }
-
   function stopAuto() {
     if (timer) {
       window.clearInterval(timer);
       timer = null;
     }
+    if (resumeTimer) {
+      window.clearTimeout(resumeTimer);
+      resumeTimer = null;
+    }
   }
 
-  dots.forEach((dot) => {
-    dot.addEventListener("click", () => {
-      const idx = Number(dot.dataset.slide || 0);
-      showSlide(idx);
-      stopAuto();
+  function startAuto() {
+    if (reduceMotion || isHovered || isTouching || document.hidden || timer) return;
+    timer = window.setInterval(() => showSlide(current + 1), INTERVAL_MS);
+  }
+
+  function scheduleResume() {
+    stopAuto();
+    if (reduceMotion || isHovered || isTouching || document.hidden) return;
+    resumeTimer = window.setTimeout(() => {
+      resumeTimer = null;
       startAuto();
-    });
+    }, RESUME_DELAY_MS);
+  }
+
+  function navigate(nextIdx) {
+    showSlide(nextIdx);
+    scheduleResume();
+  }
+
+  if (prevBtn) prevBtn.addEventListener("click", () => navigate(current - 1));
+  if (nextBtn) nextBtn.addEventListener("click", () => navigate(current + 1));
+
+  dots.forEach((dot) => {
+    dot.addEventListener("click", () => navigate(Number(dot.dataset.slide || 0)));
   });
 
-  container.addEventListener("mouseenter", stopAuto);
-  container.addEventListener("mouseleave", startAuto);
-  container.addEventListener("touchstart", stopAuto, { passive: true });
-  container.addEventListener("touchend", startAuto, { passive: true });
+  container.addEventListener("mouseenter", () => {
+    isHovered = true;
+    stopAuto();
+  });
+  container.addEventListener("mouseleave", () => {
+    isHovered = false;
+    startAuto();
+  });
+
+  container.addEventListener("touchstart", (e) => {
+    isTouching = true;
+    touchStartX = e.touches[0].clientX;
+    touchDeltaX = 0;
+    stopAuto();
+  }, { passive: true });
+
+  container.addEventListener("touchmove", (e) => {
+    if (!isTouching) return;
+    touchDeltaX = e.touches[0].clientX - touchStartX;
+  }, { passive: true });
+
+  function finishTouch() {
+    if (!isTouching) return;
+    isTouching = false;
+    if (Math.abs(touchDeltaX) > 40) {
+      showSlide(touchDeltaX < 0 ? current + 1 : current - 1);
+    }
+    touchDeltaX = 0;
+    scheduleResume();
+  }
+
+  container.addEventListener("touchend", finishTouch, { passive: true });
+  container.addEventListener("touchcancel", finishTouch, { passive: true });
+
+  container.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") navigate(current - 1);
+    if (e.key === "ArrowRight") navigate(current + 1);
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stopAuto();
+    else startAuto();
+  });
 
   startAuto();
 })();

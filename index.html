@@ -46,10 +46,7 @@
 
       <nav class="desktop-nav" aria-label="Main navigation">
         <a href="#home">Home</a>
-        <a href="#collections">Collections</a>
-        <a href="#services">Services</a>
         <a href="#shop">Shop</a>
-        <a href="#work">Our Work</a>
         <a href="#about">About Us</a>
         <a href="#order">Contact</a>
       </nav>
@@ -65,10 +62,7 @@
 
     <div class="mobile-menu" id="mobileMenu">
       <a href="#home">Home</a>
-      <a href="#collections">Collections</a>
-      <a href="#services">Services</a>
       <a href="#shop">Shop</a>
-      <a href="#work">Our Work</a>
       <a href="#about">About Us</a>
       <a href="#order">Place an Order</a>
     </div>
@@ -84,22 +78,24 @@
           <h1>Academic work, with a <em>creative touch.</em></h1>
           <p>Beautifully handwritten assignments, customised projects and thoughtfully designed academic essentials.</p>
           <div class="hero-cta-row">
-            <a href="#services" class="btn">Explore Services</a>
+            <a href="#order" class="btn">Explore Services</a>
             <a href="#shop" class="btn btn-outline">Shop Now</a>
           </div>
           <div class="hero-meta">
             <span><strong>100 GSM (20 sheets)</strong> ₹299</span>
             <span><strong>180 GSM (20 sheets)</strong> ₹399</span>
-            <span><strong>Shipping</strong> ₹99 flat</span>
+            <span><strong>Shipping</strong> Confirmed on WhatsApp</span>
           </div>
         </div>
 
         <div class="hero-visual">
-          <div class="hero-frame hero-slideshow" id="heroSlideshow" aria-label="Featured assignment and stationery showcase">
-            <img src="/featured-frontpages.jpg" alt="Custom Flipkart black-and-gold front page and Psychology Practical File cover on a warm beige study desk" class="hero-slide is-active" />
-            <img src="/featured-desk.jpg" alt="Hand-decorated ready-to-write yellow, green, and blue A4 sheets arranged on a warm beige study desk" class="hero-slide" loading="lazy" />
-            <img src="/featured-written-colors.jpg" alt="Handwritten Conclusion, Introduction, and study notes on yellow, green, and blue decorated A4 sheets" class="hero-slide" loading="lazy" />
-            <img src="/featured-black-sheets.jpg" alt="Black A4 assignment sheets written neatly in white and gold pen on a warm beige study desk" class="hero-slide" loading="lazy" />
+          <div class="hero-frame hero-slideshow" id="heroSlideshow" tabindex="0" aria-label="Featured assignment and stationery showcase">
+            <img src="/featured-frontpages.jpg" alt="Custom Flipkart black-and-gold front page and Psychology Practical File cover on a warm beige study desk" class="hero-slide is-active" decoding="async" />
+            <img src="/featured-desk.jpg" alt="Hand-decorated ready-to-write yellow, green, and blue A4 sheets arranged on a warm beige study desk" class="hero-slide" decoding="async" />
+            <img src="/featured-written-colors.jpg" alt="Handwritten Conclusion, Introduction, and study notes on yellow, green, and blue decorated A4 sheets" class="hero-slide" decoding="async" />
+            <img src="/featured-black-sheets.jpg" alt="Black A4 assignment sheets written neatly in white and gold pen on a warm beige study desk" class="hero-slide" decoding="async" />
+            <button type="button" class="hero-slide-arrow prev" id="heroPrevBtn" aria-label="Previous photo">‹</button>
+            <button type="button" class="hero-slide-arrow next" id="heroNextBtn" aria-label="Next photo">›</button>
             <div class="hero-slide-dots" role="tablist" aria-label="Choose featured photo">
               <button type="button" class="hero-slide-dot is-active" data-slide="0" role="tab" aria-selected="true" aria-label="Show front pages and practical file cover"></button>
               <button type="button" class="hero-slide-dot" data-slide="1" role="tab" aria-selected="false" aria-label="Show ready-to-write sheets"></button>
@@ -123,7 +119,7 @@
         <div class="section-head shop-head">
           <span class="eyebrow">Ready-to-Write Shop</span>
           <h2>Featured <em>stationery &amp; sheets.</em></h2>
-          <p>Choose your design and GSM (20 sheets per pack). Flat ₹99 shipping on all orders.</p>
+          <p>Choose your design and GSM (20 sheets per pack). Shipping confirmed on WhatsApp on all orders.</p>
         </div>
 
         <div class="product-grid" id="productGrid"></div>
@@ -140,7 +136,7 @@
           </div>
           <div>
             <strong>180 GSM · 20 Sheets — ₹399</strong>
-            Thicker, sturdy paper designed for markers, brush pens, and project files. <strong>Flat shipping: ₹99 on all orders.</strong>
+            Thicker, sturdy paper designed for markers, brush pens, and project files. <strong>Shipping is confirmed on WhatsApp for all orders.</strong>
           </div>
         </div>
       </div>
@@ -156,69 +152,6 @@
       </div>
     </div>
 
-    <!-- 7 Assignment Aesthetic Collections -->
-    <section id="collections" class="section">
-      <div class="container">
-        <div class="section-head centered">
-          <span class="eyebrow">Assignment Aesthetic Collections</span>
-          <h2>Seven curated palettes for <em>your pages.</em></h2>
-          <p>Preview how headings, subheadings, borders, highlights, flowcharts, and tables look together before selecting your assignment aesthetic.</p>
-        </div>
-
-        <div class="collection-showcase" id="collectionShowcase">
-          <div class="collection-bg-word" id="colBgWord">GARNET</div>
-          <div class="collection-grid">
-            <div>
-              <div class="collection-index" id="colIndexWrap">
-                <span id="colIndex">01 / 07</span>
-                <span class="collection-badge" id="colBadge">FEATURED</span>
-              </div>
-              <h3 class="collection-title" id="colTitle">Garnet &amp; Wisteria</h3>
-              <p class="collection-desc" id="colDesc"></p>
-              <div class="swatch-row" id="colSwatches"></div>
-              <div class="hero-cta-row">
-                <button type="button" class="btn" id="useAestheticBtn">Use This Aesthetic</button>
-                <a href="#shop" class="btn btn-outline">Shop Ready-to-Write</a>
-              </div>
-            </div>
-
-            <div class="sheet-preview" id="sheetPreview">
-              <div class="sheet-inner" id="sheetInner">
-                <span class="sheet-corner tl"></span>
-                <span class="sheet-corner tr"></span>
-                <span class="sheet-corner bl"></span>
-                <span class="sheet-corner br"></span>
-                <div class="sheet-kicker" id="sheetKicker">Handwritten Page Preview</div>
-                <h4 class="sheet-h1" id="sheetHeading">Introduction to Cell Biology</h4>
-                <div><span class="sheet-sub" id="sheetSub">1.1 Structural Overview</span></div>
-                <div class="sheet-highlight" id="sheetHighlight">
-                  Key Note: Coordinated borders, margins, and subtle highlights keep academic pages readable and refined.
-                </div>
-                <div class="sheet-flow" id="sheetFlow">
-                  <span class="sheet-flow-node">Topic</span>
-                  <span>→</span>
-                  <span class="sheet-flow-node">Research</span>
-                  <span>→</span>
-                  <span class="sheet-flow-node">Diagram</span>
-                </div>
-                <table class="sheet-table" id="sheetTable">
-                  <thead>
-                    <tr><th>Element</th><th>Style</th></tr>
-                  </thead>
-                  <tbody>
-                    <tr><td>Main Heading</td><td id="tblHead">Dark Garnet serif</td></tr>
-                    <tr><td>Paper &amp; Margin</td><td id="tblPaper">Vanilla tint + Wisteria border</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-
-          <div class="collection-pills" id="collectionPills"></div>
-        </div>
-      </div>
-    </section>
-
     <!-- Shop by Category -->
     <section class="section section-soft">
       <div class="container">
@@ -227,13 +160,13 @@
           <h2>Crafted essentials for <em>every submission.</em></h2>
         </div>
         <div class="cat-grid">
-          <a href="#services" class="cat-card">
+          <a href="#order" class="cat-card">
             <span class="cat-num">01</span>
             <h3>Handwritten Assignments</h3>
             <p>Quotation-based custom assignments with neat handwriting and coordinated borders.</p>
             <span class="cat-link">Explore Service →</span>
           </a>
-          <a href="#services" class="cat-card">
+          <a href="#order" class="cat-card">
             <span class="cat-num">02</span>
             <h3>Projects and Files</h3>
             <p>School, college, and university project files with custom front pages.</p>
@@ -245,7 +178,7 @@
             <p>Pre-decorated A4 sheets so you only need to write your content.</p>
             <span class="cat-link">Shop Sheets →</span>
           </a>
-          <a href="#services" class="cat-card">
+          <a href="#order" class="cat-card">
             <span class="cat-num">04</span>
             <h3>Charts and Diagrams</h3>
             <p>Clean academic diagrams, flowcharts, and structured tables tailored to your topic.</p>
@@ -291,39 +224,6 @@
             </ul>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- Services -->
-    <section id="services" class="section">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Academic &amp; Creative Services</span>
-          <h2>Everything you need for <em>standout work.</em></h2>
-          <p>Do not have your own material yet? Our content team can prepare structured, topic-ready content before writing and design begin.</p>
-        </div>
-
-        <div class="services-grid" id="servicesGrid"></div>
-      </div>
-    </section>
-
-    <!-- Our Work / Real 15 Border Sheets Gallery -->
-    <section id="work" class="section section-soft">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Our Work · Real Sheet Designs</span>
-          <h2>Decorative <em>border sheets.</em></h2>
-          <p>Browse our 15 real handmade A4 border-sheet designs across Blue, Green, and Yellow collections. Click any sheet to inspect it closely or use that style in your order.</p>
-        </div>
-
-        <div class="filter-bar" id="portfolioFilters">
-          <button type="button" class="filter-btn active" data-filter="all">All (15)</button>
-          <button type="button" class="filter-btn" data-filter="blue">Blue &amp; Teal (5)</button>
-          <button type="button" class="filter-btn" data-filter="green">Green (4)</button>
-          <button type="button" class="filter-btn" data-filter="yellow">Yellow (6)</button>
-        </div>
-
-        <div class="portfolio-grid" id="portfolioGrid"></div>
       </div>
     </section>
 
@@ -406,7 +306,9 @@
                   <option value="College & School Projects">College &amp; School Projects</option>
                   <option value="Practical Files">Practical Files</option>
                   <option value="Project Reports">Project Reports</option>
-                  <option value="Creative Front Pages (₹300 each)">Creative Front Pages (₹300 each)</option>
+                  <option value="Front Page with 12 Sheets (₹699 + shipping)">Front Page with 12 Sheets (₹699 + shipping)</option>
+                  <option value="Customised Front Page with 2-Ring Binder (₹299 + shipping)">Customised Front Page with 2-Ring Binder (₹299 + shipping)</option>
+                  <option value="Writing Order (₹30/₹40 per page)">Writing Order (₹30/page 100 GSM · ₹40/page 180 GSM)</option>
                   <option value="Charts, Diagrams & Flowcharts">Charts, Diagrams &amp; Flowcharts</option>
                   <option value="Ready-to-Write Decorated Sheets">Ready-to-Write Decorated Sheets</option>
                   <option value="PPTs & Project Presentations">PPTs &amp; Project Presentations</option>
@@ -446,7 +348,7 @@
               </div>
               <div class="field full">
                 <label for="custStyle">Selected Border Style / Reference</label>
-                <input id="custStyle" name="style" type="text" placeholder="Click 'Use Style' on any sheet above or paste a link" />
+                <input id="custStyle" name="style" type="text" placeholder="Describe your preferred style or paste a reference link" />
               </div>
               <div class="field full">
                 <label for="custNotes">Additional Instructions</label>
@@ -474,16 +376,14 @@
       <div>
         <h4>Explore</h4>
         <a href="#home">Home</a>
-        <a href="#collections">Aesthetic Collections</a>
         <a href="#shop">Shop Sheets</a>
-        <a href="#work">Our Work</a>
       </div>
       <div>
         <h4>Services</h4>
-        <a href="#services">Handwritten Assignments</a>
-        <a href="#services">Practical Files &amp; Reports</a>
-        <a href="#services">Creative Front Pages</a>
-        <a href="#services">PPTs &amp; Diagrams</a>
+        <a href="#order">Handwritten Assignments</a>
+        <a href="#order">Practical Files &amp; Reports</a>
+        <a href="#order">Creative Front Pages</a>
+        <a href="#order">PPTs &amp; Diagrams</a>
       </div>
       <div>
         <h4>Connect</h4>
@@ -494,7 +394,7 @@
     </div>
     <div class="container footer-bottom">
       <span>© 2026 Assignment With Me</span>
-      <span>Privacy · Terms · Shipping &amp; Returns</span>
+      <span>Privacy · Terms · <button type="button" class="footer-policy-btn" id="openPolicyBtn">Returns &amp; Refund Policy</button></span>
     </div>
   </footer>
 
@@ -523,21 +423,25 @@
           <span>Total</span>
           <span id="cartTotal">₹0</span>
         </div>
+        <p class="cart-policy-note">All orders are custom/handmade — no returns, exchanges, or refunds once confirmed. <button type="button" class="inline-policy-link" id="openPolicyFromCart">Read policy</button></p>
         <button type="button" class="btn full-btn" id="cartWhatsappBtn">Order Cart on WhatsApp ↗</button>
       </div>
     </div>
   </div>
+  </div>
 
-  <!-- Lightbox Modal -->
-  <div class="modal-backdrop" id="lightboxModal">
-    <div class="modal-box">
-      <img id="lightboxImg" src="" alt="" />
-      <div class="lightbox-foot">
-        <strong id="lightboxTitle"></strong>
-        <div class="lightbox-actions">
-          <button type="button" class="btn btn-sm" id="lightboxUseStyle">Use Style</button>
-          <button type="button" class="btn btn-outline btn-sm" id="closeLightbox">Close</button>
-        </div>
+
+  <!-- Returns & Refund Policy Modal -->
+  <div class="modal-backdrop" id="policyModal" role="dialog" aria-modal="true" aria-labelledby="policyTitle">
+    <div class="modal-box policy-modal-box">
+      <div class="policy-modal-head">
+        <h3 id="policyTitle">Returns, Refunds &amp; Cancellation Policy</h3>
+        <button type="button" class="icon-btn" id="closePolicyBtn" aria-label="Close policy">Close ✕</button>
+      </div>
+      <div class="policy-modal-body">
+        <p>Every assignment, front page, and decorated sheet pack from <strong>Assignment With Me</strong> is handmade or customised specifically for your order. Because of the time, effort, and materials involved, <strong>all sales are final — we do not offer returns, exchanges, or refunds once an order is confirmed and work has started.</strong></p>
+        <p><strong>Cancellations:</strong> Requests to cancel or modify an order are only possible <em>before</em> we begin work on it. Once writing, designing, or packing has started, cancellations are not accepted.</p>
+        <p><strong>Shipping:</strong> Shipping charges are confirmed on WhatsApp based on your order size and delivery location before dispatch.</p>
       </div>
     </div>
   </div>
