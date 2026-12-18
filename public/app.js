@@ -88,9 +88,11 @@
   }
 
 
-  // Render Products (Blue & Teal, Green, Yellow — 100 GSM ₹299 / 180 GSM ₹399)
+  // Render ALL 6 Listings in ONE unified grid & mobile infinite-loop carousel
+  // Row 1: Blue & Teal Designs, Green Designs, Yellow Designs
+  // Row 2: Front Page with 12 Sheets, Customised Front Page with 2-Ring Binder, Writing Order
   const productGrid = document.getElementById("productGrid");
-  productGrid.innerHTML = PRODUCTS.map((p) => `
+  const sheetCardsHtml = PRODUCTS.map((p) => `
     <article class="product-card">
       <div class="product-img-wrap">
         <img src="${p.img}" alt="${p.name}" loading="lazy" />
@@ -104,19 +106,91 @@
           <span class="price-unit">+ Shipping confirmed on WhatsApp</span>
         </div>
         <div class="product-controls">
-          <select class="product-select" id="gsm-${p.id}" data-price-target="price-${p.id}" aria-label="Choose GSM for ${p.name}">
+          <select class="product-select" id="gsm-${p.id}" data-price-target="price-${p.id}" aria-label="Select GSM for ${p.name}">
             ${GSM_OPTIONS.map((g) => `<option value="${g.id}" data-price="${g.price}">${g.label} — ₹${g.price}</option>`).join("")}
           </select>
-          <button type="button" class="btn btn-sm" data-add-id="${p.id}">Add to Cart</button>
+          <button type="button" class="btn btn-sm full-btn" data-add-id="${p.id}">Add to Cart</button>
         </div>
       </div>
     </article>
   `).join("");
 
+  const extraCardsHtml = `
+    <article class="product-card">
+      <div class="product-img-wrap">
+        <img src="/featured-black-sheets.jpg" alt="Front page with 12 decorated A4 sheets" loading="lazy" />
+        <span class="product-tag">Front Page + 12 Sheets</span>
+      </div>
+      <div class="product-body">
+        <h3>Front Page with 12 Sheets</h3>
+        <p>Handcrafted custom front page paired with 12 matching A4 sheets for a complete submission.</p>
+        <div class="price-row">
+          <span class="price-main">₹699</span>
+          <span class="price-unit">+ Shipping confirmed on WhatsApp</span>
+        </div>
+        <div class="product-controls">
+          <button type="button" class="btn btn-sm full-btn" data-custom-add="fp-12">Add to Cart</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="product-card">
+      <div class="product-img-wrap">
+        <img src="/featured-frontpages.jpg" alt="Customised front page with 2-ring binder" loading="lazy" />
+        <span class="product-tag">With 2-Ring Binder</span>
+      </div>
+      <div class="product-body">
+        <h3>Customised Front Page with 2-Ring Binder</h3>
+        <p>Personalised front page cover prepared and fitted neatly with a sturdy 2-ring binder.</p>
+        <div class="price-row">
+          <span class="price-main">₹299</span>
+          <span class="price-unit">+ Shipping confirmed on WhatsApp</span>
+        </div>
+        <div class="product-controls">
+          <button type="button" class="btn btn-sm full-btn" data-custom-add="fp-binder">Add to Cart</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="product-card">
+      <div class="product-img-wrap">
+        <img src="/featured-written-colors.jpg" alt="Handwritten assignment, project file, practical file, diagrams and charts" loading="lazy" />
+        <span class="product-tag">Writing &amp; Custom Work</span>
+      </div>
+      <div class="product-body">
+        <h3>Writing Order</h3>
+        <p>Assignments, project &amp; practical files (₹30/₹40 per page incl. sheets). Diagrams, charts &amp; fine arts charges vary — confirm on WhatsApp.</p>
+        <div class="price-row">
+          <span class="price-main" id="writingPricePreview">₹30 / page</span>
+          <span class="price-unit" id="writingPriceUnit">+ Shipping confirmed on WhatsApp</span>
+        </div>
+        <div class="product-controls">
+          <select class="product-select" id="writingCategory" aria-label="Writing order category">
+            <option value="Assignment">Category: Assignment</option>
+            <option value="Project File">Category: Project File</option>
+            <option value="Practical File">Category: Practical File</option>
+            <option value="Diagram">Category: Diagram (charges vary)</option>
+            <option value="Charts">Category: Charts (charges vary)</option>
+            <option value="Fine Arts">Category: Fine Arts (charges vary)</option>
+            <option value="Other">Category: Other (charges vary)</option>
+          </select>
+          <select class="product-select" id="writingGsm" aria-label="Sheet GSM and rate per page">
+            <option value="30" data-label="100 GSM included (₹30/page)">100 GSM Sheets Included — ₹30 / page</option>
+            <option value="40" data-label="180 GSM included (₹40/page)">180 GSM Sheets Included — ₹40 / page</option>
+          </select>
+          <input type="number" class="product-select optional-pages-input" id="writingPages" min="1" placeholder="Optional: Enter page count" aria-label="Optional page count" />
+          <button type="button" class="btn btn-sm full-btn" id="addWritingOrderBtn">Add to Cart</button>
+        </div>
+      </div>
+    </article>
+  `;
+
+  productGrid.innerHTML = sheetCardsHtml + extraCardsHtml;
+
   productGrid.querySelectorAll("select[data-price-target]").forEach((sel) => {
     sel.addEventListener("change", () => {
-      const opt = sel.options[sel.selectedIndex];
       const target = document.getElementById(sel.dataset.priceTarget);
+      const opt = sel.options[sel.selectedIndex];
       if (target && opt) target.textContent = `₹${opt.dataset.price}`;
     });
   });
@@ -416,13 +490,14 @@
   });
 
 
-  // Second Layer: Front Page + 12 Sheets, Front Page + 2-Ring Binder, Writing Order
+  // New listings handlers (Front Page + 12 Sheets, 2-Ring Binder, Writing Order w/ variable-charge categories)
   const CUSTOM_FIXED_PRODUCTS = {
     "fp-12": { name: "Front Page with 12 Sheets", aesthetic: "Custom Front Page + 12 A4 Sheets", price: 699 },
     "fp-binder": { name: "Customised Front Page with 2-Ring Binder", aesthetic: "Personalised Cover + 2-Ring Binder", price: 299 }
   };
+  const VARIABLE_CATEGORIES = new Set(["Diagram", "Charts", "Fine Arts", "Other"]);
 
-  document.querySelectorAll("[data-custom-add]").forEach((btn) => {
+  productGrid.querySelectorAll("[data-custom-add]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const p = CUSTOM_FIXED_PRODUCTS[btn.dataset.customAdd];
       if (!p) return;
@@ -442,9 +517,22 @@
   const writingUnitEl = document.getElementById("writingPriceUnit");
   const addWritingBtn = document.getElementById("addWritingOrderBtn");
 
+  function isVariableWritingCategory() {
+    return writingCatEl ? VARIABLE_CATEGORIES.has(writingCatEl.value) : false;
+  }
+
   function updateWritingPreview() {
-    if (!writingGsmEl || !writingPriceEl) return;
-    const rate = Number(writingGsmEl.value || 30);
+    if (!writingPriceEl) return;
+    if (isVariableWritingCategory()) {
+      writingPriceEl.textContent = "Charges vary";
+      if (writingUnitEl) writingUnitEl.textContent = "Confirm on WhatsApp";
+      if (writingGsmEl) writingGsmEl.style.display = "none";
+      if (writingPagesEl) writingPagesEl.style.display = "none";
+      return;
+    }
+    if (writingGsmEl) writingGsmEl.style.display = "";
+    if (writingPagesEl) writingPagesEl.style.display = "";
+    const rate = Number(writingGsmEl ? writingGsmEl.value : 30);
     const pages = parseInt(writingPagesEl && writingPagesEl.value ? writingPagesEl.value : "", 10);
     if (pages > 0) {
       writingPriceEl.textContent = `₹${pages * rate}`;
@@ -455,11 +543,25 @@
     }
   }
 
+  if (writingCatEl) writingCatEl.addEventListener("change", updateWritingPreview);
   if (writingGsmEl) writingGsmEl.addEventListener("change", updateWritingPreview);
   if (writingPagesEl) writingPagesEl.addEventListener("input", updateWritingPreview);
+  updateWritingPreview();
+
   if (addWritingBtn) {
     addWritingBtn.addEventListener("click", () => {
       const cat = writingCatEl ? writingCatEl.value : "Assignment";
+      if (isVariableWritingCategory()) {
+        const key = `writing__${cat}__variable`;
+        const label = `${cat} · Charges vary — confirm on WhatsApp`;
+        const existing = cart.find((item) => item.key === key);
+        if (existing) existing.qty += 1;
+        else cart.push({ key, name: "Writing / Custom Order", aesthetic: label, price: 0, qty: 1 });
+        renderCart();
+        showToast(`Added ${cat} (confirm charges on WhatsApp)`);
+        return;
+      }
+
       const rate = Number(writingGsmEl ? writingGsmEl.value : 30);
       const gsmOpt = writingGsmEl ? writingGsmEl.options[writingGsmEl.selectedIndex] : null;
       const gsmLabel = gsmOpt && gsmOpt.dataset.label ? gsmOpt.dataset.label : `₹${rate}/page`;
@@ -484,6 +586,19 @@
       }
     });
   }
+
+
+  // Returns & Refund Policy Modal
+  const policyModal = document.getElementById("policyModal");
+  const openPolicyBtn = document.getElementById("openPolicyBtn");
+  const openPolicyFromCart = document.getElementById("openPolicyFromCart");
+  const closePolicyBtn = document.getElementById("closePolicyBtn");
+  function openPolicy() { if (policyModal) policyModal.classList.add("open"); }
+  function closePolicy() { if (policyModal) policyModal.classList.remove("open"); }
+  if (openPolicyBtn) openPolicyBtn.addEventListener("click", openPolicy);
+  if (openPolicyFromCart) openPolicyFromCart.addEventListener("click", openPolicy);
+  if (closePolicyBtn) closePolicyBtn.addEventListener("click", closePolicy);
+  if (policyModal) policyModal.addEventListener("click", (e) => { if (e.target === policyModal) closePolicy(); });
 
   loadConfig();
   renderCart();

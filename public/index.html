@@ -139,84 +139,6 @@
             Thicker, sturdy paper designed for markers, brush pens, and project files. <strong>Shipping is confirmed on WhatsApp for all orders.</strong>
           </div>
         </div>
-
-        <div class="custom-listings-wrap" id="customListings">
-          <div class="custom-listings-head">
-            <span class="eyebrow">Custom Sets &amp; Writing Orders</span>
-            <h3>Front pages, binders &amp; <em>writing orders.</em></h3>
-            <p>Add directly to your cart — shipping for all orders is confirmed on WhatsApp.</p>
-          </div>
-
-          <div class="product-grid custom-listings-grid" id="customListingsGrid">
-            <article class="product-card">
-              <div class="product-img-wrap">
-                <img src="/featured-black-sheets.jpg" alt="Front page with 12 decorated A4 sheets" loading="lazy" />
-                <span class="product-tag">Front Page + 12 Sheets</span>
-              </div>
-              <div class="product-body">
-                <h3>Front Page with 12 Sheets</h3>
-                <p>Handcrafted custom front page paired with 12 matching A4 sheets for a complete submission.</p>
-                <div class="price-row">
-                  <span class="price-main">₹699</span>
-                  <span class="price-unit">+ Shipping confirmed on WhatsApp</span>
-                </div>
-                <div class="product-controls">
-                  <button type="button" class="btn btn-sm full-btn" data-custom-add="fp-12">Add to Cart</button>
-                </div>
-              </div>
-            </article>
-
-            <article class="product-card">
-              <div class="product-img-wrap">
-                <img src="/featured-frontpages.jpg" alt="Customised front page with 2-ring binder" loading="lazy" />
-                <span class="product-tag">With 2-Ring Binder</span>
-              </div>
-              <div class="product-body">
-                <h3>Customised Front Page with 2-Ring Binder</h3>
-                <p>Personalised front page cover prepared and fitted neatly with a sturdy 2-ring binder.</p>
-                <div class="price-row">
-                  <span class="price-main">₹299</span>
-                  <span class="price-unit">+ Shipping confirmed on WhatsApp</span>
-                </div>
-                <div class="product-controls">
-                  <button type="button" class="btn btn-sm full-btn" data-custom-add="fp-binder">Add to Cart</button>
-                </div>
-              </div>
-            </article>
-
-            <article class="product-card">
-              <div class="product-img-wrap">
-                <img src="/featured-written-colors.jpg" alt="Handwritten assignment, project file, practical file, diagrams and charts" loading="lazy" />
-                <span class="product-tag">Per-Page Writing</span>
-              </div>
-              <div class="product-body">
-                <h3>Writing Order</h3>
-                <p>Assignments, project &amp; practical files, diagrams, charts, fine arts &amp; more. Writing charges include sheets.</p>
-                <div class="price-row">
-                  <span class="price-main" id="writingPricePreview">₹30 / page</span>
-                  <span class="price-unit" id="writingPriceUnit">+ Shipping confirmed on WhatsApp</span>
-                </div>
-                <div class="product-controls">
-                  <select class="product-select" id="writingCategory" aria-label="Writing order category">
-                    <option value="Assignment">Category: Assignment</option>
-                    <option value="Project File">Category: Project File</option>
-                    <option value="Practical File">Category: Practical File</option>
-                    <option value="Diagram">Category: Diagram</option>
-                    <option value="Charts">Category: Charts</option>
-                    <option value="Fine Arts">Category: Fine Arts</option>
-                    <option value="Other">Category: Other</option>
-                  </select>
-                  <select class="product-select" id="writingGsm" aria-label="Sheet GSM and rate per page">
-                    <option value="30" data-label="100 GSM included (₹30/page)">100 GSM Sheets Included — ₹30 / page</option>
-                    <option value="40" data-label="180 GSM included (₹40/page)">180 GSM Sheets Included — ₹40 / page</option>
-                  </select>
-                  <input type="number" class="product-select optional-pages-input" id="writingPages" min="1" placeholder="Optional: Enter page count" aria-label="Optional page count" />
-                  <button type="button" class="btn btn-sm full-btn" id="addWritingOrderBtn">Add to Cart</button>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -472,7 +394,7 @@
     </div>
     <div class="container footer-bottom">
       <span>© 2026 Assignment With Me</span>
-      <span>Privacy · Terms · Shipping &amp; Returns</span>
+      <span>Privacy · Terms · <button type="button" class="footer-policy-btn" id="openPolicyBtn">Returns &amp; Refund Policy</button></span>
     </div>
   </footer>
 
@@ -501,10 +423,27 @@
           <span>Total</span>
           <span id="cartTotal">₹0</span>
         </div>
+        <p class="cart-policy-note">All orders are custom/handmade — no returns, exchanges, or refunds once confirmed. <button type="button" class="inline-policy-link" id="openPolicyFromCart">Read policy</button></p>
         <button type="button" class="btn full-btn" id="cartWhatsappBtn">Order Cart on WhatsApp ↗</button>
       </div>
     </div>
   </div>
+  </div>
+
+
+  <!-- Returns & Refund Policy Modal -->
+  <div class="modal-backdrop" id="policyModal" role="dialog" aria-modal="true" aria-labelledby="policyTitle">
+    <div class="modal-box policy-modal-box">
+      <div class="policy-modal-head">
+        <h3 id="policyTitle">Returns, Refunds &amp; Cancellation Policy</h3>
+        <button type="button" class="icon-btn" id="closePolicyBtn" aria-label="Close policy">Close ✕</button>
+      </div>
+      <div class="policy-modal-body">
+        <p>Every assignment, front page, and decorated sheet pack from <strong>Assignment With Me</strong> is handmade or customised specifically for your order. Because of the time, effort, and materials involved, <strong>all sales are final — we do not offer returns, exchanges, or refunds once an order is confirmed and work has started.</strong></p>
+        <p><strong>Cancellations:</strong> Requests to cancel or modify an order are only possible <em>before</em> we begin work on it. Once writing, designing, or packing has started, cancellations are not accepted.</p>
+        <p><strong>Shipping:</strong> Shipping charges are confirmed on WhatsApp based on your order size and delivery location before dispatch.</p>
+      </div>
+    </div>
   </div>
 
   <div class="toast" id="toast"></div>

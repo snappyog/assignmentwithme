@@ -748,54 +748,60 @@ footer a:hover { color: var(--wisteria); }
   }
 }
 
-/* Second Layer inside #shop: Custom Front Pages, Binder & Writing Orders */
-.custom-listings-wrap {
-  margin-top: 32px;
-  padding-top: 28px;
-  border-top: 1px dashed rgba(98, 24, 11, 0.22);
+.optional-pages-input::placeholder { color: var(--muted); opacity: 0.85; }
+.optional-pages-input.is-hidden { display: none; }
+
+/* Returns & Refund Policy Modal & Links */
+.footer-policy-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--vanilla);
+  font-size: inherit;
+  font-family: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
 }
-.custom-listings-head {
-  max-width: 680px;
-  margin-bottom: 18px;
+.footer-policy-btn:hover { color: var(--wisteria); }
+.cart-policy-note {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--muted);
+  margin: 10px 0 0;
 }
-.custom-listings-head h3 {
-  font-family: var(--font-serif);
-  font-size: clamp(1.65rem, 2.8vw, 2.15rem);
-  font-weight: 600;
-  margin-top: 6px;
-}
-.custom-listings-head h3 em {
+.inline-policy-link {
+  background: none;
+  border: none;
+  padding: 0;
   color: var(--garnet);
-  font-style: italic;
+  font-size: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
 }
-.custom-listings-head p {
-  color: var(--muted);
-  font-size: 13.5px;
-  margin: 6px 0 0;
+.policy-modal-box {
+  max-width: 540px;
+  padding: 24px 26px;
 }
-.optional-pages-input::placeholder {
-  color: var(--muted);
-  opacity: 0.85;
+.policy-modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
 }
-@media (max-width: 767px) {
-  .custom-listings-wrap {
-    margin-top: 24px;
-    padding-top: 22px;
-  }
-  .custom-listings-grid {
-    display: flex;
-    flex-wrap: nowrap;
-    gap: 14px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    padding: 4px 4px 12px;
-    margin-inline: -4px;
-  }
-  .custom-listings-grid::-webkit-scrollbar { display: none; }
-  .custom-listings-grid .product-card {
-    flex: 0 0 84%;
-    scroll-snap-align: start;
-  }
+.policy-modal-head h3 {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  color: var(--garnet);
 }
+.policy-modal-body {
+  padding-top: 14px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text);
+}
+.policy-modal-body p { margin: 0 0 12px; }
+.policy-modal-body p:last-child { margin-bottom: 0; }
