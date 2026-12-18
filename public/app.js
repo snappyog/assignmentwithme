@@ -367,7 +367,8 @@
   });
 
   // Services
-  document.getElementById("servicesGrid").innerHTML = SERVICES.map(([title, desc, price]) => `
+  const servicesGridEl = document.getElementById("servicesGrid");
+  if (servicesGridEl) servicesGridEl.innerHTML = SERVICES.map(([title, desc, price]) => `
     <div class="service-row">
       <div>
         <h3>${title}</h3>
