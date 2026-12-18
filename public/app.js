@@ -121,57 +121,164 @@
     });
   });
 
-  // Mobile product carousel pagination & arrows
+  // Mobile product carousel — seamless infinite loop with cloned edge cards
+  // Desktop (>= 768px) hides clones via CSS and keeps the exact 3-column grid.
   const prodDotsEl = document.getElementById("prodDots");
   const prodPrevBtn = document.getElementById("prodPrevBtn");
   const prodNextBtn = document.getElementById("prodNextBtn");
-  const productCards = Array.from(productGrid.querySelectorAll(".product-card"));
+  const realProductCards = Array.from(productGrid.querySelectorAll(".product-card"));
+  const totalRealProducts = realProductCards.length;
 
-  if (prodDotsEl && productCards.length) {
-    prodDotsEl.innerHTML = productCards.map((_, idx) =>
+  function isMobileCarousel() {
+    return window.matchMedia("(max-width: 767px)").matches;
+  }
+
+  function wrapIndex(i, len) {
+    return ((i % len) + len) % len;
+  }
+
+  if (prodDotsEl && totalRealProducts > 0) {
+    prodDotsEl.innerHTML = realProductCards.map((_, idx) =>
       `<button type="button" class="carousel-dot ${idx === 0 ? "active" : ""}" data-slide="${idx}" aria-label="Go to product ${idx + 1}"></button>`
     ).join("");
 
     const dotBtns = Array.from(prodDotsEl.querySelectorAll(".carousel-dot"));
-    let activeSlide = 0;
+    let activeSlide = 0; // 0 .. totalRealProducts - 1
+    let scrollSettleTimer = null;
+    let isJumping = false;
 
-    function setActiveDot(idx) {
-      activeSlide = Math.max(0, Math.min(productCards.length - 1, idx));
+    // Clone edge cards once for seamless infinite mobile wrap
+    // DOM order on mobile: [lastClone, real0, real1, ..., real(N-1), firstClone]
+    if (totalRealProducts > 1 && !productGrid.querySelector('[data-clone="true"]')) {
+      const firstClone = realProductCards[0].cloneNode(true);
+      const lastClone = realProductCards[totalRealProducts - 1].cloneNode(true);
+      [firstClone, lastClone].forEach((clone) => {
+        clone.setAttribute("data-clone", "true");
+        clone.setAttribute("aria-hidden", "true");
+        clone.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+        clone.querySelectorAll("button, select, a").forEach((el) => el.setAttribute("tabindex", "-1"));
+      });
+      productGrid.insertBefore(lastClone, realProductCards[0]);
+      productGrid.appendChild(firstClone);
+    }
+
+    function allCards() {
+      return Array.from(productGrid.querySelectorAll(".product-card"));
+    }
+
+    function getVisibleCards() {
+      return isMobileCarousel() ? allCards() : realProductCards;
+    }
+
+    function cardLeft(card) {
+      return card.offsetLeft - productGrid.offsetLeft;
+    }
+
+    function updateDots(realIdx) {
+      activeSlide = wrapIndex(realIdx, totalRealProducts);
       dotBtns.forEach((d, i) => d.classList.toggle("active", i === activeSlide));
     }
 
-    function scrollToSlide(idx) {
-      const clamped = Math.max(0, Math.min(productCards.length - 1, idx));
-      const card = productCards[clamped];
-      if (card) {
-        productGrid.scrollTo({ left: card.offsetLeft - productGrid.offsetLeft, behavior: "smooth" });
-        setActiveDot(clamped);
+    function jumpInstantTo(card) {
+      if (!card) return;
+      isJumping = true;
+      const prevBehavior = productGrid.style.scrollBehavior;
+      productGrid.style.scrollBehavior = "auto";
+      productGrid.scrollLeft = cardLeft(card);
+      productGrid.style.scrollBehavior = prevBehavior;
+      window.requestAnimationFrame(() => { isJumping = false; });
+    }
+
+    function alignToFirstRealIfMobile() {
+      if (!isMobileCarousel() || totalRealProducts < 2) return;
+      jumpInstantTo(realProductCards[activeSlide]);
+    }
+
+    function goToRealSlide(targetIdx) {
+      if (!isMobileCarousel()) {
+        updateDots(targetIdx);
+        return;
       }
+      if (totalRealProducts < 2) {
+        updateDots(0);
+        return;
+      }
+      const wrapped = wrapIndex(targetIdx, totalRealProducts);
+      const cards = allCards();
+      // Special wrap: moving forward past last real -> animate to firstClone (last DOM item)
+      if (activeSlide === totalRealProducts - 1 && targetIdx >= totalRealProducts) {
+        productGrid.scrollTo({ left: cardLeft(cards[cards.length - 1]), behavior: "smooth" });
+        updateDots(0);
+        scheduleSettle();
+        return;
+      }
+      // Special wrap: moving backward before first real -> animate to lastClone (index 0 in DOM)
+      if (activeSlide === 0 && targetIdx < 0) {
+        productGrid.scrollTo({ left: cardLeft(cards[0]), behavior: "smooth" });
+        updateDots(totalRealProducts - 1);
+        scheduleSettle();
+        return;
+      }
+      productGrid.scrollTo({ left: cardLeft(realProductCards[wrapped]), behavior: "smooth" });
+      updateDots(wrapped);
+    }
+
+    function handleScrollSettled() {
+      if (isJumping || !isMobileCarousel() || totalRealProducts < 2) return;
+      const cards = getVisibleCards();
+      const currentLeft = productGrid.scrollLeft;
+      let closestIdx = 0;
+      let bestDist = Infinity;
+      cards.forEach((card, i) => {
+        const dist = Math.abs(cardLeft(card) - currentLeft);
+        if (dist < bestDist) {
+          bestDist = dist;
+          closestIdx = i;
+        }
+      });
+
+      // If landed on leading clone (last product), silently jump to real last product
+      if (closestIdx === 0) {
+        updateDots(totalRealProducts - 1);
+        jumpInstantTo(realProductCards[totalRealProducts - 1]);
+        return;
+      }
+      // If landed on trailing clone (first product), silently jump to real first product
+      if (closestIdx === cards.length - 1) {
+        updateDots(0);
+        jumpInstantTo(realProductCards[0]);
+        return;
+      }
+      updateDots(closestIdx - 1);
+    }
+
+    function scheduleSettle() {
+      window.clearTimeout(scrollSettleTimer);
+      scrollSettleTimer = window.setTimeout(handleScrollSettled, 130);
     }
 
     dotBtns.forEach((btn) => {
-      btn.addEventListener("click", () => scrollToSlide(Number(btn.dataset.slide)));
+      btn.addEventListener("click", () => goToRealSlide(Number(btn.dataset.slide)));
     });
-    if (prodPrevBtn) prodPrevBtn.addEventListener("click", () => scrollToSlide(activeSlide - 1));
-    if (prodNextBtn) prodNextBtn.addEventListener("click", () => scrollToSlide(activeSlide + 1));
+    if (prodPrevBtn) prodPrevBtn.addEventListener("click", () => goToRealSlide(activeSlide - 1));
+    if (prodNextBtn) prodNextBtn.addEventListener("click", () => goToRealSlide(activeSlide + 1));
 
-    let scrollTimer;
     productGrid.addEventListener("scroll", () => {
-      clearTimeout(scrollTimer);
-      scrollTimer = setTimeout(() => {
-        const currentLeft = productGrid.scrollLeft;
-        let closest = 0;
-        let bestDist = Infinity;
-        productCards.forEach((card, i) => {
-          const dist = Math.abs((card.offsetLeft - productGrid.offsetLeft) - currentLeft);
-          if (dist < bestDist) {
-            bestDist = dist;
-            closest = i;
-          }
-        });
-        setActiveDot(closest);
-      }, 60);
+      if (isJumping) return;
+      scheduleSettle();
     }, { passive: true });
+    if ("onscrollend" in window) {
+      productGrid.addEventListener("scrollend", handleScrollSettled, { passive: true });
+    }
+
+    let resizeTimer = null;
+    window.addEventListener("resize", () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(alignToFirstRealIfMobile, 120);
+    }, { passive: true });
+
+    // Start cleanly on the first real product (index 0) on mobile
+    window.requestAnimationFrame(alignToFirstRealIfMobile);
   }
 
     productGrid.querySelectorAll("[data-add-id]").forEach((btn) => {
@@ -306,20 +413,39 @@
   renderCart();
 })();
 
-// Hero 3-Slide Crossfade Slideshow (3.5s interval, pause on hover, respects reduced motion)
+// Hero 4-Slide Infinite Crossfade Slideshow (3.5s interval, swipe, arrows, pause/resume)
 (function initHeroSlideshow() {
   const container = document.getElementById("heroSlideshow");
   if (!container) return;
   const slides = Array.from(container.querySelectorAll(".hero-slide"));
   const dots = Array.from(container.querySelectorAll(".hero-slide-dot"));
-  if (slides.length < 2) return;
+  const prevBtn = document.getElementById("heroPrevBtn");
+  const nextBtn = document.getElementById("heroNextBtn");
+  const total = slides.length;
+  if (total < 2) return;
 
   let current = 0;
   let timer = null;
+  let resumeTimer = null;
+  let isHovered = false;
+  let isTouching = false;
+  let touchStartX = 0;
+  let touchDeltaX = 0;
   const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const INTERVAL_MS = 3500;
+  const RESUME_DELAY_MS = 1800;
+
+  // Pre-decode all slides to prevent blank flicker on first cycle
+  slides.forEach((img) => {
+    if (img.decode) img.decode().catch(() => {});
+  });
+
+  function wrap(idx) {
+    return ((idx % total) + total) % total;
+  }
 
   function showSlide(index) {
-    current = (index + slides.length) % slides.length;
+    current = wrap(index);
     slides.forEach((slide, i) => slide.classList.toggle("is-active", i === current));
     dots.forEach((dot, i) => {
       const active = i === current;
@@ -328,31 +454,86 @@
     });
   }
 
-  function startAuto() {
-    if (reduceMotion || timer) return;
-    timer = window.setInterval(() => showSlide(current + 1), 3500);
-  }
-
   function stopAuto() {
     if (timer) {
       window.clearInterval(timer);
       timer = null;
     }
+    if (resumeTimer) {
+      window.clearTimeout(resumeTimer);
+      resumeTimer = null;
+    }
   }
 
-  dots.forEach((dot) => {
-    dot.addEventListener("click", () => {
-      const idx = Number(dot.dataset.slide || 0);
-      showSlide(idx);
-      stopAuto();
+  function startAuto() {
+    if (reduceMotion || isHovered || isTouching || document.hidden || timer) return;
+    timer = window.setInterval(() => showSlide(current + 1), INTERVAL_MS);
+  }
+
+  function scheduleResume() {
+    stopAuto();
+    if (reduceMotion || isHovered || isTouching || document.hidden) return;
+    resumeTimer = window.setTimeout(() => {
+      resumeTimer = null;
       startAuto();
-    });
+    }, RESUME_DELAY_MS);
+  }
+
+  function navigate(nextIdx) {
+    showSlide(nextIdx);
+    scheduleResume();
+  }
+
+  if (prevBtn) prevBtn.addEventListener("click", () => navigate(current - 1));
+  if (nextBtn) nextBtn.addEventListener("click", () => navigate(current + 1));
+
+  dots.forEach((dot) => {
+    dot.addEventListener("click", () => navigate(Number(dot.dataset.slide || 0)));
   });
 
-  container.addEventListener("mouseenter", stopAuto);
-  container.addEventListener("mouseleave", startAuto);
-  container.addEventListener("touchstart", stopAuto, { passive: true });
-  container.addEventListener("touchend", startAuto, { passive: true });
+  container.addEventListener("mouseenter", () => {
+    isHovered = true;
+    stopAuto();
+  });
+  container.addEventListener("mouseleave", () => {
+    isHovered = false;
+    startAuto();
+  });
+
+  container.addEventListener("touchstart", (e) => {
+    isTouching = true;
+    touchStartX = e.touches[0].clientX;
+    touchDeltaX = 0;
+    stopAuto();
+  }, { passive: true });
+
+  container.addEventListener("touchmove", (e) => {
+    if (!isTouching) return;
+    touchDeltaX = e.touches[0].clientX - touchStartX;
+  }, { passive: true });
+
+  function finishTouch() {
+    if (!isTouching) return;
+    isTouching = false;
+    if (Math.abs(touchDeltaX) > 40) {
+      showSlide(touchDeltaX < 0 ? current + 1 : current - 1);
+    }
+    touchDeltaX = 0;
+    scheduleResume();
+  }
+
+  container.addEventListener("touchend", finishTouch, { passive: true });
+  container.addEventListener("touchcancel", finishTouch, { passive: true });
+
+  container.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") navigate(current - 1);
+    if (e.key === "ArrowRight") navigate(current + 1);
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stopAuto();
+    else startAuto();
+  });
 
   startAuto();
 })();

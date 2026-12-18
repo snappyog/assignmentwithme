@@ -651,3 +651,44 @@ footer a:hover { color: var(--wisteria); }
 @media (max-width: 1024px) {
   .hero-slide-dots { top: 12px; right: 12px; }
 }
+
+/* Hero Slideshow Prev/Next Subtle Arrows */
+.hero-slide-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(216, 200, 170, 0.92);
+  background: rgba(247, 245, 239, 0.84);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: #62180B;
+  font-size: 20px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0.92;
+  transition: background 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+}
+.hero-slide-arrow:hover,
+.hero-slide-arrow:focus-visible {
+  background: #F7F5EF;
+  opacity: 1;
+  transform: translateY(-50%) scale(1.05);
+}
+.hero-slide-arrow.prev { left: 12px; }
+.hero-slide-arrow.next { right: 12px; }
+
+/* Hide mobile infinite-loop cloned cards on desktop 3-column grid */
+.product-card[data-clone="true"] { display: none; }
+@media (max-width: 767px) {
+  .product-card[data-clone="true"] { display: flex; }
+  .hero-slide-arrow { width: 30px; height: 30px; font-size: 18px; }
+  .hero-slide-arrow.prev { left: 8px; }
+  .hero-slide-arrow.next { right: 8px; }
+}
