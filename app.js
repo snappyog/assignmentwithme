@@ -1,719 +1,508 @@
-let config = {
-  instagramUrl: "https://www.instagram.com/assignmentwithmee/",
-  whatsappNumber: "918103900543"
-};
+(() => {
+  let WHATSAPP_NUMBER = "918103900543";
+  let INSTAGRAM_URL = "https://www.instagram.com/assignmentwithmee/";
 
-function waUrl(message = "Hi Assignment With Me! I would like to enquire about an assignment or decorative sheets.") {
-  return `https://wa.me/${config.whatsappNumber}?text=${encodeURIComponent(message)}`;
-}
-
-async function loadConfig() {
-  try {
-    const res = await fetch("/api/config");
-    if (res.ok) config = { ...config, ...(await res.json()) };
-  } catch (_) {}
-
-  ["instagramCta", "instagramFooter"].forEach((id) => {
-    const el = document.getElementById(id);
-    if (el) el.href = config.instagramUrl;
-  });
-
-  ["whatsappFloat", "whatsappFooter", "mobileWhatsapp"].forEach((id) => {
-    const el = document.getElementById(id);
-    if (el) el.href = waUrl();
-  });
-}
-
-/* ---------- 1. Six Assignment Aesthetic Collections ---------- */
-const COLLECTIONS = {
-  botanical: {
-    index: "01 / 06",
-    name: "Botanical Elegance",
-    badge: "Featured Signature",
-    desc: "Calm, editorial Olive Green headings paired with warm Beige borders and crisp Off-White writing space. Crafted for standout academic submissions.",
-    primary: "#68745A",
-    secondary: "#D8C8AA",
-    surface: "#F7F5EF",
-    accent: "#B99A68",
-    palette: [
-      { label: "Olive Green", hex: "#68745A" },
-      { label: "Beige", hex: "#D8C8AA" },
-      { label: "Off-White", hex: "#F7F5EF" }
-    ]
-  },
-  royal: {
-    index: "02 / 06",
-    name: "Royal Elegance",
-    badge: "Curated Collection",
-    desc: "Rich Burgundy titles accented by soft Dusty Pink highlights and crisp Black body hierarchy for a bold, refined academic look.",
-    primary: "#6D2932",
-    secondary: "#D9AEB6",
-    surface: "#FCF8F8",
-    accent: "#292B27",
-    palette: [
-      { label: "Burgundy", hex: "#6D2932" },
-      { label: "Dusty Pink", hex: "#D9AEB6" },
-      { label: "Black", hex: "#292B27" }
-    ]
-  },
-  ocean: {
-    index: "03 / 06",
-    name: "Ocean Blue",
-    badge: "Curated Collection",
-    desc: "Deep Navy Blue headings paired with airy Sky Blue table accents and crisp Black readability—ideal for science and management files.",
-    primary: "#1B3B6F",
-    secondary: "#9BC4E2",
-    surface: "#F6FAFD",
-    accent: "#292B27",
-    palette: [
-      { label: "Navy Blue", hex: "#1B3B6F" },
-      { label: "Sky Blue", hex: "#9BC4E2" },
-      { label: "Black", hex: "#292B27" }
-    ]
-  },
-  lavender: {
-    index: "04 / 06",
-    name: "Lavender Dreams",
-    badge: "Curated Collection",
-    desc: "Graceful Deep Purple titles softened by pastel Lavender highlights and clean Black structure for creative coursework.",
-    primary: "#5E4B8B",
-    secondary: "#D5C8ED",
-    surface: "#FAF8FD",
-    accent: "#292B27",
-    palette: [
-      { label: "Deep Purple", hex: "#5E4B8B" },
-      { label: "Lavender", hex: "#D5C8ED" },
-      { label: "Black", hex: "#292B27" }
-    ]
-  },
-  earthy: {
-    index: "05 / 06",
-    name: "Earthy Tones",
-    badge: "Curated Collection",
-    desc: "Warm Terracotta accents softened with muted Peach highlights and grounded Dark Brown framing for an organic editorial finish.",
-    primary: "#B85D43",
-    secondary: "#EBC3AE",
-    surface: "#FBF6F2",
-    accent: "#4B352A",
-    palette: [
-      { label: "Terracotta", hex: "#B85D43" },
-      { label: "Peach", hex: "#EBC3AE" },
-      { label: "Dark Brown", hex: "#4B352A" }
-    ]
-  },
-  classic: {
-    index: "06 / 06",
-    name: "Classic Luxe",
-    badge: "Curated Collection",
-    desc: "Timeless Black typography refined with Champagne Gold dividers on soft Cream sheets—minimal, authoritative, and clean.",
-    primary: "#1F1F1D",
-    secondary: "#C6A96E",
-    surface: "#FAF6EE",
-    accent: "#C6A96E",
-    palette: [
-      { label: "Black", hex: "#1F1F1D" },
-      { label: "Champagne Gold", hex: "#C6A96E" },
-      { label: "Cream", hex: "#FAF6EE" }
-    ]
-  }
-};
-
-let activeCollectionKey = "botanical";
-
-function renderCollection(key) {
-  const c = COLLECTIONS[key];
-  if (!c) return;
-  activeCollectionKey = key;
-
-  document.getElementById("collectionIndex").textContent = c.index;
-  document.getElementById("collectionBadge").textContent = c.badge;
-  document.getElementById("collectionName").textContent = c.name;
-  document.getElementById("collectionDesc").textContent = c.desc;
-
-  document.getElementById("collectionPalette").innerHTML = c.palette
-    .map((p) => `<span class="palette-chip"><i style="background:${p.hex}"></i>${p.label}</span>`)
-    .join("");
-
-  document.getElementById("sheetPreview").style.background = c.surface;
-  document.getElementById("previewBorder").style.borderColor = c.primary;
-  document.getElementById("previewKicker").style.color = c.primary;
-  document.getElementById("previewKicker").textContent = `${c.name.toUpperCase()}  ·  A4`;
-  document.getElementById("previewHeading").style.color = c.primary;
-  document.getElementById("previewHighlight").style.borderLeftColor = c.primary;
-  document.getElementById("previewHighlight").style.background = `${c.secondary}44`;
-  document.getElementById("previewTableHead").style.background = c.primary;
-  document.getElementById("previewDecor").style.color = c.accent;
-
-  document.querySelectorAll(".swatch-btn").forEach((btn) => {
-    const isActive = btn.dataset.collection === key;
-    btn.classList.toggle("active", isActive);
-    btn.setAttribute("aria-selected", String(isActive));
-  });
-}
-
-document.querySelectorAll(".swatch-btn").forEach((btn) => {
-  btn.addEventListener("click", () => renderCollection(btn.dataset.collection));
-});
-
-document.getElementById("useCollectionBtn")?.addEventListener("click", () => {
-  const select = document.querySelector('[name="collection"]');
-  if (select) select.value = COLLECTIONS[activeCollectionKey].name;
-  document.getElementById("order")?.scrollIntoView({ behavior: "smooth" });
-});
-
-/* ---------- 2. Genuine Ready-to-Write Sheets Catalogue ---------- */
-const PRODUCTS = [
-  { id: "blue-01", color: "blue", title: "Blue & Teal Collection Set", desc: "4 hand-drawn & watercolour designs", img: "/blue-01.png" },
-  { id: "blue-02", color: "blue", title: "Watercolour & Vine", desc: "Teal blobs & botanical leaf vine", img: "/blue-02.png" },
-  { id: "blue-03", color: "blue", title: "Gingham Cloud (Blue)", desc: "Sky blue plaid clouds & stars", img: "/blue-03.png" },
-  { id: "blue-04", color: "blue", title: "Wavy Star Frame", desc: "Minimal teal hand-drawn border", img: "/blue-04.png" },
-  { id: "blue-05", color: "blue", title: "Striped Scallop (Blue)", desc: "Teal top & bottom striped scallop", img: "/blue-05.png" },
-  { id: "green-01", color: "green", title: "Green Collection Set", desc: "3 hand-drawn & watercolour designs", img: "/green-01.png" },
-  { id: "green-02", color: "green", title: "Gingham Cloud (Green)", desc: "Sage green plaid cloud & stars", img: "/green-02.png" },
-  { id: "green-03", color: "green", title: "Striped Scallop (Green)", desc: "Sage striped scallops & stars", img: "/green-03.png" },
-  { id: "green-04", color: "green", title: "Wavy Dot Frame", desc: "Leaf green waves & paint drops", img: "/green-04.png" },
-  { id: "yellow-01", color: "yellow", title: "Yellow & Floral Set", desc: "5 sunny & botanical designs", img: "/yellow-01.png" },
-  { id: "yellow-02", color: "yellow", title: "Striped Wave", desc: "Sunny yellow vertical stripes & dots", img: "/yellow-02.png" },
-  { id: "yellow-03", color: "yellow", title: "Scallop Cloud Frame", desc: "Sunny yellow scalloped cloud border", img: "/yellow-03.png" },
-  { id: "yellow-04", color: "yellow", title: "Gingham Cloud (Yellow)", desc: "Sunny plaid organic clouds & stars", img: "/yellow-04.png" },
-  { id: "yellow-05", color: "yellow", title: "Botanical Swirl", desc: "Yellow spirals & leafy branches", img: "/yellow-05.png" },
-  { id: "yellow-06", color: "yellow", title: "Floral Dashed Frame", desc: "Marigold blooms & sky dashed line", img: "/yellow-06.png" }
-];
-
-let selectedShopFilter = "all";
-let selectedGsm = "80 GSM";
-let selectedUnitPrice = 25;
-
-function renderProducts() {
-  const grid = document.getElementById("productGrid");
-  if (!grid) return;
-
-  const visible = selectedShopFilter === "all"
-    ? PRODUCTS
-    : PRODUCTS.filter((p) => p.color === selectedShopFilter);
-
-  grid.innerHTML = visible
-    .map((p) => `
-      <article class="product-card">
-        <div class="product-img" data-product-id="${p.id}">
-          <img src="${p.img}" alt="${p.title}" loading="lazy">
-        </div>
-        <div class="product-body">
-          <span class="product-cat">${p.color} · ${selectedGsm}</span>
-          <h3>${p.title}</h3>
-          <p>${p.desc}</p>
-          <div class="product-foot">
-            <span class="product-price">₹${selectedUnitPrice}</span>
-            <button class="add-cart-btn" type="button" data-add-id="${p.id}">Add to Bag</button>
-          </div>
-        </div>
-      </article>
-    `)
-    .join("");
-
-  grid.querySelectorAll(".product-img[data-product-id]").forEach((el) => {
-    el.addEventListener("click", () => openProductModal(el.dataset.productId));
-  });
-  grid.querySelectorAll("[data-add-id]").forEach((btn) => {
-    btn.addEventListener("click", () => addToCart(btn.dataset.addId));
-  });
-}
-
-document.querySelectorAll("[data-shop-filter]").forEach((tab) => {
-  tab.addEventListener("click", () => {
-    selectedShopFilter = tab.dataset.shopFilter;
-    document.querySelectorAll("[data-shop-filter]").forEach((t) => {
-      const active = t === tab;
-      t.classList.toggle("active", active);
-      t.setAttribute("aria-selected", String(active));
-    });
-    renderProducts();
-  });
-});
-
-document.querySelectorAll(".gsm-btn").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    selectedGsm = btn.dataset.gsm;
-    selectedUnitPrice = Number(btn.dataset.price);
-    document.querySelectorAll(".gsm-btn").forEach((b) => b.classList.toggle("active", b === btn));
-    renderProducts();
-  });
-});
-
-/* ---------- 3. Shopping Cart Drawer ---------- */
-let cart = [];
-
-function getCartSubtotal() {
-  return cart.reduce((sum, i) => sum + i.qty * i.price, 0);
-}
-
-function addToCart(productId) {
-  const product = PRODUCTS.find((p) => p.id === productId);
-  if (!product) return;
-
-  const key = `${product.id}_${selectedGsm}`;
-  const existing = cart.find((item) => item.key === key);
-  if (existing) existing.qty += 1;
-  else {
-    cart.push({
-      key,
-      title: product.title,
-      img: product.img,
-      gsm: selectedGsm,
-      price: selectedUnitPrice,
-      qty: 1
-    });
-  }
-  updateCartUI();
-  openCart(true);
-}
-
-function updateCartUI() {
-  const countEl = document.getElementById("cartCount");
-  const itemsEl = document.getElementById("cartItems");
-  const subtotalEl = document.getElementById("cartSubtotal");
-
-  const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
-  const subtotal = getCartSubtotal();
-
-  if (countEl) countEl.textContent = String(totalQty);
-  if (subtotalEl) subtotalEl.textContent = `₹${subtotal}`;
-
-  if (!itemsEl) return;
-  if (cart.length === 0) {
-    itemsEl.innerHTML = `<p class="cart-empty">Your bag is currently empty. Add ready-to-write decorative sheets from the Shop below.</p>`;
-    return;
-  }
-
-  itemsEl.innerHTML = cart
-    .map((item) => `
-      <div class="cart-item">
-        <img src="${item.img}" alt="${item.title}">
-        <div>
-          <strong>${item.title}</strong>
-          <small>${item.gsm} · ₹${item.price}</small>
-          <div class="qty-row">
-            <button class="qty-btn" type="button" data-qty="${item.key}" data-delta="-1">−</button>
-            <span>${item.qty}</span>
-            <button class="qty-btn" type="button" data-qty="${item.key}" data-delta="1">+</button>
-          </div>
-        </div>
-        <button class="cart-remove" type="button" data-remove="${item.key}" aria-label="Remove">&times;</button>
-      </div>
-    `)
-    .join("");
-
-  itemsEl.querySelectorAll("[data-qty]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const target = cart.find((i) => i.key === btn.dataset.qty);
-      if (!target) return;
-      target.qty += Number(btn.dataset.delta);
-      if (target.qty <= 0) cart = cart.filter((i) => i.key !== target.key);
-      updateCartUI();
-    });
-  });
-
-  itemsEl.querySelectorAll("[data-remove]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      cart = cart.filter((i) => i.key !== btn.dataset.remove);
-      updateCartUI();
-    });
-  });
-}
-
-function openCart(show) {
-  const drawer = document.getElementById("cartDrawer");
-  const backdrop = document.getElementById("cartBackdrop");
-  drawer?.classList.toggle("open", show);
-  backdrop?.classList.toggle("open", show);
-  drawer?.setAttribute("aria-hidden", String(!show));
-}
-
-document.getElementById("cartToggle")?.addEventListener("click", () => openCart(true));
-document.getElementById("cartClose")?.addEventListener("click", () => openCart(false));
-document.getElementById("cartBackdrop")?.addEventListener("click", () => openCart(false));
-
-document.getElementById("cartWhatsappCheckout")?.addEventListener("click", () => {
-  if (cart.length === 0) return;
-  const subtotal = getCartSubtotal();
-  const lines = ["Hi Assignment With Me!", "", "*Ready-to-Write Sheets Order*"];
-  cart.forEach((i) => lines.push(`• ${i.title} (${i.gsm}) × ${i.qty} = ₹${i.qty * i.price}`));
-  lines.push("", `Estimated Subtotal: ₹${subtotal}`, "Please confirm shipping charges and payment details.");
-  window.open(waUrl(lines.join("\n")), "_blank", "noopener,noreferrer");
-});
-
-/* ---------- 4. Lightbox ---------- */
-const lightbox = document.getElementById("lightbox");
-const lightboxImg = document.getElementById("lightboxImg");
-const lightboxCaption = document.getElementById("lightboxCaption");
-
-function bindLightboxTriggers() {
-  document.querySelectorAll("[data-lightbox]").forEach((el) => {
-    el.addEventListener("click", () => {
-      lightboxImg.src = el.dataset.lightbox;
-      lightboxCaption.textContent = el.dataset.caption || "";
-      lightbox.classList.add("open");
-      lightbox.setAttribute("aria-hidden", "false");
-    });
-  });
-}
-
-function closeLightbox() {
-  lightbox?.classList.remove("open");
-  lightbox?.setAttribute("aria-hidden", "true");
-}
-
-document.getElementById("lightboxClose")?.addEventListener("click", closeLightbox);
-lightbox?.addEventListener("click", (e) => {
-  if (e.target === lightbox) closeLightbox();
-});
-
-/* ---------- 5. Product Detail Quick-View Modal ---------- */
-let pmCurrentProduct = null;
-let pmGsm = "80 GSM";
-let pmUnitPrice = 25;
-let pmQty = 1;
-
-function openProductModal(productId) {
-  const p = PRODUCTS.find((item) => item.id === productId);
-  if (!p) return;
-  pmCurrentProduct = p;
-  pmGsm = selectedGsm;
-  pmUnitPrice = selectedUnitPrice;
-  pmQty = 1;
-
-  document.getElementById("pmImg").src = p.img;
-  document.getElementById("pmImg").alt = p.title;
-  document.getElementById("pmCategory").textContent = `${p.color.toUpperCase()} · READY-TO-WRITE SHEET`;
-  document.getElementById("pmTitle").textContent = p.title;
-  document.getElementById("pmDesc").textContent = p.desc;
-  document.getElementById("pmFrontPage").checked = false;
-  document.getElementById("pmQtyVal").textContent = "1";
-
-  document.querySelectorAll(".pm-opt").forEach((btn) => {
-    btn.classList.toggle("active", btn.dataset.pmGsm === pmGsm);
-  });
-
-  updatePmPrice();
-  const backdrop = document.getElementById("productModalBackdrop");
-  backdrop?.classList.add("open");
-  backdrop?.setAttribute("aria-hidden", "false");
-}
-
-function updatePmPrice() {
-  const frontPageAdd = document.getElementById("pmFrontPage")?.checked ? 300 : 0;
-  const total = (pmUnitPrice * pmQty) + frontPageAdd;
-  document.getElementById("pmPrice").innerHTML = `₹${pmUnitPrice} <small>/ sheet</small>`;
-  document.getElementById("pmAddToCartBtn").textContent = `Add to Bag — ₹${total}`;
-}
-
-function closeProductModal() {
-  const backdrop = document.getElementById("productModalBackdrop");
-  backdrop?.classList.remove("open");
-  backdrop?.setAttribute("aria-hidden", "true");
-}
-
-document.getElementById("pmClose")?.addEventListener("click", closeProductModal);
-document.getElementById("productModalBackdrop")?.addEventListener("click", (e) => {
-  if (e.target.id === "productModalBackdrop") closeProductModal();
-});
-
-document.querySelectorAll(".pm-opt").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    pmGsm = btn.dataset.pmGsm;
-    pmUnitPrice = Number(btn.dataset.pmPrice);
-    document.querySelectorAll(".pm-opt").forEach((b) => b.classList.toggle("active", b === btn));
-    updatePmPrice();
-  });
-});
-
-document.getElementById("pmFrontPage")?.addEventListener("change", updatePmPrice);
-document.getElementById("pmQtyMinus")?.addEventListener("click", () => {
-  pmQty = Math.max(1, pmQty - 1);
-  document.getElementById("pmQtyVal").textContent = String(pmQty);
-  updatePmPrice();
-});
-document.getElementById("pmQtyPlus")?.addEventListener("click", () => {
-  pmQty += 1;
-  document.getElementById("pmQtyVal").textContent = String(pmQty);
-  updatePmPrice();
-});
-
-document.getElementById("pmAddToCartBtn")?.addEventListener("click", () => {
-  if (!pmCurrentProduct) return;
-  const size = document.getElementById("pmSize")?.value || "A4";
-  const addFrontPage = document.getElementById("pmFrontPage")?.checked;
-
-  const key = `${pmCurrentProduct.id}_${pmGsm}_${size}`;
-  const existing = cart.find((i) => i.key === key);
-  if (existing) existing.qty += pmQty;
-  else {
-    cart.push({
-      key,
-      title: `${pmCurrentProduct.title} (${size})`,
-      img: pmCurrentProduct.img,
-      gsm: pmGsm,
-      price: pmUnitPrice,
-      qty: pmQty
-    });
-  }
-
-  if (addFrontPage) {
-    const fpKey = `frontpage_${pmCurrentProduct.id}`;
-    const existingFp = cart.find((i) => i.key === fpKey);
-    if (existingFp) existingFp.qty += 1;
-    else {
-      cart.push({
-        key: fpKey,
-        title: `Custom Front Page — ${pmCurrentProduct.title}`,
-        img: pmCurrentProduct.img,
-        gsm: "Custom Design",
-        price: 300,
-        qty: 1
-      });
+  const COLLECTIONS = [
+    {
+      id: "garnet-wisteria",
+      index: "01 / 07",
+      name: "Garnet & Wisteria",
+      bgWord: "GARNET",
+      featured: true,
+      desc: "A bold yet playful stationery palette combining deep Dark Garnet headings, airy Wisteria Blue frames, and warm Vanilla Custard highlights.",
+      primary: "#62180B",
+      secondary: "#9CADF2",
+      canvas: "#FDF9EE",
+      text: "#2B1814",
+      accent: "#62180B",
+      swatches: [["Dark Garnet", "#62180B"], ["Wisteria Blue", "#9CADF2"], ["Vanilla Custard", "#FCE6AA"]],
+      headLabel: "Dark Garnet serif",
+      paperLabel: "Vanilla tint + Wisteria border"
+    },
+    {
+      id: "botanical",
+      index: "02 / 07",
+      name: "Botanical Elegance",
+      bgWord: "BOTANICAL",
+      featured: false,
+      desc: "Calm, organic aesthetic combining olive green typography, beige framing, and breathable off-white pages.",
+      primary: "#68745A",
+      secondary: "#D8C8AA",
+      canvas: "#F7F5EF",
+      text: "#292B27",
+      accent: "#B99A68",
+      swatches: [["Olive Green", "#68745A"], ["Beige", "#D8C8AA"], ["Off-White", "#F7F5EF"]],
+      headLabel: "Olive Green serif",
+      paperLabel: "Off-White + Beige border"
+    },
+    {
+      id: "royal",
+      index: "03 / 07",
+      name: "Royal Elegance",
+      bgWord: "ROYAL",
+      featured: false,
+      desc: "Rich burgundy headings balanced with soft dusty pink highlights and crisp black ink.",
+      primary: "#6D2337",
+      secondary: "#D8AEB7",
+      canvas: "#FAF5F6",
+      text: "#1F1E1E",
+      accent: "#6D2337",
+      swatches: [["Burgundy", "#6D2337"], ["Dusty Pink", "#D8AEB7"], ["Black", "#1F1E1E"]],
+      headLabel: "Burgundy serif",
+      paperLabel: "Soft cream + Dusty Pink accent"
+    },
+    {
+      id: "ocean",
+      index: "04 / 07",
+      name: "Ocean Blue",
+      bgWord: "OCEAN",
+      featured: false,
+      desc: "Structured navy headings with airy sky blue diagrams and clear black body text.",
+      primary: "#1E3557",
+      secondary: "#8FB6D9",
+      canvas: "#F4F8FB",
+      text: "#1D2228",
+      accent: "#1E3557",
+      swatches: [["Navy Blue", "#1E3557"], ["Sky Blue", "#8FB6D9"], ["Black", "#1D2228"]],
+      headLabel: "Navy Blue serif",
+      paperLabel: "Cool white + Sky Blue rules"
+    },
+    {
+      id: "lavender",
+      index: "05 / 07",
+      name: "Lavender Dreams",
+      bgWord: "LAVENDER",
+      featured: false,
+      desc: "Poised deep purple headings paired with gentle lavender borders and clean black text.",
+      primary: "#4F3869",
+      secondary: "#C6B7DD",
+      canvas: "#F8F5FB",
+      text: "#211E24",
+      accent: "#4F3869",
+      swatches: [["Deep Purple", "#4F3869"], ["Lavender", "#C6B7DD"], ["Black", "#211E24"]],
+      headLabel: "Deep Purple serif",
+      paperLabel: "Mist white + Lavender border"
+    },
+    {
+      id: "earthy",
+      index: "06 / 07",
+      name: "Earthy Tones",
+      bgWord: "EARTHY",
+      featured: false,
+      desc: "Warm terracotta titles, soft peach highlights, and dark brown outlines for cozy handmade work.",
+      primary: "#A95C42",
+      secondary: "#E6BFA5",
+      canvas: "#FAF4EE",
+      text: "#3C2B23",
+      accent: "#A95C42",
+      swatches: [["Terracotta", "#A95C42"], ["Peach", "#E6BFA5"], ["Dark Brown", "#3C2B23"]],
+      headLabel: "Terracotta serif",
+      paperLabel: "Warm cream + Peach frame"
+    },
+    {
+      id: "classic",
+      index: "07 / 07",
+      name: "Classic Luxe",
+      bgWord: "CLASSIC",
+      featured: false,
+      desc: "Timeless black typography accented with champagne gold borders over warm cream paper.",
+      primary: "#1E1D1B",
+      secondary: "#C5A56A",
+      canvas: "#F5EFE4",
+      text: "#1E1D1B",
+      accent: "#C5A56A",
+      swatches: [["Black", "#1E1D1B"], ["Champagne Gold", "#C5A56A"], ["Cream", "#F5EFE4"]],
+      headLabel: "Black serif",
+      paperLabel: "Cream + Champagne Gold rule"
     }
-  }
-
-  updateCartUI();
-  closeProductModal();
-  openCart(true);
-});
-
-/* ---------- 6. Checkout & Razorpay Payment Flow ---------- */
-function openCheckoutModal() {
-  if (cart.length === 0) return;
-  openCart(false);
-
-  const subtotal = getCartSubtotal();
-  document.getElementById("coSummary").innerHTML = cart
-    .map((i) => `<div class="co-summary-row"><span>${i.title} (${i.gsm}) × ${i.qty}</span><strong>₹${i.qty * i.price}</strong></div>`)
-    .join("");
-  document.getElementById("coSubtotal").textContent = `₹${subtotal}`;
-  document.getElementById("coTotal").textContent = `₹${subtotal}`;
-  document.getElementById("coStatus").textContent = "";
-  document.getElementById("checkoutFormView").style.display = "block";
-  document.getElementById("checkoutSuccessView").style.display = "none";
-
-  const backdrop = document.getElementById("checkoutModalBackdrop");
-  backdrop?.classList.add("open");
-  backdrop?.setAttribute("aria-hidden", "false");
-}
-
-function closeCheckoutModal() {
-  const backdrop = document.getElementById("checkoutModalBackdrop");
-  backdrop?.classList.remove("open");
-  backdrop?.setAttribute("aria-hidden", "true");
-}
-
-document.getElementById("openCheckoutBtn")?.addEventListener("click", openCheckoutModal);
-document.getElementById("coClose")?.addEventListener("click", closeCheckoutModal);
-document.getElementById("coDoneBtn")?.addEventListener("click", closeCheckoutModal);
-document.getElementById("checkoutModalBackdrop")?.addEventListener("click", (e) => {
-  if (e.target.id === "checkoutModalBackdrop") closeCheckoutModal();
-});
-
-function showOrderConfirmation({ ref, paymentId, statusLabel, customer, total }) {
-  const lines = [
-    `Hi Assignment With Me!`,
-    ``,
-    `*Shop Order (${ref})*`,
-    `Payment: ${statusLabel}${paymentId ? ` (${paymentId})` : ""}`,
-    `Name: ${customer.name}`,
-    `Phone: ${customer.phone}`,
-    `Address: ${customer.address}, ${customer.cityState} - ${customer.pincode}`,
-    ``,
-    ...cart.map((i) => `• ${i.title} (${i.gsm}) × ${i.qty} = ₹${i.qty * i.price}`),
-    ``,
-    `Total: ₹${total}`
   ];
 
-  document.getElementById("coSuccessText").textContent = paymentId
-    ? "Your payment has been verified. Save your reference below or message us on WhatsApp for dispatch updates."
-    : "Your order brief is ready. Tap below to confirm payment & dispatch on WhatsApp.";
+  const SHIPPING_FEE = 99;
+  const GSM_OPTIONS = [
+    { id: "100gsm", label: "100 GSM · 20 Sheets", price: 299 },
+    { id: "180gsm", label: "180 GSM · 20 Sheets", price: 399 }
+  ];
 
-  document.getElementById("coRefCard").innerHTML = `
-    <div><strong>Order Reference:</strong> ${ref}</div>
-    <div><strong>Status:</strong> ${statusLabel}</div>
-    ${paymentId ? `<div><strong>Payment ID:</strong> ${paymentId}</div>` : ""}
-    <div><strong>Total Amount:</strong> ₹${total}</div>
-    <div><strong>Deliver To:</strong> ${customer.cityState} (${customer.pincode})</div>
-  `;
+  const PRODUCTS = [
+    {
+      id: "blue-teal",
+      name: "Blue & Teal Designs",
+      tag: "20 Sheets Pack",
+      desc: "Hand-decorated blank-center A4 border sheets in blue and teal themes.",
+      img: "/blue-01.png"
+    },
+    {
+      id: "green-designs",
+      name: "Green Designs",
+      tag: "20 Sheets Pack",
+      desc: "Hand-decorated blank-center A4 border sheets in soft botanical green themes.",
+      img: "/green-01.png"
+    },
+    {
+      id: "yellow-designs",
+      name: "Yellow Designs",
+      tag: "20 Sheets Pack",
+      desc: "Hand-decorated blank-center A4 border sheets in warm yellow themes.",
+      img: "/yellow-01.png"
+    }
+  ];
 
-  document.getElementById("coSuccessWa").href = waUrl(lines.join("\n"));
-  document.getElementById("checkoutFormView").style.display = "none";
-  document.getElementById("checkoutSuccessView").style.display = "block";
-  cart = [];
-  updateCartUI();
-}
+  const SERVICES = [
+    ["Handwritten Assignments", "Neat, consistent handwriting tailored to your chosen colour aesthetic.", "Custom Quote"],
+    ["College & School Projects", "Complete academic project files with structured content and layout.", "Custom Quote"],
+    ["Practical Files", "Cleanly organised lab/practical records with crisp margins and indexing.", "Custom Quote"],
+    ["Project Reports", "Formatted academic or business reports built for readability.", "Custom Quote"],
+    ["Creative Front Pages", "Individually designed cover pages with borders and lettering.", "₹300 each"],
+    ["Charts, Diagrams & Tables", "Flowcharts, labelled diagrams, and tidy reference tables.", "Custom Quote"],
+    ["Formatting & Content Prep", "Our content team can prepare topic material if you don't have notes yet.", "Custom Quote"],
+    ["Custom Assignment Making", "End-to-end creation based on your deadline, subject, and page count.", "Custom Quote"],
+    ["PPTs & Presentations", "Minimal, presentation-ready slide decks matching your assignment theme.", "Custom Quote"],
+    ["Ready-to-Write Sheets", "Pre-decorated blank-center A4 sheets shipped directly to you.", "From ₹299 / 20 sheets"]
+  ];
 
-document.getElementById("checkoutForm")?.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const statusEl = document.getElementById("coStatus");
-  const payBtn = document.getElementById("coPayBtn");
-  const customer = Object.fromEntries(new FormData(e.target).entries());
-  const total = getCartSubtotal();
-  const ref = `AWM-SHOP-${Math.floor(100000 + Math.random() * 900000)}`;
+  const PORTFOLIO = [
+    { title: "Blue Border 01", cat: "blue", label: "Blue & Teal", img: "/blue-01.png" },
+    { title: "Blue Border 02", cat: "blue", label: "Blue & Teal", img: "/blue-02.png" },
+    { title: "Blue Border 03", cat: "blue", label: "Blue & Teal", img: "/blue-03.png" },
+    { title: "Blue Border 04", cat: "blue", label: "Blue & Teal", img: "/blue-04.png" },
+    { title: "Blue Border 05", cat: "blue", label: "Blue & Teal", img: "/blue-05.png" },
+    { title: "Green Border 01", cat: "green", label: "Green", img: "/green-01.png" },
+    { title: "Green Border 02", cat: "green", label: "Green", img: "/green-02.png" },
+    { title: "Green Border 03", cat: "green", label: "Green", img: "/green-03.png" },
+    { title: "Green Border 04", cat: "green", label: "Green", img: "/green-04.png" },
+    { title: "Yellow Border 01", cat: "yellow", label: "Yellow", img: "/yellow-01.png" },
+    { title: "Yellow Border 02", cat: "yellow", label: "Yellow", img: "/yellow-02.png" },
+    { title: "Yellow Border 03", cat: "yellow", label: "Yellow", img: "/yellow-03.png" },
+    { title: "Yellow Border 04", cat: "yellow", label: "Yellow", img: "/yellow-04.png" },
+    { title: "Yellow Border 05", cat: "yellow", label: "Yellow", img: "/yellow-05.png" },
+    { title: "Yellow Border 06", cat: "yellow", label: "Yellow", img: "/yellow-06.png" }
+  ];
 
-  if (!config.razorpayKeyId || typeof window.Razorpay === "undefined") {
-    showOrderConfirmation({
-      ref,
-      paymentId: "",
-      statusLabel: "Awaiting WhatsApp Confirmation",
-      customer,
-      total
-    });
-    return;
+  let activeCollection = COLLECTIONS[0];
+  let cart = [];
+  let currentLightboxTitle = "";
+
+  // Load config from Express backend (/api/config) when available
+  async function loadConfig() {
+    try {
+      const res = await fetch("/api/config");
+      if (!res.ok) return;
+      const cfg = await res.json();
+      if (cfg.whatsappNumber) WHATSAPP_NUMBER = cfg.whatsappNumber;
+      if (cfg.instagramUrl) INSTAGRAM_URL = cfg.instagramUrl;
+      ["instagramTop", "instagramWork", "instagramFooter"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.href = INSTAGRAM_URL;
+      });
+      ["whatsappFooter", "whatsappFloat", "heroWhatsapp"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.href = `https://wa.me/${WHATSAPP_NUMBER}`;
+      });
+    } catch {
+      // Safe fallback to verified defaults
+    }
   }
 
-  try {
-    payBtn.disabled = true;
-    statusEl.textContent = "Creating secure Razorpay order...";
+  const header = document.getElementById("siteHeader");
+  window.addEventListener("scroll", () => {
+    header.classList.toggle("scrolled", window.scrollY > 12);
+  });
 
-    const orderRes = await fetch("/api/create-order", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ amount: total, customer: { ...customer, service: "Ready-to-Write Sheets" } })
+  const menuToggle = document.getElementById("menuToggle");
+  const mobileMenu = document.getElementById("mobileMenu");
+  menuToggle.addEventListener("click", () => mobileMenu.classList.toggle("open"));
+  mobileMenu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => mobileMenu.classList.remove("open")));
+
+  const toastEl = document.getElementById("toast");
+  let toastTimer;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+  }
+
+  // Render 7 Aesthetic Collections
+  const colPills = document.getElementById("collectionPills");
+  function renderCollection(col) {
+    activeCollection = col;
+    const showcase = document.getElementById("collectionShowcase");
+    showcase.style.background = `linear-gradient(135deg, ${col.canvas} 0%, ${col.secondary}35 100%)`;
+    showcase.style.borderColor = `${col.primary}38`;
+
+    const bgWord = document.getElementById("colBgWord");
+    bgWord.textContent = col.bgWord;
+    bgWord.style.color = col.primary;
+
+    document.getElementById("colIndex").textContent = col.index;
+    document.getElementById("colIndexWrap").style.color = col.primary;
+    const badge = document.getElementById("colBadge");
+    badge.style.display = col.featured ? "inline-block" : "none";
+    badge.style.background = col.primary;
+    badge.style.color = "#FFFFFF";
+
+    document.getElementById("colTitle").textContent = col.name;
+    document.getElementById("colDesc").textContent = col.desc;
+
+    document.getElementById("colSwatches").innerHTML = col.swatches.map(([label, hex]) =>
+      `<span class="swatch-chip"><span class="swatch-dot" style="background:${hex}"></span>${label}</span>`
+    ).join("");
+
+    const preview = document.getElementById("sheetPreview");
+    preview.style.background = col.canvas;
+    const inner = document.getElementById("sheetInner");
+    inner.style.border = `1.5px solid ${col.secondary}`;
+    inner.style.color = col.text;
+    inner.querySelectorAll(".sheet-corner").forEach((c) => { c.style.borderColor = col.primary; });
+    document.getElementById("sheetKicker").style.color = col.accent;
+    document.getElementById("sheetHeading").style.color = col.primary;
+    const sub = document.getElementById("sheetSub");
+    sub.style.color = col.primary;
+    sub.style.borderColor = col.secondary;
+    const hi = document.getElementById("sheetHighlight");
+    hi.style.borderColor = col.primary;
+    hi.style.background = `${col.secondary}38`;
+    inner.querySelectorAll(".sheet-flow-node").forEach((n) => {
+      n.style.borderColor = col.primary;
+      n.style.color = col.primary;
+      n.style.background = `${col.secondary}26`;
     });
-    const order = await orderRes.json();
+    inner.querySelectorAll("#sheetTable th").forEach((th) => {
+      th.style.background = `${col.primary}18`;
+      th.style.color = col.primary;
+    });
+    document.getElementById("tblHead").textContent = col.headLabel;
+    document.getElementById("tblPaper").textContent = col.paperLabel;
 
-    if (!orderRes.ok || !order.id) {
-      throw new Error(order.error || "Could not create payment order.");
+    colPills.innerHTML = COLLECTIONS.map((item) => `
+      <button type="button" class="collection-pill ${item.id === col.id ? "active" : ""}"
+        data-col-id="${item.id}"
+        style="${item.id === col.id ? `background:${item.primary};` : ""}">
+        <span class="swatch-dot" style="background:${item.primary};width:10px;height:10px;"></span>
+        ${item.name}
+      </button>
+    `).join("");
+
+    colPills.querySelectorAll(".collection-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const found = COLLECTIONS.find((x) => x.id === btn.dataset.colId);
+        if (found) renderCollection(found);
+      });
+    });
+  }
+
+  document.getElementById("useAestheticBtn").addEventListener("click", () => {
+    document.getElementById("custAesthetic").value = activeCollection.name;
+    document.getElementById("order").scrollIntoView({ behavior: "smooth" });
+    showToast(`Selected "${activeCollection.name}" for your enquiry`);
+  });
+
+  // Render Products (Blue & Teal, Green, Yellow — 100 GSM ₹299 / 180 GSM ₹399)
+  const productGrid = document.getElementById("productGrid");
+  productGrid.innerHTML = PRODUCTS.map((p) => `
+    <article class="product-card">
+      <div class="product-img-wrap">
+        <img src="${p.img}" alt="${p.name}" loading="lazy" />
+        <span class="product-tag">${p.tag}</span>
+      </div>
+      <div class="product-body">
+        <h3>${p.name}</h3>
+        <p>${p.desc}</p>
+        <div class="price-row">
+          <span class="price-main" id="price-${p.id}">₹299</span>
+          <span class="price-unit">+ ₹99 shipping</span>
+        </div>
+        <div class="product-controls">
+          <select class="product-select" id="gsm-${p.id}" data-price-target="price-${p.id}" aria-label="Choose GSM for ${p.name}">
+            ${GSM_OPTIONS.map((g) => `<option value="${g.id}" data-price="${g.price}">${g.label} — ₹${g.price}</option>`).join("")}
+          </select>
+          <button type="button" class="btn btn-sm" data-add-id="${p.id}">Add to Cart</button>
+        </div>
+      </div>
+    </article>
+  `).join("");
+
+  productGrid.querySelectorAll("select[data-price-target]").forEach((sel) => {
+    sel.addEventListener("change", () => {
+      const opt = sel.options[sel.selectedIndex];
+      const target = document.getElementById(sel.dataset.priceTarget);
+      if (target && opt) target.textContent = `₹${opt.dataset.price}`;
+    });
+  });
+
+  productGrid.querySelectorAll("[data-add-id]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const prod = PRODUCTS.find((x) => x.id === btn.dataset.addId);
+      const sel = document.getElementById(`gsm-${prod.id}`);
+      const gsmObj = GSM_OPTIONS.find((g) => g.id === sel.value) || GSM_OPTIONS[0];
+      const key = `${prod.id}__${gsmObj.id}`;
+      const existing = cart.find((item) => item.key === key);
+      if (existing) existing.qty += 1;
+      else cart.push({ key, name: prod.name, aesthetic: gsmObj.label, price: gsmObj.price, qty: 1 });
+      renderCart();
+      showToast(`Added ${prod.name} (${gsmObj.label})`);
+    });
+  });
+
+  // Cart Drawer
+  const cartBackdrop = document.getElementById("cartBackdrop");
+  const cartItemsEl = document.getElementById("cartItems");
+  const cartCountEl = document.getElementById("cartCount");
+  const cartSubtotalEl = document.getElementById("cartSubtotal");
+
+  const cartShippingEl = document.getElementById("cartShipping");
+  const cartTotalEl = document.getElementById("cartTotal");
+
+  function renderCart() {
+    const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+    const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    const shipping = cart.length ? SHIPPING_FEE : 0;
+    const total = subtotal + shipping;
+    cartCountEl.textContent = String(totalQty);
+    cartSubtotalEl.textContent = `₹${subtotal}`;
+    if (cartShippingEl) cartShippingEl.textContent = `₹${shipping}`;
+    if (cartTotalEl) cartTotalEl.textContent = `₹${total}`;
+
+    if (!cart.length) {
+      cartItemsEl.innerHTML = `<p class="muted-text" style="text-align:center;margin-top:40px;">Your cart is empty.</p>`;
+      return;
     }
 
-    const rzp = new window.Razorpay({
-      key: config.razorpayKeyId,
-      amount: order.amount,
-      currency: order.currency,
-      name: "Assignment With Me",
-      description: `Order ${ref}`,
-      order_id: order.id,
-      prefill: { name: customer.name, email: customer.email, contact: customer.phone },
-      theme: { color: "#68745A" },
-      handler: async (response) => {
-        statusEl.textContent = "Verifying payment...";
-        const verifyRes = await fetch("/api/verify-payment", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(response)
-        });
-        const verifyData = await verifyRes.json();
-        if (verifyRes.ok && verifyData.verified) {
-          showOrderConfirmation({
-            ref,
-            paymentId: response.razorpay_payment_id,
-            statusLabel: "Paid (Verified)",
-            customer,
-            total
-          });
-        } else {
-          statusEl.textContent = "Payment verification failed. Please contact us on WhatsApp with your payment ID.";
-        }
-      }
-    });
+    cartItemsEl.innerHTML = cart.map((item) => `
+      <div class="cart-item">
+        <div>
+          <strong style="display:block;">${item.name}</strong>
+          <span class="muted-text" style="font-size:12px;">${item.aesthetic} · ₹${item.price} × ${item.qty}</span>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="icon-btn" data-dec="${item.key}" style="padding:4px 9px;">−</button>
+          <button type="button" class="icon-btn" data-inc="${item.key}" style="padding:4px 9px;">+</button>
+        </div>
+      </div>
+    `).join("");
 
-    rzp.on("payment.failed", (resp) => {
-      statusEl.textContent = resp.error?.description || "Payment was not completed.";
+    cartItemsEl.querySelectorAll("[data-dec]").forEach((b) => {
+      b.addEventListener("click", () => {
+        const it = cart.find((x) => x.key === b.dataset.dec);
+        if (!it) return;
+        it.qty -= 1;
+        if (it.qty <= 0) cart = cart.filter((x) => x.key !== b.dataset.dec);
+        renderCart();
+      });
     });
-
-    rzp.open();
-  } catch (err) {
-    statusEl.textContent = `${err.message} Falling back to WhatsApp confirmation.`;
-    showOrderConfirmation({
-      ref,
-      paymentId: "",
-      statusLabel: "Pending Confirmation",
-      customer,
-      total
+    cartItemsEl.querySelectorAll("[data-inc]").forEach((b) => {
+      b.addEventListener("click", () => {
+        const it = cart.find((x) => x.key === b.dataset.inc);
+        if (it) it.qty += 1;
+        renderCart();
+      });
     });
-  } finally {
-    payBtn.disabled = false;
   }
-});
 
-/* ---------- 7. Custom Enquiry Form ---------- */
-document.querySelectorAll("[data-prefill-service]").forEach((el) => {
-  el.addEventListener("click", () => {
-    const select = document.querySelector('[name="service"]');
-    if (select) select.value = el.dataset.prefillService;
+  document.getElementById("openCartBtn").addEventListener("click", () => cartBackdrop.classList.add("open"));
+  document.getElementById("closeCartBtn").addEventListener("click", () => cartBackdrop.classList.remove("open"));
+  cartBackdrop.addEventListener("click", (e) => { if (e.target === cartBackdrop) cartBackdrop.classList.remove("open"); });
+
+  document.getElementById("cartWhatsappBtn").addEventListener("click", () => {
+    if (!cart.length) {
+      showToast("Add an item first");
+      return;
+    }
+    const lines = cart.map((i) => `- ${i.name} (${i.aesthetic}) × ${i.qty} = ₹${i.price * i.qty}`);
+    const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    const total = subtotal + SHIPPING_FEE;
+    const msg = `Hello Assignment With Me! I'd like to order:\n${lines.join("\n")}\nSubtotal: ₹${subtotal}\nShipping: ₹${SHIPPING_FEE}\nTotal: ₹${total}`;
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
   });
-});
 
-const fileInput = document.querySelector('input[name="attachment"]');
-const fileNameEl = document.getElementById("fileName");
-fileInput?.addEventListener("change", () => {
-  const file = fileInput.files?.[0];
-  fileNameEl.textContent = file
-    ? `${file.name} selected — please also attach it in the WhatsApp chat.`
-    : "No file selected.";
-});
-
-document.getElementById("orderForm")?.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const data = Object.fromEntries(new FormData(e.target).entries());
-  const ref = `AWM-${Math.floor(100000 + Math.random() * 900000)}`;
-
-  const lines = [
-    `Hi Assignment With Me!`,
-    ``,
-    `*Custom Assignment Enquiry (${ref})*`,
-    `Name: ${data.name}`,
-    `WhatsApp: ${data.phone}`,
-    data.email ? `Email: ${data.email}` : "",
-    `Service: ${data.service}`,
-    `Sheet Size: ${data.sheetSize}`,
-    `Paper Quality: ${data.gsm}`,
-    `Aesthetic Collection: ${data.collection}`,
-    data.pageCount ? `Approx. Pages: ${data.pageCount}` : "",
-    data.subject ? `Topic / Subject: ${data.subject}` : "",
-    data.deadline ? `Deadline: ${data.deadline}` : "",
-    data.location ? `Delivery Location: ${data.location}` : "",
-    data.details ? `\nInstructions:\n${data.details}` : "",
-    ``,
-    `Please review and share a custom quotation.`
-  ].filter(Boolean);
-
-  document.getElementById("formStatus").innerHTML = `
-    <div class="ref-box">
-      <strong>Enquiry Reference: ${ref}</strong><br>
-      WhatsApp is opening with your brief pre-filled. Please attach any reference files directly inside the chat.
+  // Services
+  document.getElementById("servicesGrid").innerHTML = SERVICES.map(([title, desc, price]) => `
+    <div class="service-row">
+      <div>
+        <h3>${title}</h3>
+        <p>${desc}</p>
+      </div>
+      <span class="service-price">${price}</span>
     </div>
-  `;
-  window.open(waUrl(lines.join("\n")), "_blank", "noopener,noreferrer");
-});
+  `).join("");
 
-/* ---------- 8. Mobile Menu & Scroll Reveal ---------- */
-const mobileBtn = document.getElementById("mobileMenuBtn");
-const mobileDrawer = document.getElementById("mobileDrawer");
+  // Portfolio (15 Real Sheets)
+  const portfolioGrid = document.getElementById("portfolioGrid");
+  const lightbox = document.getElementById("lightboxModal");
+  function renderPortfolio(filter = "all") {
+    const list = filter === "all" ? PORTFOLIO : PORTFOLIO.filter((i) => i.cat === filter);
+    portfolioGrid.innerHTML = list.map((item) => `
+      <div class="portfolio-item" data-title="${item.title}" data-img="${item.img}">
+        <img src="${item.img}" alt="${item.title}" loading="lazy" />
+        <div class="portfolio-caption">
+          <strong>${item.title}</strong>
+          <span>${item.label}</span>
+        </div>
+      </div>
+    `).join("");
 
-mobileBtn?.addEventListener("click", () => {
-  const open = mobileDrawer.classList.toggle("open");
-  mobileBtn.setAttribute("aria-expanded", String(open));
-  mobileDrawer.setAttribute("aria-hidden", String(!open));
-});
-
-mobileDrawer?.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
-    mobileDrawer.classList.remove("open");
-    mobileBtn.setAttribute("aria-expanded", "false");
-    mobileDrawer.setAttribute("aria-hidden", "true");
-  });
-});
-
-const observer = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        observer.unobserve(entry.target);
-      }
+    portfolioGrid.querySelectorAll(".portfolio-item").forEach((card) => {
+      card.addEventListener("click", () => {
+        currentLightboxTitle = card.dataset.title;
+        document.getElementById("lightboxImg").src = card.dataset.img;
+        document.getElementById("lightboxImg").alt = card.dataset.title;
+        document.getElementById("lightboxTitle").textContent = card.dataset.title;
+        lightbox.classList.add("open");
+      });
     });
-  },
-  { threshold: 0.12 }
-);
-document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+  }
 
-/* ---------- Init ---------- */
-renderCollection("botanical");
-renderProducts();
-bindLightboxTriggers();
-loadConfig();
+  document.querySelectorAll("#portfolioFilters .filter-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#portfolioFilters .filter-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderPortfolio(btn.dataset.filter);
+    });
+  });
+
+  document.getElementById("closeLightbox").addEventListener("click", () => lightbox.classList.remove("open"));
+  lightbox.addEventListener("click", (e) => { if (e.target === lightbox) lightbox.classList.remove("open"); });
+  document.getElementById("lightboxUseStyle").addEventListener("click", () => {
+    document.getElementById("custStyle").value = currentLightboxTitle;
+    document.getElementById("custService").value = "Ready-to-Write Decorated Sheets";
+    lightbox.classList.remove("open");
+    document.getElementById("order").scrollIntoView({ behavior: "smooth" });
+    showToast(`Selected "${currentLightboxTitle}"`);
+  });
+
+  // Custom Enquiry Form
+  document.getElementById("enquiryForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const ref = `AWM-${Math.floor(100000 + Math.random() * 900000)}`;
+    const msg = [
+      `Hello Assignment With Me!`,
+      `Enquiry Ref: ${ref}`,
+      `Name: ${fd.get("name")}`,
+      `WhatsApp: ${fd.get("phone")}`,
+      `Service: ${fd.get("service")}`,
+      `Aesthetic: ${fd.get("aesthetic")}`,
+      `GSM: ${fd.get("gsm")}`,
+      fd.get("pages") ? `Pages: ${fd.get("pages")}` : "",
+      fd.get("deadline") ? `Deadline: ${fd.get("deadline")}` : "",
+      fd.get("topic") ? `Topic & City: ${fd.get("topic")}` : "",
+      fd.get("style") ? `Border Style: ${fd.get("style")}` : "",
+      fd.get("notes") ? `Notes: ${fd.get("notes")}` : ""
+    ].filter(Boolean).join("\n");
+
+    const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+    const status = document.getElementById("enquiryStatus");
+    status.innerHTML = `
+      <strong>Enquiry prepared · Reference ${ref}</strong>
+      <p style="margin:6px 0 10px;">Final quotation will be confirmed manually after reviewing your requirements. Click below to send this directly on WhatsApp.</p>
+      <a href="${waUrl}" target="_blank" rel="noopener" class="btn btn-sm">Continue on WhatsApp ↗</a>
+    `;
+    status.classList.add("show");
+    showToast(`Enquiry ref ${ref} ready`);
+  });
+
+  loadConfig();
+  renderCollection(COLLECTIONS[0]);
+  renderPortfolio("all");
+  renderCart();
+})();
