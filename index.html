@@ -75,30 +75,6 @@
   </header>
 
   <main>
-    <!-- Ready-to-Write Shop (Top Featured — fits in one screen) -->
-    <section id="shop" class="section shop-top">
-      <div class="container">
-        <div class="section-head shop-head">
-          <span class="eyebrow">Ready-to-Write Shop</span>
-          <h2>Featured <em>stationery &amp; sheets.</em></h2>
-          <p>Choose your design and GSM (20 sheets per pack). Flat ₹99 shipping on all orders.</p>
-        </div>
-
-        <div class="product-grid" id="productGrid"></div>
-
-        <div class="gsm-note">
-          <div>
-            <strong>100 GSM · 20 Sheets — ₹299</strong>
-            Smooth everyday writing paper suited for ballpoint and gel pens.
-          </div>
-          <div>
-            <strong>180 GSM · 20 Sheets — ₹399</strong>
-            Thicker, sturdy paper designed for markers, brush pens, and project files. <strong>Flat shipping: ₹99 on all orders.</strong>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- Hero -->
     <section id="home" class="hero">
       <div class="hero-watermark" aria-hidden="true">GARNET</div>
@@ -119,13 +95,52 @@
         </div>
 
         <div class="hero-visual">
-          <div class="hero-frame">
-            <img src="/blue-01.png" alt="Hand-decorated A4 assignment border sheet by Assignment With Me" />
+          <div class="hero-frame hero-slideshow" id="heroSlideshow" aria-label="Featured assignment and stationery showcase">
+            <img src="/featured-frontpages.jpg" alt="Custom Flipkart black-and-gold front page and Psychology Practical File cover on a warm beige study desk" class="hero-slide is-active" />
+            <img src="/featured-desk.jpg" alt="Hand-decorated ready-to-write yellow, green, and blue A4 sheets arranged on a warm beige study desk" class="hero-slide" loading="lazy" />
+            <img src="/featured-written-colors.jpg" alt="Handwritten Conclusion, Introduction, and study notes on yellow, green, and blue decorated A4 sheets" class="hero-slide" loading="lazy" />
+            <img src="/featured-black-sheets.jpg" alt="Black A4 assignment sheets written neatly in white and gold pen on a warm beige study desk" class="hero-slide" loading="lazy" />
+            <div class="hero-slide-dots" role="tablist" aria-label="Choose featured photo">
+              <button type="button" class="hero-slide-dot is-active" data-slide="0" role="tab" aria-selected="true" aria-label="Show front pages and practical file cover"></button>
+              <button type="button" class="hero-slide-dot" data-slide="1" role="tab" aria-selected="false" aria-label="Show ready-to-write sheets"></button>
+              <button type="button" class="hero-slide-dot" data-slide="2" role="tab" aria-selected="false" aria-label="Show yellow, green, and blue written sheets"></button>
+              <button type="button" class="hero-slide-dot" data-slide="3" role="tab" aria-selected="false" aria-label="Show black sheets written in white pen"></button>
+            </div>
           </div>
-          <div class="hero-float-card">
-            <small>Featured Palette</small>
-            <strong>Garnet &amp; Wisteria</strong>
-            <span>#62180B · #9CADF2 · #FCE6AA</span>
+          <div class="hero-promo-card">
+            <span class="hero-promo-eyebrow">STUDENT FAVOURITE · READY TO WRITE</span>
+            <h2 class="hero-promo-heading">Make every page beautiful.</h2>
+            <p class="hero-promo-desc">Hand-decorated A4 sheets, thoughtfully designed for your assignments and projects.</p>
+            <a href="#shop" class="hero-promo-cta">Explore Collection →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ready-to-Write Shop (Top Featured — fits in one screen) -->
+    <section id="shop" class="section shop-top">
+      <div class="container">
+        <div class="section-head shop-head">
+          <span class="eyebrow">Ready-to-Write Shop</span>
+          <h2>Featured <em>stationery &amp; sheets.</em></h2>
+          <p>Choose your design and GSM (20 sheets per pack). Flat ₹99 shipping on all orders.</p>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+        <div class="product-carousel-nav" id="productCarouselNav" aria-label="Product carousel navigation">
+          <button type="button" class="carousel-arrow" id="prodPrevBtn" aria-label="Previous product">‹</button>
+          <div class="carousel-dots" id="prodDots" role="tablist" aria-label="Product slides"></div>
+          <button type="button" class="carousel-arrow" id="prodNextBtn" aria-label="Next product">›</button>
+        </div>
+
+        <div class="gsm-note">
+          <div>
+            <strong>100 GSM · 20 Sheets — ₹299</strong>
+            Smooth everyday writing paper suited for ballpoint and gel pens.
+          </div>
+          <div>
+            <strong>180 GSM · 20 Sheets — ₹399</strong>
+            Thicker, sturdy paper designed for markers, brush pens, and project files. <strong>Flat shipping: ₹99 on all orders.</strong>
           </div>
         </div>
       </div>

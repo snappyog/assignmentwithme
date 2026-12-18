@@ -330,7 +330,60 @@
     });
   });
 
-  productGrid.querySelectorAll("[data-add-id]").forEach((btn) => {
+  // Mobile product carousel pagination & arrows
+  const prodDotsEl = document.getElementById("prodDots");
+  const prodPrevBtn = document.getElementById("prodPrevBtn");
+  const prodNextBtn = document.getElementById("prodNextBtn");
+  const productCards = Array.from(productGrid.querySelectorAll(".product-card"));
+
+  if (prodDotsEl && productCards.length) {
+    prodDotsEl.innerHTML = productCards.map((_, idx) =>
+      `<button type="button" class="carousel-dot ${idx === 0 ? "active" : ""}" data-slide="${idx}" aria-label="Go to product ${idx + 1}"></button>`
+    ).join("");
+
+    const dotBtns = Array.from(prodDotsEl.querySelectorAll(".carousel-dot"));
+    let activeSlide = 0;
+
+    function setActiveDot(idx) {
+      activeSlide = Math.max(0, Math.min(productCards.length - 1, idx));
+      dotBtns.forEach((d, i) => d.classList.toggle("active", i === activeSlide));
+    }
+
+    function scrollToSlide(idx) {
+      const clamped = Math.max(0, Math.min(productCards.length - 1, idx));
+      const card = productCards[clamped];
+      if (card) {
+        productGrid.scrollTo({ left: card.offsetLeft - productGrid.offsetLeft, behavior: "smooth" });
+        setActiveDot(clamped);
+      }
+    }
+
+    dotBtns.forEach((btn) => {
+      btn.addEventListener("click", () => scrollToSlide(Number(btn.dataset.slide)));
+    });
+    if (prodPrevBtn) prodPrevBtn.addEventListener("click", () => scrollToSlide(activeSlide - 1));
+    if (prodNextBtn) prodNextBtn.addEventListener("click", () => scrollToSlide(activeSlide + 1));
+
+    let scrollTimer;
+    productGrid.addEventListener("scroll", () => {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => {
+        const currentLeft = productGrid.scrollLeft;
+        let closest = 0;
+        let bestDist = Infinity;
+        productCards.forEach((card, i) => {
+          const dist = Math.abs((card.offsetLeft - productGrid.offsetLeft) - currentLeft);
+          if (dist < bestDist) {
+            bestDist = dist;
+            closest = i;
+          }
+        });
+        setActiveDot(closest);
+      }, 60);
+    }, { passive: true });
+  }
+
+    productGrid.querySelectorAll("[data-add-id]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const prod = PRODUCTS.find((x) => x.id === btn.dataset.addId);
       const sel = document.getElementById(`gsm-${prod.id}`);
@@ -505,4 +558,55 @@
   renderCollection(COLLECTIONS[0]);
   renderPortfolio("all");
   renderCart();
+})();
+
+// Hero 3-Slide Crossfade Slideshow (3.5s interval, pause on hover, respects reduced motion)
+(function initHeroSlideshow() {
+  const container = document.getElementById("heroSlideshow");
+  if (!container) return;
+  const slides = Array.from(container.querySelectorAll(".hero-slide"));
+  const dots = Array.from(container.querySelectorAll(".hero-slide-dot"));
+  if (slides.length < 2) return;
+
+  let current = 0;
+  let timer = null;
+  const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function showSlide(index) {
+    current = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => slide.classList.toggle("is-active", i === current));
+    dots.forEach((dot, i) => {
+      const active = i === current;
+      dot.classList.toggle("is-active", active);
+      dot.setAttribute("aria-selected", active ? "true" : "false");
+    });
+  }
+
+  function startAuto() {
+    if (reduceMotion || timer) return;
+    timer = window.setInterval(() => showSlide(current + 1), 3500);
+  }
+
+  function stopAuto() {
+    if (timer) {
+      window.clearInterval(timer);
+      timer = null;
+    }
+  }
+
+  dots.forEach((dot) => {
+    dot.addEventListener("click", () => {
+      const idx = Number(dot.dataset.slide || 0);
+      showSlide(idx);
+      stopAuto();
+      startAuto();
+    });
+  });
+
+  container.addEventListener("mouseenter", stopAuto);
+  container.addEventListener("mouseleave", startAuto);
+  container.addEventListener("touchstart", stopAuto, { passive: true });
+  container.addEventListener("touchend", startAuto, { passive: true });
+
+  startAuto();
 })();
